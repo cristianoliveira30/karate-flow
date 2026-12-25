@@ -24,7 +24,7 @@ const f = fu(lang);
 const toc = sections.map((id) => ({ id, label: f(`toc.${id}`), trad: id === 'regras' ? f('toc.regrasTrad') : undefined }));
 const styleColumns = estilos.map((e) => ({ title: estiloInfo[e].nome, kanji: estiloInfo[e].kanji, ...styles[e] }));
 // +1: Anton's M/N/D run wider than the average content.css assumes
-const chars = f('title').length + 1;
+const chars = f('title').length * 0.85; // narrow letters: room for a bigger title
 ---
 
 <Base lang={lang} title={f('title')} description={f('intro')}>
