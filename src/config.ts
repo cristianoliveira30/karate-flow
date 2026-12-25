@@ -1,5 +1,5 @@
-// Public repository. Empty until it exists: the footer link and the "contribute" prompt only show when it is set.
-export const repoUrl = '';
+// Public repository: the footer link and the "contribute" prompt. Empty hides both.
+export const repoUrl = 'https://github.com/cristianoliveira30/karate-flow';
 
 // Donation channels. Leave a field empty until the account exists: the support page only lists filled ones,
 // and with none filled every support link disappears.

@@ -5,6 +5,7 @@ import { href, languages, langs, switchLang, t, type Lang } from '../i18n/ui';
 import Wordmark from '../components/brand/Wordmark.astro';
 import Contribute from '../components/support/Contribute.astro';
 import { hasDonation, repoUrl } from '../config';
+import { clip } from '../lib/text';
 
 interface Props { lang: Lang; title?: string; description?: string; /** the page about traditional karate is always in that mode */ tradicional?: boolean }
 const { lang, title, description, tradicional = false } = Astro.props;
@@ -20,12 +21,25 @@ const nav = [
 ];
 const authorUrl = 'https://cristianoliveira30.github.io/';
 const askContrib = repoUrl && /^\/(en|pt)\/(tecnicas|situacoes|katas|fundamentos)\//.test(path);
-const fullTitle = title ? `${title} · ${tr('site.title')}` : `${tr('site.title')} · ${tr('site.tagline')}`;
-const desc = description ?? tr('site.description');
+const siteName = tr('site.title');
+// search results cut titles near 65 characters: a long one goes without the site name
+const fullTitle = !title ? `${siteName} · ${tr('site.tagline')}` : title.length + siteName.length > 62 ? title : `${title} · ${siteName}`;
+const desc = clip(description ?? tr('site.description'), 160);
 const canonical = new URL(path, Astro.site);
 const noindex = !/^\/(en|pt)\//.test(path); // 404 and anything outside the language trees
 const langHref = (l: Lang) => (noindex ? href.home(l) : switchLang(path, l)); // the 404 page has no address of its own
 const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
+// Structured data: who made the site (home) or where the page sits in it (every other page).
+const abs = (p: string) => new URL(p, Astro.site).href;
+const section = nav.slice(1).find((n) => n.match(path));
+const crumbs = [
+  { name: siteName, item: abs(href.home(lang)) },
+  ...(section ? [{ name: section.label, item: abs(section.href) }] : []),
+  ...(title && section?.href !== path ? [{ name: title.split(/:| \(/)[0], item: abs(path) }] : []),
+];
+const jsonLd = title
+  ? { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) }
+  : { '@type': 'WebSite', name: siteName, alternateName: 'Karate Flow', url: abs(path), description: desc, inLanguage: hreflang(lang), author: { '@type': 'Person', name: 'Cristian Oliveira', url: authorUrl } };
 ---
 
 <!doctype html>
@@ -45,12 +59,15 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${siteName} · ${tr('site.tagline')}`} />
     <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'pt' ? 'en_US' : 'pt_BR'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0f0f11" />
     {!noindex && langs.map((l) => <link rel="alternate" hreflang={hreflang(l)} href={new URL(switchLang(path, l), Astro.site)} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
     {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replaceAll('<', '\\u003c')} />}
     <script is:inline>
       // Before paint: apply saved theme (or OS preference) so there's no flash.
       // Same for the mode; a shared link can carry it (?modo=tradicional).
@@ -116,7 +133,10 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
       const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch {} };
       // Remember an explicit language choice; the root redirect honors it.
       document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
-        a.addEventListener('click', () => remember('lang', a.dataset.lang!)),
+        a.addEventListener('click', () => {
+          remember('lang', a.dataset.lang!);
+          document.cookie = `lang=${a.dataset.lang}; path=/; max-age=31536000; SameSite=Lax`; // read by worker/index.js
+        }),
       );
       const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
       const sync = () => {
