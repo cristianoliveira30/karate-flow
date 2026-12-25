@@ -78,6 +78,7 @@ const modes = [
     </div>
 
     <figure class="hero__figure" data-intro>
+      <div class="hero__stage" data-stage>
       <div class="hero__map" role="img" aria-label={drawing}>
         <svg class="hero__svg" viewBox={`0 ${TOP} ${W} ${H}`} aria-hidden="true" focusable="false">
           <g class="hero__hand">
@@ -96,6 +97,7 @@ const modes = [
         <span class="hero__node hero__node--fist hero__node--end" style={pct(hit)}>seiken <small>{gloss('seiken')}</small></span>
       </div>
       <figcaption class="hero__caption">{modes.map((m) => <span data-so={m.so}>{s(`${m.k}.caption`)}</span>)}</figcaption>
+      </div>
     </figure>
   </div>
 
@@ -247,8 +249,14 @@ const modes = [
 
   .is-closing .hero__lead-line--open, .is-closing .hero__node--open { opacity: 0 !important; transition: opacity 0.25s; }
 
+  /* phones: the drawing stops mid-screen while the page scrolls its ::after, and transforms there (hero.ts reads both) */
+  @media (max-width: 899.98px) and (min-height: 520px) {
+    :global(.home-anim) .hero__stage { position: sticky; top: calc(var(--header-h) + max(0.5rem, (100svh - var(--header-h) - min(100vw, 36rem)) / 2)); }
+    :global(.home-anim) .hero__figure::after { content: ''; display: block; height: 100svh; }
+  }
+
   @media (max-width: 899.98px) {
-    .hero { min-height: 0; padding-block: var(--space-4) var(--space-7); }
+    .hero { min-height: 0; padding-block: var(--space-4) var(--space-5); }
     /* narrow: title, then the hand (so the signature graphic is on the first screen), then lead + CTAs */
     .hero__inner { grid-template-columns: 1fr; gap: 0; }
     .hero__copy { display: contents; }

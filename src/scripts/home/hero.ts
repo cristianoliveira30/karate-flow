@@ -50,7 +50,9 @@ function init(root: HTMLElement) {
 
   // ---- scroll: the hand closes, little finger first, thumb last, and hits ----
   const mm = gsap.matchMedia();
+  const stage = root.querySelector<HTMLElement>('[data-stage]')!;
   mm.add({ desktop: PIN_MQ, mobile: NO_PIN_MQ }, (ctx) => {
+    const held = getComputedStyle(stage).position === 'sticky'; // phones: CSS holds the drawing on screen
     const tl: gsap.core.Timeline = gsap.timeline({
       defaults: { ease: 'power3.inOut' },
       onUpdate: () => {
@@ -59,7 +61,9 @@ function init(root: HTMLElement) {
       },
       scrollTrigger: ctx.conditions?.desktop
         ? { trigger: root, start: () => `top top+=${headerOffset()}`, end: '+=150%', pin: true, scrub: 1, invalidateOnRefresh: true }
-        : { trigger: map, start: 'top 28%', end: 'bottom 40%', scrub: 1 },
+        : held
+          ? { trigger: stage, start: () => `top top+=${parseFloat(getComputedStyle(stage).top)}`, end: () => `+=${innerHeight * 0.9}`, scrub: 0.5, invalidateOnRefresh: true }
+          : { trigger: map, start: 'top 28%', end: 'bottom 40%', scrub: 1 },
     });
     tl.to('[data-cue-out]', { autoAlpha: 0, duration: 0.15, ease: 'none' }, 0);
     const fingers = lines.filter((l) => l.classList.contains('hero__ink--hand')); // palm, four fingers, thumb

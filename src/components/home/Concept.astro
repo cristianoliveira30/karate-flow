@@ -248,6 +248,8 @@ const stats = [
   .diagram__label--edge { padding-left: var(--space-3); border-left: 1px solid var(--line); }
   .diagram__meta { font-size: var(--step--1); line-height: 1.4; color: var(--muted); }
 
+  @media (max-width: 600px) { .diagram__tech .kanji { display: none; } } /* no room: the labels would touch */
+
   .pin {
     position: absolute;
     translate: 1.4rem -50%;
