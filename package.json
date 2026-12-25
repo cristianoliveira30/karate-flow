@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"worker/*.test.js\"",
     "kanji": "node scripts/kanji-font.mjs"
   },
   "dependencies": {

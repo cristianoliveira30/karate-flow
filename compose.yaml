@@ -4,7 +4,7 @@ services:
     build:
       context: .
       args:
-        SITE_URL: ${SITE_URL:-http://localhost:8080}
+        SITE_URL: ${SITE_URL:-https://thekarateflow.com}
     image: karate-flow
     container_name: karate-flow
     ports: ["127.0.0.1:${PORT:-8080}:80"]
