@@ -1,0 +1,25 @@
+nome: "Kanku Sho"
+kanji: "観空小"
+estilo: shotokan
+significado: { pt: "Olhar para o céu, versão pequena", en: "To look at the sky, small version" }
+ordem: 18
+nivel: 3
+movimentos: 48
+apelidos: ["Kusanku Sho", "Kushanku Sho"]
+descricao: { pt: "O irmão mais atlético do Kanku Dai: segue um desenho parecido no chão, com menos movimentos e dois saltos. O primeiro gira no lugar; o segundo é um chute em meia-lua no ar. A maioria dos golpes vai no tronco (chudan).", en: "The more athletic sibling of Kanku Dai: a similar pattern on the floor, with fewer moves and two jumps. The first spins on the spot; the second is a crescent kick in the air. Most techniques go to the torso (chudan)." }
+origem: { pt: "Deve ter sido criado por Anko Itosu como par do Kusanku mais antigo, o Kanku Dai. Sho quer dizer pequeno.", en: "It was probably created by Anko Itosu as a partner to the older Kusanku, Kanku Dai. Sho means small." }
+observe:
+  - { pt: "Os três primeiros movimentos são defesas apoiadas com deslize, uma para cada lado", en: "The first three moves are supported blocks with a slide, each to a different side" }
+  - { pt: "No agarrão lento, uma mão segura o próprio punho para reforçar", en: "On the slow grab, one hand holds your own wrist to add strength" }
+  - { pt: "Treine a chegada ao chão de cada salto em separado antes de juntar ao kata", en: "Train the landing of each jump on its own before adding it to the kata" }
+bunkai: { pt: "Parte do kata é lida contra o bastão. Você segura o bastão que vem alto, torce e empurra de volta contra o adversário. Quando ele varre a sua canela, você salta com os joelhos encolhidos e dá a volta no ar.", en: "Part of the kata is read against a staff. You catch the staff coming high, twist it and push it back into the opponent. When they sweep at your shins, you jump with the knees tucked and turn in the air." }
+tecnicas: [morote-uke, yori-ashi, oi-zuki, mae-geri, uraken-uchi, uchi-uke, gyaku-zuki, shuto-uke, yoko-geri-keage, hiji-ate, mikazuki-geri, tobi-geri, manji-uke, morote-zuki]
+bases: [kokutsu-dachi, zenkutsu-dachi, kosa-dachi, kiba-dachi, fudo-dachi, renoji-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_17KankuSho.php"
+  - "https://www.jkf.ne.jp/karate-word/kw-kankusho"
+  - "https://andrebertel.blogspot.com/2024/05/part-one-kanku-sho-overview.html"
+videos:
+  - { youtube: "yAvbFKNe050", duracao: "2:08", canal: "Tenkai Lokeren", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Kanku Sho por Kazuaki Kurihara, JKA", en: "Kanku Sho by Kazuaki Kurihara, JKA" } }
+  - { youtube: "qIvJBe2y_Vc", duracao: "1:27", canal: "Shotokan Dojo NZ", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Kanku Sho por Kanazawa", en: "Kanku Sho by Kanazawa" } }

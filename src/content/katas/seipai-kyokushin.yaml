@@ -1,0 +1,23 @@
+nome: "Seipai"
+kanji: "十八手"
+estilo: kyokushin
+significado: { pt: "Dezoito (mãos)", en: "Eighteen (hands)" }
+ordem: 17
+nivel: 3
+movimentos: 30
+apelidos: ["Sepai"]
+descricao: { pt: "Kata de círculos e trocas de altura. A versão do Kyokushin acrescenta chutes laterais altos saindo de uma perna só e um chute com salto que termina em cotovelada. Entre as explosões há defesas lentas, com os pulsos dobrados.", en: "A kata of circles and changes of height. The Kyokushin version has high side kicks from one leg and a jumping kick that ends in an elbow strike. Between the explosions come slow blocks with bent wrists." }
+origem: { pt: "Veio do Goju-ryu, que Oyama treinou com Nei-Chu So. O número 18 costuma ser ligado a ideias budistas, mas o sentido original não é conhecido. A contagem de 30 é a de um guia da linha Hollander; não achamos outra para comparar.", en: "It came from Goju-ryu, which Oyama trained with Nei-Chu So. The number 18 is often linked to Buddhist ideas, but its original meaning is not known. The count of 30 comes from one guide in the Hollander line; we found no other to compare." }
+observe:
+  - { pt: "Depois do chute lateral, a perna volta dobrada antes de pisar", en: "After the side kick, the leg comes back bent before it lands" }
+  - { pt: "As defesas lentas pedem base parada", en: "The slow blocks need a still stance" }
+equivalentes: [seipai]
+tecnicas: [oi-zuki, hiji-ate, yoko-geri-kekomi, haito-uchi, gedan-barai, shuto-uchi, tobi-geri, uchi-uke, uraken-uchi, kake-uke, mae-geri, ashi-barai, yama-zuki, nukite, shuto-uke, tettsui-uchi]
+bases: [kiba-dachi, zenkutsu-dachi, tsuru-ashi-dachi, sanchin-dachi, neko-ashi-dachi, kosa-dachi, kokutsu-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/seipai.html"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "JS3qLAwfsI0", duracao: "1:30", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Seipai completo", en: "Seipai, full kata" } }

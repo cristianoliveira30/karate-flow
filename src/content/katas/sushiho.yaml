@@ -1,0 +1,23 @@
+nome: "Sushiho"
+kanji: "五十四歩"
+estilo: kyokushin
+significado: { pt: "Cinquenta e quatro passos", en: "Fifty-four steps" }
+ordem: 19
+nivel: 3
+movimentos: 50
+apelidos: ["Gojushiho", "Useishi"]
+descricao: { pt: "Kata longo e variado, feito de blocos. Abre com investidas de costas do punho, passa por ganchos lentos e combinações de cotovelo, e tem grandes varridas com os dois braços que são lidas como defesa e tomada de um bastão.", en: "A long, varied kata built in blocks. It opens with lunging backfists, goes through slow hooks and elbow combinations, and has big two-arm sweeps that are read as blocking a staff and taking it away." }
+origem: { pt: "Versão modificada do Gojushiho de Okinawa, ligado a Sokon Matsumura. O nome fala em 54, mas o guia que seguimos, da linha Hollander, conta 50. No Shotokan a mesma raiz deu dois katas, Gojushiho Dai e Gojushiho Sho.", en: "A modified version of Okinawa’s Gojushiho, linked to Sokon Matsumura. The name says 54, but the guide we follow, from the Hollander line, counts 50. In Shotokan the same root gave two kata, Gojushiho Dai and Gojushiho Sho." }
+observe:
+  - { pt: "Cada bloco tem o seu ritmo: respire na passagem de um para o outro", en: "Each block has its own rhythm: breathe on the way from one to the next" }
+  - { pt: "Nas varridas com os dois braços, o quadril puxa e os braços seguem", en: "In the two-arm sweeps, the hips pull and the arms follow" }
+equivalentes: [gojushiho-dai, gojushiho-sho]
+tecnicas: [uraken-uchi, uchi-uke, kake-uke, gyaku-zuki, oi-zuki, yoko-geri-kekomi, hiji-ate, osae-uke, teisho-uchi, gedan-barai, shuto-uchi, mae-geri, juji-uke, nukite, haito-uchi, morote-zuki]
+bases: [sanchin-dachi, kiba-dachi, shiko-dachi, kokutsu-dachi, zenkutsu-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/sushiho.html"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "5eqdzvIbdC8", duracao: "2:06", canal: "Zen Budo Mizukagami Dojo", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Sushiho na linha Shinkyokushin", en: "Sushiho, Shinkyokushin line" } }

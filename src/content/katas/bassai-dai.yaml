@@ -1,0 +1,26 @@
+nome: "Bassai Dai"
+kanji: "抜塞大"
+estilo: shotokan
+significado: { pt: "Tomar a fortaleza", en: "To storm the fortress" }
+ordem: 8
+nivel: 2
+movimentos: 42
+apelidos: ["Passai", "Patsai"]
+descricao: { pt: "Começa com um avanço forte e segue trocando de braço nas defesas, com o quadril virando para um lado e para o outro. É um kata pesado, de bases firmes. As marcas são a defesa que agarra com as duas mãos junto do chute lateral baixo e o yama-zuki, o soco duplo em forma de montanha.", en: "It opens with a strong charge and keeps switching arms in the blocks, with the hips turning one way and the other. It is a heavy kata with solid stances. Its marks are the two-handed grab with a low side kick and yama-zuki, the double punch shaped like a mountain." }
+origem: { pt: "Vem do Passai de Okinawa. O caminho mais aceito passa pela versão de Matsumura, depois pela de Oyadomari e termina na de Anko Itosu, que é a base da versão do Shotokan. Nem todos leem o nome como “tomar a fortaleza”: o pesquisador Akio Kinjo, por exemplo, lê “leopardo e leão”. Dai quer dizer grande.", en: "It comes from the Okinawan Passai. The most accepted path goes through Matsumura’s version, then Oyadomari’s, and ends with Anko Itosu’s, the base of the Shotokan one. Not everyone reads the name as “to storm the fortress”: the researcher Akio Kinjo, for example, reads “leopard and lion”. Dai means big." }
+observe:
+  - { pt: "Nas trocas de braço, o quadril faz o trabalho e a base não encurta", en: "When the arms switch, the hips do the work and the stance does not shorten" }
+  - { pt: "Os agarrões e a preparação do yama-zuki são lentos; o golpe é seco", en: "The grabs and the set-up for yama-zuki are slow; the strike is sharp" }
+  - { pt: "O chute lateral baixo mira o joelho: em dupla, pare antes do contato", en: "The low side kick aims at the knee: with a partner, stop before contact" }
+bunkai: { pt: "A troca de braço nas defesas duplas serve para sair de uma posição ruim: você defende, muda o lado e passa a mandar na distância. Nos movimentos 18 e 19, as duas mãos agarram e puxam o adversário enquanto o chute lateral baixo vai na perna dele. Em dupla, pare o chute antes do joelho.", en: "Switching arms in the double blocks is a way out of a bad position: you block, change sides and take over the distance. On moves 18 and 19, both hands grab and pull the opponent in while the low side kick goes to the leg. With a partner, stop the kick before the knee." }
+tecnicas: [uchi-uke, soto-uke, choku-zuki, shuto-uke, yoko-geri-kekomi, tettsui-uchi, manji-uke, gedan-barai, fumikomi, kake-uke, mikazuki-geri, hiji-ate, yama-zuki, yori-ashi, age-uke, nagashi-uke]
+bases: [zenkutsu-dachi, kokutsu-dachi, kiba-dachi, kosa-dachi, hachiji-dachi, heisoku-dachi, fudo-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_09BassaiDai.php"
+  - "https://andrebertel.blogspot.com/2017/02/bassai-dai.html"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/"
+  - "https://www.jkf.ne.jp/karate-word/kw-bassaidai"
+videos:
+  - { youtube: "OkC9fWWxDvM", duracao: "2:45", canal: "ShotokanTV", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Bassai Dai devagar, padrão JKA", en: "Bassai Dai, slow, JKA standard" } }
+  - { youtube: "I6ceIWhwBmU", duracao: "23:25", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Bassai Dai explicado passo a passo", en: "Bassai Dai explained step by step" } }

@@ -1,0 +1,26 @@
+nome: "Kururunfa"
+kanji: "久留頓破"
+estilo: goju-ryu
+significado: { pt: "Segurar firme e golpear de repente", en: "Hold on long and strike suddenly" }
+ordem: 9
+nivel: 3
+apelidos: ["来留破"]
+descricao: { pt: "Kata de esperar e explodir. As mãos abertas grudam no adversário, o corpo sai da linha do ataque e o contra-ataque vem de repente. Tem chute lateral logo na abertura, trabalho de cotovelo para se soltar e uma projeção ampla.", en: "A kata of waiting and exploding. The open hands stick to the opponent, the body leaves the line of attack and the counter comes suddenly. It has a side kick right at the opening, elbow work to break free and a big throw." }
+origem: { pt: "A tradição diz que Kanryo Higaonna o trouxe da China. O Toon-ryu, da mesma linha, não o tem, e por isso outras escolas dão a origem como desconhecida.", en: "Tradition says Kanryo Higaonna brought it from China. Toon-ryu, from the same line, does not have it, so other schools call its origin unknown." }
+observe:
+  - { pt: "O contraste: mãos pesadas e grudadas, depois passos rápidos", en: "The contrast: heavy, sticky hands, then quick steps" }
+  - { pt: "Repare no quadril, que dá força a movimentos curtos", en: "Watch the hips, which power short movements" }
+  - { pt: "Chute no joelho e projeção só com professor por perto, sem força e com quem já sabe cair", en: "Knee kick and throw only with a teacher present, without force and with someone who already knows how to fall" }
+bunkai: { pt: "O trecho mais conhecido ensina a sair de um full nelson, quando alguém prende você por trás com os braços por baixo das suas axilas e as mãos na sua nuca: são os cotovelos que abrem a pegada. O kata tem também uma projeção ampla. Quem segura não aperta a nuca, e projeção só com professor.", en: "The best-known passage teaches you to escape a full nelson, when someone holds you from behind with their arms under your armpits and hands on the back of your neck: your elbows open the grip. The kata also has a big throw. The person holding puts no pressure on the neck, and practice throws only with a teacher." }
+tecnicas: [kansetsu-geri, kake-uke, teisho-uchi, hiji-ate, tai-sabaki, juji-uke, hiza-geri, mawashi-uke]
+fontes:
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://www.jkf.ne.jp/karate-word/kw-kururunfa"
+  - "https://fightingarts.com/a-brief-overview-of-the-etymology-of-modern-goju-ryu-karate-do-kata/"
+  - "https://www.goju.co.za/site/kata/kururunfa.php"
+  - "https://goshinkai.c.ooco.jp/about_gojuryu.html"
+  - "https://seikikan-karatedo.com/about-karate/kata/"
+  - "https://www.gki.org.uk/goju-ryu-kata/"
+videos:
+  - { youtube: "jXGiyQxXMIA", duracao: "3:12", canal: "IOGKF Kiev", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Kururunfa com velocidade e força", en: "Kururunfa at full speed and power" } }
+  - { youtube: "LrpMarMLHR4", duracao: "1:25", canal: "IOGKF Kiev", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Kururunfa feito por alunos", en: "Kururunfa performed by students" } }

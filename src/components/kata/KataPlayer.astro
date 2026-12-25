@@ -1,0 +1,300 @@
+---
+// The kata step by step: the floor from above, the current movement and the whole sequence as a list.
+// The list is the content (all there is without JS); src/scripts/pages/kata-player.ts copies the current item into the
+// panel and moves the feet over the drawing.
+import { kt } from '../../i18n/katas';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { loadGraph, type Kata } from '../../lib/graph';
+import { BALL, SOLE } from '../content/footprint';
+import { STEP, legs, parts, plan, stations, tidy } from '../../lib/kata-path';
+import { limbs } from './limbs';
+import { choreo } from './motion';
+
+interface Props { kata: Kata; lang: Lang }
+const { kata, lang } = Astro.props;
+const p = kt(lang);
+const g = await loadGraph();
+const seq = kata.data.sequencia;
+const last = seq.length;
+const total = kata.data.movimentos ?? seq[last - 1].n; // movements; some have more than one part, and each part is a step here
+const part = parts(seq);
+
+const moves = seq.map((m, i) => {
+  const base = g.base.get(m.base.id)!.data;
+  const { esq, dir } = base.pes;
+  const ahead = Math.abs(esq.y - dir.y);
+  const { part: k, of } = part[i];
+  return {
+    ...m, i: i + 1, base,
+    stance: { deep: ahead > 0.5, wide: ahead <= 0.3 && Math.abs(esq.x - dir.x) >= 0.9, front: m.lado === 'dir' ? 'r' : 'l' } as const,
+    lead: ahead > 0.3 ? p(`pl.lead.${m.lado}`) : '', // side-by-side feet have no front leg
+    at: of > 1 ? p('pl.atPart', { i: m.n, n: total, k, of }) : p('pl.at', { i: m.n, n: total }),
+  };
+});
+const steps = choreo(g.base.get('hachiji-dachi')!.data, moves.map((m) => ({
+  ...m, pes: m.base.pes, peso: m.base.peso, limbs: limbs(m.nome, m.stance, m.tecnica?.id),
+  jump: /\bsalt[ea]/i.test(m.texto.pt),
+})));
+// room for every foot, and for the kicks
+const reach = steps.flatMap((s) => [s.l, s.r]).map((f): { pos: [number, number]; dir: 'n' } => ({ pos: [f.x / STEP, -f.y / STEP], dir: 'n' }));
+const area = plan([...seq, ...reach], 0.45, 3.4);
+const start = area.at([0, 0]);
+const line = tidy(seq);
+const paths = legs(line).map((l) => (l.length ? area.d(l) : ''));
+const kiais = moves.flatMap((m) => (m.kiai ? [m.i] : []));
+const stops = stations(line).map((i) => ({ i: i + 1, n: seq[i].n, kiai: seq[i].kiai, at: area.at(line[i].pos) }));
+
+// same footprint as StanceDiagram (40 units per shoulder width there), a little bigger so it reads on a phone
+const K = (STEP / 2 / 40) * 1.2;
+const sides = [['l', 1], ['r', -1]] as const;
+---
+
+<section class="player" aria-label={p('pl.name', { kata: kata.data.nome })} data-player data-steps={JSON.stringify(steps)} data-kiai={kiais.join(' ')}
+         data-play={p('pl.play')} data-pause={p('pl.pause')}>
+  <div class="floor" tabindex="-1" data-floor>
+    <p class="edge">{p('pl.front')}</p>
+    <svg viewBox={`0 0 ${area.w} ${area.h}`} style={`--u:${Math.max(area.w, area.h) / 480}px`} role="img" aria-label={p('pl.plan', { kata: kata.data.nome, n: total })}>
+      <defs>
+        <pattern id="tatami" width={4 * STEP} height={4 * STEP} patternUnits="userSpaceOnUse" patternTransform={`translate(${start[0] + STEP / 2} ${start[1] + STEP / 2})`}>
+          <path class="tatami" transform={`scale(${STEP})`} d="M0 0H4M0 2H4M0 4H4M0 0V4M2 0V4M4 0V4M1 0V2M3 2V4M2 1H4M0 3H2" />
+        </pattern>
+        <path id="sole" d={SOLE} transform={`scale(${K})`} />
+        <path id="ball" d={BALL} transform={`scale(${K})`} />
+      </defs>
+      <g class="scene">
+        <rect x={-20 * STEP} y={-20 * STEP} width={60 * STEP} height={60 * STEP} fill="url(#tatami)" />
+        <path class="embusen" d={paths.join('')} />
+        {paths.map((d) => <path class="leg" d={d || `M${start.join(' ')}`} pathLength="1" data-leg />)}
+        {/* 0,0 is the start from here on, as in motion.ts */}
+        <g transform={`translate(${start.join(' ')})`}>
+          <g class="before" data-before>{sides.map(([, flip]) => <g><use href="#sole" transform={`scale(${flip} 1)`} /></g>)}</g>
+          {sides.map(() => <path class="trace" data-trace />)}
+          <circle class="kiai-ring" data-ring />
+          <g class="person" data-person>
+            {sides.map(([s]) => <path class="shin" data-shin={s} />)}
+            {sides.map(([s, flip]) => (
+              <g class="foot" data-foot={s}><g transform={`scale(${flip} 1)`}><use class="air" href="#sole" /><use class="ball" href="#ball" /><use class="sole" href="#sole" /></g></g>
+            ))}
+            <path class="chest" d="M-27 1C-28-8-14-12 0-12S28-8 27 1C26 10 13 10 0 10S-26 10-27 1Z" data-chest />
+            {sides.map(([s]) => (
+              <g class="arm" data-arm={s}><path /><g><circle class="fist" r="5.5" /><path class="palm" d="M-3.5 5C-5-2-4-13 0-14S5-2 3.5 5Z" /></g></g>
+            ))}
+            <g data-head><path class="face" d="M-5-12 0-18 5-12" /><ellipse class="skull" rx="10" ry="12" /></g>
+          </g>
+        </g>
+        {stops.map((s) => (
+          <g class:list={['stop', { 'stop--kiai': s.kiai }]} transform={`translate(${s.at.join(' ')})`} data-stop={s.i}><circle /><text>{s.n}</text></g>
+        ))}
+      </g>
+    </svg>
+    <p class="edge">{p('pl.back')}</p>
+    <p class="legend"><span class="key"></span>{p('pl.stop')}{kiais.length > 0 && <><span class="key key--kiai"></span>Kiai</>}</p>
+  </div>
+
+  <div class="ctrl">
+    <div class="scrub">
+      <label for="pl-scrub"><span class="visually-hidden">{p('pl.scrub')}: </span><span data-at>{p('pl.at0')}</span></label>
+      <div class="scrub-track">
+        {kiais.map((i) => <span class="tick" style={`--at:${i / last}`}></span>)}
+        <input id="pl-scrub" type="range" min="0" max={last} step="1" value="0" aria-valuetext={p('pl.at0')} autocomplete="off" data-scrub />
+      </div>
+    </div>
+    <div class="buttons">
+      <button class="round" type="button" aria-label={p('pl.restart')} title={p('pl.restart')} data-restart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10A7.5 7.5 0 1 1 4.6 14" /></svg></button>
+      <button class="round" type="button" aria-label={p('pl.prev')} title={p('pl.prev')} data-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg></button>
+      <button class="play" type="button" data-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4v16l13-8z" /><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg><span data-toggle-label>{p('pl.play')}</span></button>
+      <button class="round" type="button" aria-label={p('pl.next')} title={p('pl.next')} data-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg></button>
+    </div>
+  </div>
+
+  <div class="now" data-now>
+    <span class="now-n" data-to="n"><span class="kanji" lang="ja">用意</span></span>
+    <div>
+      <p class="now-of"><span>{p('pl.of', { n: total })}</span> <span data-to="part"></span><strong class="now-kiai" data-to="kiai"></strong></p>
+      <p class="now-name display" data-to="name">Yoi</p>
+      <p data-to="text"><span data-so="competitivo">{p('pl.yoi')}</span><span data-so="tradicional">{p('pl.yoi.trad')}</span></p>
+      <p class="now-meta" data-to="meta"></p>
+    </div>
+  </div>
+
+  <div class="options">
+    <div class="opt" role="group" aria-labelledby="pl-speed">
+      <span id="pl-speed">{p('pl.speed')}</span>
+      <button class="chip" type="button" aria-pressed="false" data-speed="slow">{p('pl.slow')}</button><button class="chip" type="button" aria-pressed="true" data-speed="normal">{p('pl.normal')}</button>
+    </div>
+    <div class="opt" role="group" aria-labelledby="pl-view" aria-describedby="pl-view-hint">
+      <span id="pl-view">{p('pl.view')}</span>
+      <button class="chip" type="button" aria-pressed="true" data-view="behind">{p('pl.behind')}</button><button class="chip" type="button" aria-pressed="false" data-view="front">{p('pl.facing')}</button>
+    </div>
+    <p class="hint" id="pl-view-hint">{p('pl.viewHint')}</p>
+  </div>
+
+  <div class="seq">
+    <h3 id="pl-list">{p('pl.list')}</h3>
+    <div class="seq-box" data-box data-lenis-prevent>
+      <ol role="list" aria-labelledby="pl-list">
+        {moves.map((m) => (
+          <li class="mv" id={`mov-${m.i}`} data-mv data-at={m.at}>
+            <span class="mv-n" data-of="n">{m.n}</span>
+            <div class="mv-body">
+              <p class="mv-name"><a href={`#mov-${m.i}`} data-of="name">{m.nome}</a>
+                {part[m.i - 1].of > 1 && <span class="mv-part" data-of="part">{p('pl.part', { i: part[m.i - 1].part, n: part[m.i - 1].of })}</span>}
+                {m.kiai && <strong class="mv-kiai" data-of="kiai">{p('pl.kiai')}</strong>}</p>
+              <p data-of="text">{tx(m.texto, lang)}</p>
+              <p class="mv-meta" data-of="meta"><span>{m.base.nome}{m.lead && `, ${m.lead}`}</span>{m.tecnica && <a href={href.technique(lang, m.tecnica.id)}>{g.tecnica.get(m.tecnica.id)!.data.nome}</a>}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+</section>
+
+<script>
+  import '../../scripts/pages/kata-player';
+</script>
+
+<style>
+  .player { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .now, .ctrl, .options { display: none; }
+  :global(.has-js) .ctrl { display: block; }
+  :global(.has-js) .now { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-3); align-content: start; }
+  :global(.has-js) .options { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+
+  /* ---- the floor ---- */
+  .floor {
+    position: relative; display: flex; flex-direction: column; height: clamp(18rem, 52svh, 34rem); overflow: hidden;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  }
+  .floor:focus { outline: none; }
+  .floor svg { flex: 1; min-height: 0; width: 100%; overflow: visible; }
+  .edge {
+    position: relative; z-index: 1; align-self: center; padding: 0.15em 0.8em; background: var(--surface);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  }
+  .floor.is-front { flex-direction: column-reverse; }
+  .scene { transform-origin: 50% 50%; transition: transform 0.6s cubic-bezier(0.8, 0, 0.1, 1); }
+  .is-front .scene { transform: rotate(180deg); }
+  .legend { position: absolute; left: var(--space-2); bottom: var(--space-2); display: flex; align-items: center; gap: 0.4em; padding: 0.1em 0.5em; background: var(--surface); font-size: 0.72rem; color: var(--muted); }
+  .key { width: 0.8em; height: 0.8em; border-radius: 50%; border: 2px solid var(--muted); }
+  .key--kiai { margin-left: 0.6em; border: 0; background: var(--red); }
+
+  .tatami { fill: none; stroke: var(--line); stroke-width: 0.012; opacity: 0.7; }
+  .embusen, .leg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .embusen { stroke: var(--line); stroke-width: calc(var(--u) * 5); }
+  .leg { stroke: var(--muted); stroke-width: calc(var(--u) * 2.5); stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .leg.is-done { stroke-dashoffset: 0; opacity: 1; }
+  .leg.is-now { stroke: var(--text); stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset var(--move, 0.4s) cubic-bezier(0.85, 0, 0.1, 1); }
+  .is-on .embusen { opacity: 0.6; }
+
+  /* before it starts: the bare line, with the number of the movement at each end and corner */
+  .stop circle { r: calc(var(--u) * 13); fill: var(--bg); stroke: var(--text); stroke-width: calc(var(--u) * 1.8); }
+  .stop text { fill: var(--text); font: 700 calc(var(--u) * 14) / 1 var(--font-body); text-anchor: middle; dominant-baseline: central; }
+  .stop--kiai circle { fill: var(--red); stroke: var(--red); }
+  .stop--kiai text { fill: var(--on-belt); }
+  :global([data-modo='tradicional']:not([data-theme='light'])) .stop--kiai text { fill: var(--bg); }
+  .is-front .stop text { transform: rotate(180deg); }
+  .stop { transition: opacity 0.3s; }
+  .is-on .stop { opacity: 0; }
+
+  .before, .trace, .kiai-ring, .person { visibility: hidden; }
+  .is-ready .person, .is-on .before, .is-on .trace { visibility: visible; }
+  .before { fill: none; stroke: var(--muted); stroke-width: calc(var(--u) * 1.2); }
+  .trace { fill: none; stroke: var(--muted); stroke-width: calc(var(--u) * 1.4); stroke-dasharray: calc(var(--u) * 1) calc(var(--u) * 5); stroke-linecap: round; }
+
+  /* ---- the body, from above: ink lines over the feet ---- */
+  .person { stroke-linecap: round; stroke-linejoin: round; }
+  .foot { stroke: var(--text); stroke-width: calc(var(--u) * 1.4); --w: 50; }
+  /* the darker the foot, the more weight on it, as in the stance diagrams */
+  .sole, .ball { fill: color-mix(in srgb, var(--text) calc(12% + var(--w) * 0.6%), var(--surface)); }
+  .ball, .air { display: none; }
+  .is-tip .ball, .is-tip .air { display: block; }
+  .is-tip .sole { display: none; }
+  .air { fill: var(--surface); stroke: var(--muted); stroke-dasharray: 3 3; }
+  .shin { fill: none; stroke: var(--muted); stroke-width: calc(var(--u) * 2.2); }
+  .shin.is-kick { stroke: var(--text); stroke-width: calc(var(--u) * 5); }
+  .chest { fill: var(--surface-2); stroke: var(--text); stroke-width: calc(var(--u) * 2); }
+  .skull { fill: var(--text); stroke: var(--surface-2); stroke-width: calc(var(--u) * 1.2); }
+  .face { fill: none; stroke: var(--text); stroke-width: calc(var(--u) * 2); }
+  .arm > path { fill: none; stroke: var(--text); stroke-width: calc(var(--u) * 5); }
+  .fist, .palm { fill: var(--text); stroke: var(--surface); stroke-width: calc(var(--u) * 1); }
+  .palm, .is-open .fist { display: none; }
+  .is-open .palm { display: block; }
+  /* the kiai: the one red moment */
+  .is-kiai .fist, .is-kiai .palm { fill: var(--red); }
+  .kiai-ring { fill: none; stroke: var(--red); stroke-width: calc(var(--u) * 4); }
+  .is-kiai .kiai-ring { visibility: visible; }
+
+  /* ---- the current movement ---- */
+  .now-n { min-width: 1.05em; font-family: var(--font-display); font-size: clamp(3.4rem, 2.4rem + 4vw, 6.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .now-n :global(.kanji) { display: block; width: 1em; font-size: 0.74em; line-height: 1.15; overflow-wrap: anywhere; }
+  .now-of { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6em; max-width: none; min-height: 1.4em; line-height: 1.4; font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+  :global(.player:not(.is-on)) .now-of { visibility: hidden; }
+  .now-kiai { font-family: var(--font-display); font-weight: 400; font-size: 1.9em; line-height: 0.75; text-transform: uppercase; color: var(--accent-text); }
+  .now-name { font-size: var(--step-2); margin-block: var(--space-1); }
+  .now-meta, .mv-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1em; min-height: 40px; font-size: var(--step--1); color: var(--muted); }
+  .now-meta :global(a), .mv-meta a { padding-block: 0.7em; color: var(--text); font-weight: 600; text-underline-offset: 3px; }
+
+  /* ---- controls ---- */
+  .scrub label { display: block; font-size: var(--step--1); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .scrub-track { --thumb: 22px; position: relative; }
+  .scrub input {
+    appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 40px; margin: 0; background: none; cursor: pointer;
+  }
+  .scrub input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(var(--text) 0 0) 0 / calc(var(--p, 0) * 100%) no-repeat var(--line); }
+  .scrub input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(var(--text) 0 0) 0 / calc(var(--p, 0) * 100%) no-repeat var(--line); }
+  .scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: -9px; border: 0; border-radius: 50%; background: var(--text); }
+  .scrub input::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: var(--text); }
+  .tick { position: absolute; top: 5px; left: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb))); width: 3px; height: 8px; translate: -50% 0; background: var(--red); }
+
+  .buttons { display: flex; align-items: center; gap: var(--space-2); }
+  .round, .play { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; height: 48px; border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; transition: border-color 0.2s, transform 0.2s var(--ease-out); }
+  .round { width: 48px; flex: none; }
+  .round:hover { border-color: var(--text); }
+  .round:active, .play:active { transform: scale(0.96); }
+  .round svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .play { flex: 1; max-width: 14rem; border-color: var(--text); background: var(--text); color: var(--bg); font-weight: 700; }
+  .play svg { width: 20px; height: 20px; fill: currentColor; }
+  .i-pause, .is-playing .i-play { display: none; }
+  .is-playing .i-pause { display: block; }
+  .opt { display: flex; align-items: center; gap: var(--space-2); font-size: var(--step--1); color: var(--muted); }
+  .opt .chip { min-height: 40px; color: var(--text); }
+  .opt .chip[aria-pressed='true'] { color: var(--bg); }
+  .hint { flex-basis: 100%; font-size: var(--step--1); line-height: 1.45; color: var(--muted); }
+
+  /* ---- the list ---- */
+  .seq h3 { margin-bottom: var(--space-2); }
+  .seq ol { list-style: none; padding: 0; }
+  :global(.has-js) .seq-box { position: relative; max-height: 45svh; overflow: auto; border-block: 1px solid var(--line); }
+  .mv { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-2); padding: var(--space-3) var(--space-2) var(--space-1); border-left: 4px solid transparent; }
+  .mv + .mv { border-top: 1px solid var(--line); }
+  .mv p { line-height: 1.4; }
+  .mv-n { font-family: var(--font-display); font-size: var(--step-2); line-height: 1; color: var(--muted); }
+  .mv-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7em; }
+  .mv-name a { font-weight: 700; text-decoration: none; }
+  /* the whole row goes to the movement; the technique link stays on top */
+  .mv-name a::after { content: ''; position: absolute; inset: 0; }
+  .mv-name a:focus-visible { outline: none; }
+  .mv-name a:focus-visible::after { outline: 2px solid var(--text); outline-offset: -3px; }
+  .mv-meta a { position: relative; }
+  .mv-part { font-size: var(--step--1); color: var(--muted); }
+  .mv-kiai { color: var(--accent-text); }
+  .mv.is-now { background: var(--surface-2); border-left-color: var(--text); }
+  .mv.is-now .mv-n { color: var(--text); }
+  :global(.has-js) .mv:hover { background: var(--surface); }
+  :global(.has-js) .mv.is-now:hover { background: var(--surface-2); }
+
+  /* wide: everything in one view, the list scrolls in the space the panel leaves */
+  @media (min-width: 960px) {
+    :global(.has-js) .player { grid-template: 'floor now' auto 'floor seq' minmax(12rem, 1fr) 'ctrl seq' auto 'options seq' auto / minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-4) var(--space-5); }
+    .floor { grid-area: floor; height: clamp(22rem, 64svh, 46rem); }
+    .now { grid-area: now; }
+    .ctrl { grid-area: ctrl; }
+    .options { grid-area: options; }
+    .seq { grid-area: seq; }
+    :global(.has-js) .seq { position: relative; }
+    :global(.has-js) .seq-box { position: absolute; inset: 2.6rem 0 0; max-height: none; }
+  }
+  @media (max-width: 480px) { .edge { align-self: flex-end; margin-right: var(--space-2); } } /* room for the legend */
+</style>

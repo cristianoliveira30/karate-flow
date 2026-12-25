@@ -1,0 +1,24 @@
+nome: "Nijushiho"
+kanji: "二十四歩"
+estilo: shotokan
+significado: { pt: "Vinte e quatro passos", en: "Twenty-four steps" }
+ordem: 21
+nivel: 3
+movimentos: 34
+apelidos: ["Niseishi"]
+descricao: { pt: "Corre como água: trechos muito rápidos seguidos de movimentos lentos, quase sem pausa. Ocupa pouco espaço e muda de direção com quase nada, com defesas e golpes de duas mãos e cotoveladas de perto. Tem dois chutes laterais em estocada, saindo de kiba-dachi.", en: "It runs like water: very fast passages followed by slow moves, with almost no pause. It takes up little space and changes direction with almost nothing, with two-handed blocks and strikes and elbows at close range. It has two thrusting side kicks, from kiba-dachi." }
+origem: { pt: "Em Okinawa é o Niseishi, ensinado por Seisho Aragaki. Kenwa Mabuni o aprendeu com ele e o passou a Masatoshi Nakayama, mas Funakoshi também já o conhecia, e o kata era treinado na Universidade Keio no começo dos anos 1930.", en: "In Okinawa it is Niseishi, taught by Seisho Aragaki. Kenwa Mabuni learned it from him and passed it to Masatoshi Nakayama, but Funakoshi already knew it too, and the kata was trained at Keio University in the early 1930s." }
+observe:
+  - { pt: "O primeiro movimento recebe o ataque recuando, sem bater de frente", en: "The first move receives the attack going back, without meeting it head-on" }
+  - { pt: "Rápido e lento se alternam: não deixe tudo no mesmo ritmo", en: "Fast and slow alternate: do not keep everything at one pace" }
+  - { pt: "Nos dois chutes laterais, a perna estica de verdade e volta antes do soco", en: "On the two side kicks, the leg really extends and comes back before the punch" }
+tecnicas: [osae-uke, gyaku-zuki, kakiwake-uke, age-uke, hiji-ate, kake-uke, yoko-geri-kekomi, haito-uchi, gedan-barai, yori-ashi]
+bases: [kokutsu-dachi, zenkutsu-dachi, kiba-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_20Nijushiho.php"
+  - "https://www.jkf.ne.jp/karate-word/kw-niseishi"
+  - "https://andrebertel.blogspot.com/2011/04/japan-kata-training-nijushiho.html"
+videos:
+  - { youtube: "1Y4WNuaojD4", duracao: "0:58", canal: "Tenkai Lokeren", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Nijushiho por Tatsuya Naka, JKA", en: "Nijushiho by Tatsuya Naka, JKA" } }
+  - { youtube: "hjHjAtaOsTE", duracao: "1:26", canal: "Dojo O-Ichiban (JKA)", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Nijushiho por Miki Okada, campeonato da JKA de 2026", en: "Nijushiho by Miki Okada, 2026 JKA championship" } }

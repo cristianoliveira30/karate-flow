@@ -1,0 +1,33 @@
+nome: Nukite
+kanji: 貫手
+traducao: { pt: "Mão em lança", en: "Spear hand" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Shihon-nukite (quatro dedos)", "Yonhon-nukite", "Tate-nukite (mão em pé)", "Hira-nukite (mão deitada)", "Mão de flecha"]
+superficie: { pt: "Ponta dos dedos indicador, médio e anelar, alinhadas", en: "Tips of the index, middle and ring fingers, lined up" }
+wkf: false
+descricao: { pt: "Golpe reto com a ponta dos dedos, para partes sem osso na frente, como a boca do estômago. Os dedos quebram fácil: treine no ar e com muito controle, e nunca aponte para os olhos ou a garganta do parceiro.", en: "A straight thrust with the fingertips to parts with no bone in front, such as the solar plexus. Fingers break easily: train it in the air and with great control, and never aim at a partner’s eyes or throat." }
+bases: [zenkutsu-dachi, sanchin-dachi]
+transicoes:
+  - { id: nukite-contra, de: ataque-neutralizado/ataque, para: null, alvo: chudan, wkf: true, exige: [mao-na-guarda] }
+  - { id: nukite-abertura, de: guarda-aberta/ataque, para: null, alvo: chudan, wkf: true }
+  - { id: nukite-kakie, de: kakie/neutro, para: null, alvo: chudan, wkf: true, estilos: [goju-ryu], exige: [antebraco-colado] }
+passos:
+  - texto: { pt: "Junte os dedos e dobre o médio só o bastante para as pontas ficarem na mesma linha", en: "Press the fingers together and bend the middle one just enough to line up the tips" }
+    detalhe: { pt: "Polegar dobrado e preso ao lado da mão", en: "Thumb bent and tucked against the side of the hand" }
+  - texto: { pt: "Com a outra mão, pressione o braço dele para baixo (osae-uke)", en: "With the other hand, press their arm down (osae-uke)" }
+  - texto: { pt: "Estenda a mão em linha reta, por cima da que pressiona", en: "Thrust the hand in a straight line, over the pressing one" }
+    erro: { pt: "Deixar a mão frouxa ou o punho dobrado: os dedos é que se machucam", en: "Leaving the hand soft or the wrist bent: your fingers take the damage" }
+  - texto: { pt: "Recolha rápido, para ele não segurar seus dedos", en: "Pull back fast, so they cannot catch your fingers" }
+nos_estilos:
+  shotokan: { pt: "Está no Heian Nidan e no Heian Sandan: mão em pé, com a outra pressionando por baixo.", en: "It is in Heian Nidan and Heian Sandan: hand vertical, with the other one pressing below." }
+  goju-ryu: { pt: "Abre o kata Shisochin: três nukite seguidos, avançando em sanchin-dachi.", en: "It opens the kata Shisochin: three nukite in a row, stepping in sanchin-dachi." }
+  kyokushin: { pt: "Fica no treino básico e nos katas. Na luta, nukite no rosto ou no pescoço é falta.", en: "It stays in basics and kata. In fighting, nukite to the face or neck is a foul." }
+vitais: [olhos, garganta, plexo-solar]
+tradicional: { pt: "Vai aonde não há osso para proteger: olhos, garganta, plexo. A outra mão pressiona o braço dele e abre a passagem. É último recurso, para quem corre perigo real, porque o dano não volta atrás. No dojo, nunca na direção dos olhos ou da garganta de alguém.", en: "It goes where no bone gives protection: eyes, throat, solar plexus. The other hand presses their arm down and clears the way. It is a last resort, for real danger, because the damage cannot be undone. In the dojo, never toward anyone’s eyes or throat." }
+contras: [osae-uke, soto-uke, gedan-barai]
+encadeia: [uraken-uchi, tettsui-uchi, oi-zuki]
+videos:
+  - { youtube: YnJPCYkRUtM, duracao: "8:55", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Nukite no exame da faixa amarela para a vermelha", en: "Nukite for the yellow to red belt test" } }
+  - { youtube: n42Fya_S6oc, duracao: "1:33", canal: "RG MARTIAL ARTS", idioma: en, estilo: kyokushin, titulo: { pt: "A mão em lança no kihon do Kyokushin", en: "The spear hand in Kyokushin kihon" } }

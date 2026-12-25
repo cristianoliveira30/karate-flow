@@ -1,0 +1,7 @@
+nome: { pt: "Braços em contato", en: "Arms in contact" }
+japones: { romaji: "Kakie", kanji: カキエ }
+categoria: contato
+ordem: 1
+estilos: [goju-ryu]
+papeis: { neutro: { vantagem: 5 } }
+descricao: { pt: "Os antebraços se tocam e cada um sente a força do outro. É o treino de mãos coladas do Goju-ryu: empurrar, ceder e achar a abertura pelo tato.", en: "Forearms touch and each side feels the other’s force. It is Goju-ryu’s sticking-hands drill: push, yield and find the opening by touch." }

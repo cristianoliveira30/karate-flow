@@ -1,0 +1,24 @@
+nome: "Tensho"
+kanji: "転掌"
+estilo: kyokushin
+significado: { pt: "Palmas que giram", en: "Turning palms" }
+ordem: 20
+nivel: 3
+movimentos: 20
+descricao: { pt: "O par macio do Sanchin, sempre de frente: três passos para a frente e dois para trás. As mãos abertas repetem um ciclo de quatro partes, enganchar, pressionar, erguer o pulso e empurrar: primeiro a direita, depois a esquerda, depois as duas.", en: "The soft partner of Sanchin, always facing front: three steps forward and two back. The open hands repeat a four-part cycle, hook, press, raise the wrist and push: first the right, then the left, then both." }
+origem: { pt: "Criado por Chojun Miyagi no Goju-ryu. Era um dos katas preferidos de Oyama. No currículo de 2022 da IKO ele só aparece perto do 5º dan; em outras organizações vem antes.", en: "Created by Chojun Miyagi in Goju-ryu. It was one of Oyama’s favorite kata. In the IKO’s 2022 syllabus it only appears close to 5th dan; in other organizations it comes earlier." }
+observe:
+  - { pt: "Pulso solto, barriga firme", en: "Loose wrist, firm belly" }
+  - { pt: "Puxe o ar antes de cada pressão e solte com ibuki", en: "Breathe in before each press and let it out with ibuki" }
+bunkai: { pt: "O dorso do pulso sobe e desvia o ataque ao rosto, e a mão em faca desce na clavícula. Quando alguém agarra a sua mão, o pulso varre para o lado, solta a pegada e a palma empurra o tronco. Com parceiro, a mão em faca só encosta.", en: "The back of the wrist rises and turns aside an attack to the face, and the knife hand comes down on the collarbone. When someone grabs your hand, the wrist brushes to the side, breaks the grip and the palm pushes the torso. With a partner, the knife hand only touches." }
+equivalentes: [tensho-goju]
+tecnicas: [uchi-uke, kake-uke, teisho-uchi, shuto-uchi, nukite, mawashi-uke, koken-uchi]
+bases: [sanchin-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/tensho.html"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+videos:
+  - { youtube: "zD8_qf0zFFE", duracao: "1:23", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Tensho completo", en: "Tensho, full kata" } }

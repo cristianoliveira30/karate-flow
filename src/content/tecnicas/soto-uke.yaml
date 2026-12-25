@@ -1,0 +1,40 @@
+nome: Soto-uke
+kanji: 外受け
+traducao: { pt: "Defesa de fora para dentro", en: "Outside-in block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Soto ude-uke", "Chudan soto-uke", "Uchi-uke (Goju-ryu)"]
+superficie: { pt: "Antebraço, do lado do dedo mínimo", en: "Forearm, little-finger side" }
+descricao: { pt: "O braço sai de perto da orelha e cruza na frente do corpo, de fora para dentro, tirando do centro um soco ao tronco. Cuidado com o nome: em escolas de Goju-ryu este mesmo movimento se chama uchi-uke.", en: "The arm starts near the ear and crosses in front of the body, from outside in, taking a punch to the torso off the center line. Mind the name: Goju-ryu schools call this same movement uchi-uke." }
+bases: [zenkutsu-dachi, neko-ashi-dachi, sanchin-dachi]
+transicoes:
+  - { id: soto-uke-neutraliza, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque }
+  - id: soto-uke-por-fora
+    de: ataque-em-linha/defesa
+    para: lateral/ataque
+    exige: [deai]
+    passos:
+      - texto: { pt: "Saia um pouco para o lado de fora do braço que ataca", en: "Step slightly to the outside of the attacking arm" }
+      - texto: { pt: "Bata no antebraço dele de fora para dentro, girando o quadril junto", en: "Strike their forearm from outside in, turning the hips with it" }
+        detalhe: { pt: "O braço dele cruza na frente do próprio corpo e atrapalha a outra mão", en: "Their arm crosses their own body and gets in the way of the other hand" }
+      - texto: { pt: "Contra-ataque as costelas que ficaram viradas para você", en: "Counter to the ribs now facing you" }
+  - { id: soto-uke-sob-pressao, de: pressao/defesa, para: lateral/ataque, exige: [fim-do-ataque] }
+passos:
+  - texto: { pt: "Leve o punho para perto da orelha, com o cotovelo alto e aberto", en: "Bring the fist up near your ear, elbow high and open" }
+  - texto: { pt: "Desça o antebraço para o centro do corpo, girando o quadril na mesma direção", en: "Bring the forearm down to the center of the body, turning the hips the same way" }
+    erro: { pt: "Usar só o braço: sem o quadril, a defesa fica fraca e chega tarde", en: "Using only the arm: without the hips the block is weak and late" }
+  - texto: { pt: "Pare na linha do centro, com o punho na altura do ombro e o cotovelo a um punho das costelas", en: "Stop at the center line, fist at shoulder height and elbow one fist from the ribs" }
+    erro: { pt: "Passar muito do centro: o outro lado do corpo fica aberto", en: "Swinging far past the center: the other side of your body opens up" }
+  - texto: { pt: "Responda com o soco da outra mão, aproveitando o giro de volta do quadril", en: "Answer with the other hand, using the hips as they turn back" }
+nos_estilos:
+  shotokan: { pt: "Soto-uke vem de fora para dentro. O nome diz de onde o braço sai: soto é fora. Termina com o quadril de lado.", en: "Soto-uke travels from outside in. The name says where the arm comes from: soto is outside. It ends with the hips turned to the side." }
+  goju-ryu: { pt: "Aqui os nomes costumam trocar: a defesa para dentro é uchi-uke, e soto-uke é a que vai para fora. Pergunte ao seu professor. No Brasil, o exame da Federação Paulista pede este uchi-uke em neko-ashi-dachi.", en: "Here the names usually swap: the inward block is uchi-uke, and soto-uke is the one going outward. Ask your teacher. In Brazil, the São Paulo federation’s exam asks for this uchi-uke in neko-ashi-dachi." }
+  kyokushin: { pt: "Chudan soto-uke, com o mesmo sentido do Shotokan: de fora para dentro. É uma das primeiras defesas do programa.", en: "Chudan soto-uke, same direction as Shotokan: from outside in. It is one of the first blocks in the syllabus." }
+tradicional: { pt: "Feito com o corpo inteiro, já é um golpe no braço que ataca, para ele pensar antes de mandar outro. Em outra leitura, a mão que volta segura o pulso dele e o antebraço pressiona o cotovelo esticado. Cotovelo quebra fácil: pressão lenta, e solte ao primeiro sinal.", en: "Done with the whole body, it is already a strike on the attacking arm, so they think twice before sending another. In another reading, the returning hand holds their wrist and the forearm presses the straight elbow. Elbows break easily: press slowly, and release at the first signal." }
+contras: [kagi-zuki, mawashi-geri]
+encadeia: [gyaku-zuki, hiji-ate, uraken-uchi]
+videos:
+  - { youtube: "g6yvaoIi6aU", duracao: "22:17", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Soto-uke para iniciantes", en: "Soto-uke for beginners" } }
+  - { youtube: "YbetlAnKqUk", duracao: "4:16", canal: "Seamus O'Dowd", idioma: en, estilo: shotokan, titulo: { pt: "Soto-uke passo a passo", en: "Soto-uke step by step" } }
+  - { youtube: "D2fdO_QepKs", duracao: "2:36", canal: "Kyokushin Philly", idioma: en, estilo: kyokushin, titulo: { pt: "Chudan soto-uke no Kyokushin", en: "Chudan soto-uke in Kyokushin" } }

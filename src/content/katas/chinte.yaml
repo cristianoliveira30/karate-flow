@@ -1,0 +1,25 @@
+nome: "Chinte"
+kanji: "珍手"
+estilo: shotokan
+significado: { pt: "Mãos raras", en: "Rare hands" }
+ordem: 19
+nivel: 3
+movimentos: 32
+apelidos: ["Shoin"]
+descricao: { pt: "Reúne golpes de mão que quase não aparecem em outros katas: o martelo da mão descendo em arco, o tate-zuki, a ponta de dois dedos e o soco em tesoura. É redondo onde o Shotokan costuma ser reto, e alterna trechos calmos e fortes. Termina com três pulinhos, com os pés juntos.", en: "It gathers hand techniques that hardly appear in other kata: the hammer fist coming down in an arc, tate-zuki, the two-finger thrust and the scissor punch. It is round where Shotokan is usually straight, and it alternates calm and strong passages. It ends with three small hops, feet together." }
+origem: { pt: "Num artigo de 1914, Gichin Funakoshi já citava o Chinte entre os katas que um náufrago teria ensinado em Tomari, em Okinawa. Fora isso, pouco se sabe da origem. Shoin é outro nome dele.", en: "In a 1914 article, Gichin Funakoshi already listed Chinte among the kata said to have been taught by a castaway in Tomari, Okinawa. Beyond that, little is known of its origin. Shoin is another name for it." }
+observe:
+  - { pt: "Os golpes com os dedos miram pontos frágeis, como os olhos: em dupla, só marque de longe", en: "The finger strikes aim at weak points such as the eyes: with a partner, only show them from a distance" }
+  - { pt: "Os movimentos circulares não param no meio do caminho", en: "The circular moves do not stop halfway" }
+  - { pt: "Nos três pulinhos do fim o corpo fica ereto e calmo", en: "On the three hops at the end the body stays upright and calm" }
+tecnicas: [tate-zuki, nukite, tettsui-uchi, teisho-uchi, mae-geri]
+bases: [fudo-dachi, zenkutsu-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://karate.groups.stanford.edu/resources/kata"
+  - "https://garenewing.co.uk/kanzenki/kata_23Chinte.php"
+  - "https://andrebertel.blogspot.com/2008/10/chinte.html"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-3-seisan-wanshu-chinto-jitte-jion-kata/"
+videos:
+  - { youtube: "gEfqrojMyMY", duracao: "2:11", canal: "JKATSKC", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Chinte por Kyoko Akiyama, campeonato japonês da JKA de 2025", en: "Chinte by Kyoko Akiyama, 2025 All Japan" } }
+  - { youtube: "gMqhZpECa_c", duracao: "1:08", canal: "iZafod", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Chinte por Enoeda sensei", en: "Chinte by Enoeda sensei" } }

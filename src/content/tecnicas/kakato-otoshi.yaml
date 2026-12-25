@@ -1,0 +1,33 @@
+nome: Kakato-otoshi
+kanji: 踵落とし
+traducao: { pt: "Chute machado", en: "Axe kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 3
+apelidos: [Kakato-geri, Oroshi kakato-geri]
+superficie: { pt: "Kakato (calcanhar); a sola, quando o contato tem que ser leve", en: "Kakato (heel); the sole, when contact must be light" }
+descricao: { pt: "O nome quer dizer “queda do calcanhar”: a perna sobe esticada acima da cabeça dele e o calcanhar cai de cima, no rosto, no ombro ou no peito. Passa por cima de uma guarda que só protege a frente e os lados.", en: "The name means “heel drop”: the leg swings up above their head and the heel drops from above onto the face, shoulder or chest. It goes over a guard that only covers front and sides." }
+bases: [kumite-dachi]
+transicoes:
+  - { id: kakato-otoshi-guarda-aberta, de: guarda-aberta/ataque, para: null, alvo: jodan, exige: [apos-finta] }
+  - { id: kakato-otoshi-pressao, de: pressao/ataque, para: null, alvo: jodan }
+  - { id: kakato-otoshi-puxa-guarda, de: media/neutro, para: guarda-aberta/ataque, alvo: jodan }
+passos:
+  - texto: { pt: "Deslize o pé de apoio para perto e lance a perna para cima, um pouco por fora do alvo", en: "Slide the supporting foot in and swing the leg up, slightly outside the target" }
+    detalhe: { pt: "Por fora ou por dentro: o arco livra os braços dele na subida", en: "From outside or inside: the arc clears their arms on the way up" }
+  - texto: { pt: "Passe do alvo: o calcanhar tem que estar acima da cabeça dele antes de descer", en: "Go past the target: the heel must be above their head before it comes down" }
+    erro: { pt: "Chutar baixo e descer sem altura: a perna só apoia no ombro dele", en: "Too low, with no height to drop from: the leg just rests on their shoulder" }
+  - texto: { pt: "Puxe o calcanhar para baixo com a perna quase esticada e o quadril indo junto", en: "Pull the heel down with the leg almost straight and the hips following" }
+    detalhe: { pt: "Nunca caia com força na nuca. Com parceiro, desça devagar e encoste a sola no ombro ou no peito", en: "Never drop it hard on the back of the neck. With a partner, come down slowly and touch the shoulder or chest with the sole" }
+  - texto: { pt: "Pise na frente dele já com as mãos altas: você está na distância curta", en: "Land in front of them with your hands already high: you are now at close distance" }
+    erro: { pt: "Inclinar para trás e ficar parado em uma perna, pronto para ser varrido", en: "Leaning back and standing on one leg, ready to be swept" }
+nos_estilos:
+  shotokan: { pt: "É técnica de kumite, treinada fora do kihon básico, e desce com controle: um golpe sem freio na cabeça é punido.", en: "It is a kumite technique, trained outside basic kihon, and comes down under control: an unbraked blow to the head is penalized." }
+  kyokushin: { pt: "Está no programa como oroshi kakato-geri, por dentro (uchi) e por fora (soto), e bate com contato total.", en: "It is in the syllabus as oroshi kakato-geri, inward (uchi) and outward (soto), and lands with full contact." }
+vitais: [clavicula]
+tradicional: { pt: "É chute de kumite, não de defesa pessoal: a perna sobe demais, você fica em um pé só e ele pode segurar ou varrer. O calcanhar que cai pode quebrar a clavícula. Com parceiro, só encoste.", en: "It is a kumite kick, not a self-defense one: the leg goes too high, you stand on one foot and they can catch or sweep you. A falling heel can break the collarbone. With a partner, only touch." }
+contras: [juji-uke, tai-sabaki, age-uke, ashi-barai]
+encadeia: [gyaku-zuki, shita-zuki, mawashi-geri]
+videos:
+  - { youtube: EZbrtjmmHwo, duracao: "4:49", canal: "O Samurai Moderno", idioma: pt, titulo: { pt: "Kakato-geri explicado e aplicado, no Kudo", en: "Kakato-geri explained and applied, in Kudo" } }
+  - { youtube: V7waDYYwoPs, duracao: "1:31", canal: "Saikou Karate", idioma: en, estilo: kyokushin, titulo: { pt: "O chute machado no karatê de contato total", en: "The axe kick in full contact karate" } }

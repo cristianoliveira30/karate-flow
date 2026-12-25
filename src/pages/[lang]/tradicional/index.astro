@@ -1,0 +1,209 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EstiloTag from '../../../components/content/EstiloTag.astro';
+import Head from '../../../components/traditional/Head.astro';
+import VitalMap from '../../../components/traditional/VitalMap.astro';
+import '../../../components/traditional/traditional.css';
+import { dojoKun } from '../../../i18n/fundamentals';
+import { estilos } from '../../../i18n/terms';
+import {
+  compare, discipline, forge, forgeLead, fullContact, help, ikken, kumite, law, leave, limit, parts, scene, self, sente, senteEnd, sources, tk,
+} from '../../../i18n/traditional';
+import { href, langs, tx, type Lang } from '../../../i18n/ui';
+import { loadGraph } from '../../../lib/graph';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const s = tk(lang);
+const g = await loadGraph();
+
+const trad = (path: string, hash = '') => `${path}?modo=tradicional${hash}`; // the next page keeps this mode
+const explorer = trad(href.home(lang), '#explorer');
+const withBunkai = estilos.flatMap((e) => g.katas.filter((k) => k.data.estilo === e && k.data.bunkai).toSorted((a, b) => a.data.ordem - b.data.ordem).slice(0, 2));
+---
+
+<Base lang={lang} title={s('title')} description={s('description')} tradicional>
+  <script is:inline>document.documentElement.classList.add('has-js');</script>
+  <div class="tk">
+    <section class="tk-hero" aria-labelledby="tk-title">
+      <span class="tk-hero-kanji kanji" lang="ja" aria-hidden="true">撃</span>
+      <div class="container">
+        <p class="eyebrow">{s('eyebrow')}</p>
+        <h1 id="tk-title"><span>{s('hero.1')}</span> <span>{s('hero.2')}</span> <span>{s('hero.3')}</span></h1>
+        <div class="tk-hero-text">
+          <p class="tk-lead">{s('lead')}</p>
+          <p class="tk-ctas"><a class="btn btn--primary" href={explorer}>{s('cta.play')}</a><a class="btn" href="#vitais">{s('cta.vitals')}</a></p>
+        </div>
+      </div>
+      <nav class="tk-index" aria-label={s('index')}>
+        <ol class="container">
+          {Object.entries(parts).map(([id, p]) => <li><a href={`#${id}`}><span class="kanji" lang="ja" aria-hidden="true">{p.n}</span>{tx(p.title, lang)}</a></li>)}
+        </ol>
+      </nav>
+    </section>
+
+    <section class="tk-scene" aria-label={s('scene')} data-scene>
+      <div class="tk-stage">{scene.map((f, i) => <p class:list={{ 'is-on': !i }}><span>{tx(f, lang)}</span></p>)}</div>
+    </section>
+
+    <section class="tk-part tk-part--compare" id="muda" aria-labelledby="muda-title">
+      <div class="container tk-head"><Head lang={lang} part="muda" /></div>
+      {compare.map((row) => (
+        <div class="tk-row">
+          <h3 class="container">{tx(row.q, lang)}</h3>
+          <div class="tk-split">
+            <div class="tk-sport"><p class="eyebrow">{s('compare.sport')}</p><p>{tx(row.sport, lang)}</p></div>
+            <div class="tk-bone"><div class="tk-trad"><p class="eyebrow">{s('compare.trad')}</p><p>{tx(row.trad, lang)}</p></div></div>
+          </div>
+        </div>
+      ))}
+      <p class="container tk-note"><span>{s('compare.note')}</span></p>
+    </section>
+
+    <section class="tk-part tk-part--ikken" id="golpe" aria-labelledby="golpe-title">
+      <div class="container tk-ikken">
+        <Head lang={lang} part="golpe" />
+        <p class="tk-word"><strong>Ikken hissatsu</strong> <span>“{s('ikken.literal')}”</span></p>
+        <div class="tk-text">{ikken.map((p) => <p>{tx(p, lang).split(/(\p{sc=Han}+)/u).map((x, i) => (i % 2 ? <span class="kanji" lang="ja">{x}</span> : x))}</p>)}</div>
+      </div>
+      <div class="container tk-sente">
+        <h3><span class="kanji" lang="ja">空手に先手なし</span> {s('sente.title')}</h3>
+        <p class="tk-romaji" lang="ja-Latn">Karate ni sente nashi</p>
+        <ul>
+          {sente.map((q) => (
+            <li>
+              <blockquote>“{tx(q.quote, lang)}”</blockquote>
+              <p class="tk-who"><b>{q.who}</b><br />{tx(q.when, lang)}</p>
+              <p>{tx(q.note, lang)}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="tk-lead">{tx(senteEnd, lang)}</p>
+      </div>
+    </section>
+
+    <section class="tk-part tk-part--vitals" id="vitais" aria-labelledby="vitais-title">
+      <div class="tk-wide tk-head">
+        <Head lang={lang} part="vitais" />
+        <p class="tk-lead">{s('vital.care')}</p>
+      </div>
+      <div class="tk-wide"><VitalMap lang={lang} /></div>
+    </section>
+
+    <section class="tk-part tk-bone" id="forja" aria-labelledby="forja-title">
+      <div>
+        <div class="container tk-head"><Head lang={lang} part="forja" /></div>
+        <div class="container tk-300">
+          <p class="tk-number" data-cut>300 <span>{s('forge.side')}</span></p>
+          <p class="tk-lead">{tx(forgeLead, lang)}</p>
+        </div>
+        <ul class="container tk-rows">
+          {forge.map((f) => (
+            <li id={f.id}>
+              <h3><span class="kanji" lang="ja" aria-hidden="true">{f.kanji}</span>{f.name}</h3>
+              <p>{tx(f.text, lang)}</p>
+              <p class="tk-care"><b>{s('forge.care')}</b> {tx(f.care, lang)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="tk-part" id="kumite" aria-labelledby="kumite-title">
+      <div class="container tk-head"><Head lang={lang} part="kumite" /></div>
+      <ol class="container tk-rows tk-rows--two">
+        {kumite.map((k) => (
+          <li>
+            <h3><span class="kanji" lang="ja" aria-hidden="true">{k.kanji}</span>{k.tech && g.tecnica.has(k.tech) ? <a href={trad(href.technique(lang, k.tech))}>{k.name}</a> : k.name}</h3>
+            <p>{tx(k.text, lang)}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="container tk-full">
+        <h3 class="tk-shout" data-cut>{s('full.title')}</h3>
+        <p class="tk-lead">{s('full.lead')}</p>
+        <ul>
+          {fullContact.map((f) => (
+            <li>
+              <h4><span class="kanji" lang="ja" aria-hidden="true">{f.kanji}</span>{f.name}</h4>
+              <p>{tx(f.rule, lang)}</p>
+              <p class="muted">{tx(f.now, lang)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="tk-part tk-bone" id="disciplina" aria-labelledby="disciplina-title">
+      <div>
+        <div class="container tk-head"><Head lang={lang} part="disciplina" /></div>
+        <ul class="container tk-rei">
+          {discipline.map((d) => <li><h3><span class="kanji" lang="ja" aria-hidden="true">{d.kanji}</span>{d.name}</h3><p>{tx(d.text, lang)}</p></li>)}
+        </ul>
+        <div class="container tk-kun">
+          <h3>{s('rei.kun')}</h3>
+          <ol role="list">
+            {dojoKun.map((k) => <li><span class="kanji" lang="ja">{k.jp}</span><span>{tx(k.text, lang)}</span></li>)}
+          </ol>
+          <EstiloTag estilo="shotokan" />
+        </div>
+      </div>
+    </section>
+    <section class="tk-part tk-limit" aria-labelledby="limite-title">
+      <div class="container">
+        <h3 class="tk-shout" id="limite-title" data-cut>{s('rei.limit')}</h3>
+        <div>
+          {limit.map((p) => <p class="tk-lead">{tx(p, lang)}</p>)}
+          <h4>{s('rei.leave')}</h4>
+          <ul>{leave.map((l) => <li>{tx(l, lang)}</li>)}</ul>
+          <p class="muted">{tx(help, lang)}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tk-part tk-part--self" id="defesa" aria-labelledby="defesa-title">
+      <div class="container tk-head"><Head lang={lang} part="defesa" /></div>
+      <ol class="tk-steps">
+        {self.map((x) => <li><div class="container"><h3 class="tk-shout" data-cut>{tx(x.title, lang)}</h3><p>{tx(x.text, lang)}</p></div></li>)}
+      </ol>
+      <div class="container tk-law">
+        <h3>{s('self.law')}</h3>
+        <div>
+          <blockquote>“{tx(law.quote, lang)}”</blockquote>
+          <p class="tk-who">{s('self.lawSource')}</p>
+          <p>{tx(law.text, lang)}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tk-part tk-end tk-bone" aria-labelledby="treine-title">
+      <div>
+        <div class="container">
+          <h2 class="tk-shout" id="treine-title" data-cut>{s('end.title')}</h2>
+          <ul>
+            <li><h3><a href={explorer}>{s('end.play')}</a></h3><p>{s('end.playBody')}</p></li>
+            <li>
+              <h3><a href={trad(href.katas(lang))}>{s('end.kata')}</a></h3><p>{s('end.kataBody')}</p>
+              {withBunkai.length > 0 && <p class="tk-katas">{s('end.bunkai')}: {withBunkai.map((k, i) => <>{i > 0 && ', '}<a href={trad(href.kata(lang, k.id))}>{k.data.nome}</a></>)}.</p>}
+            </li>
+            <li><h3><a href={trad(href.fundamentals(lang))}>{s('end.fund')}</a></h3><p>{s('end.fundBody')}</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tk-sources container" id="fontes" aria-labelledby="fontes-title">
+      <h2 id="fontes-title">{s('sources')}</h2>
+      <p class="muted">{s('sources.lead')}</p>
+      <div>
+        {sources.map((group) => (
+          <div>
+            <h3>{tx(group.topic, lang)}</h3>
+            <ul>{group.items.map((i) => <li>{i.url ? <a href={i.url}>{i.name}</a> : <b>{i.name}</b>}: {tx(i.note, lang)}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+  <script>import '../../../scripts/pages/traditional';</script>
+</Base>

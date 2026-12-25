@@ -1,0 +1,48 @@
+nome: Sune-uke
+kanji: 脛受け
+traducao: { pt: "Defesa com a canela", en: "Shin block" }
+tipo: uke
+estilos: [goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Hiza-uke (Goju-ryu)", "Bloqueio de canela"]
+superficie: { pt: "Parte alta da canela, logo abaixo do joelho", en: "Upper shin, just below the knee" }
+descricao: { pt: "A perna sobe dobrada e recebe o chute baixo na parte mais dura da canela. É a resposta natural ao chute na coxa: com o joelho no alto, quem sente mais é quem chutou.", en: "The leg comes up bent and meets the low kick with the hardest part of the shin. It is the natural answer to a thigh kick: with your knee up, the kicker is the one who feels it most." }
+bases: [kumite-dachi, tsuru-ashi-dachi, moto-dachi]
+transicoes:
+  - { id: sune-uke-para-o-chute-baixo, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque, exige: [pe-da-frente-livre] }
+  - id: sune-uke-desequilibra
+    de: ataque-em-linha/defesa
+    para: desequilibrado/ataque
+    exige: [troca-de-apoio]
+    passos:
+      - texto: { pt: "Suba o joelho um pouco para fora, na direção do chute", en: "Raise the knee slightly outward, toward the kick" }
+      - texto: { pt: "Encontre a canela dele antes que o chute ganhe toda a força", en: "Meet their shin before the kick reaches full power" }
+      - texto: { pt: "Pise para a frente com a mesma perna: ele volta com um pé só no chão", en: "Step forward with the same leg: they come back with one foot on the floor" }
+  - { id: sune-uke-na-pressao, de: pressao/defesa, para: curta/neutro, exige: [guarda-fechada] }
+  - { id: sune-uke-guarda-aberta, de: guarda-aberta/defesa, para: curta/neutro, exige: [pe-da-frente-livre] }
+  - id: sune-uke-no-chao
+    de: caido/defesa
+    para: pressao/defesa
+    passos:
+      - texto: { pt: "Caiu de costas: recolha os joelhos e aponte os pés para ele", en: "You landed on your back: pull in your knees and point your feet at them" }
+      - texto: { pt: "Use as canelas como escudo entre ele e o seu tronco", en: "Use your shins as a shield between them and your torso" }
+      - texto: { pt: "Proteja a cabeça com os braços e levante na primeira folga", en: "Guard your head with your arms and stand up at the first gap" }
+        detalhe: { pt: "É para defesa pessoal. No torneio de Kyokushin, atacar quem caiu é falta", en: "This is for self-defense. In Kyokushin tournaments, attacking a downed opponent is a foul" }
+passos:
+  - texto: { pt: "Passe o peso para a perna de apoio sem inclinar o tronco", en: "Shift your weight to the supporting leg without leaning" }
+  - texto: { pt: "Suba o joelho até a altura do cotovelo e puxe a ponta do pé para cima", en: "Raise the knee to elbow height and pull the toes up" }
+    detalhe: { pt: "O pé tenso protege o tornozelo; o cotovelo encosta na coxa e fecha o espaço", en: "The tensed foot protects the ankle; the elbow touches the thigh and closes the gap" }
+  - texto: { pt: "Vire a canela para o chute e receba logo abaixo do joelho", en: "Turn the shin toward the kick and take it just below the knee" }
+    erro: { pt: "Receber com o meio da canela ou com o tornozelo: dói e machuca", en: "Taking it on the middle of the shin or the ankle: it hurts and injures" }
+  - texto: { pt: "Desça o pé já chutando ou socando", en: "Put the foot down already kicking or punching" }
+    detalhe: { pt: "Comece com caneleira e chutes leves; a canela se acostuma aos poucos", en: "Start with shin guards and light kicks; the shin adapts little by little" }
+nos_estilos:
+  goju-ryu: { pt: "Nas listas do estilo o nome é hiza-uke, defesa com o joelho. A ideia é próxima: levantar a perna para proteger a coxa e a virilha.", en: "On the style’s lists the name is hiza-uke, knee block. The idea is close: lifting the leg to protect the thigh and groin." }
+  kyokushin: { pt: "É indispensável, porque o chute baixo é um dos golpes principais da luta. Treina-se para fora (soto) e para dentro (uchi), conforme o lado do chute.", en: "Essential, because the low kick is one of the main weapons in fighting. It is trained outward (soto) and inward (uchi), depending on the side of the kick." }
+tradicional: { pt: "Sem regra, o chute também vem no joelho, na virilha e na canela, e a perna que sobe cobre os três. A canela se prepara em anos de contato leve e repetido, não batendo em poste. Desça o pé já em cima dele: pisar, chutar ou entrar.", en: "With no rules, kicks also come at the knee, the groin and the shin, and the rising leg covers all three. Shins are prepared over years of light, repeated contact, not by hitting posts. Bring the foot down right on top of them: stamp, kick or go in." }
+contras: [mae-geri, ashi-barai]
+encadeia: [gedan-mawashi-geri, gyaku-zuki, mawashi-geri]
+videos:
+  - { youtube: "beUuQmZEXc0", duracao: "1:19", canal: "Kyokushin \"Nagata\" Kaikan", idioma: pt, estilo: kyokushin, titulo: { pt: "Defesa de canela para dentro e para fora", en: "Shin block, inward and outward" } }
+  - { youtube: "iXXusPGJgHc", duracao: "2:05", canal: "Judd Reid Chikara Kyokushin", idioma: en, estilo: kyokushin, titulo: { pt: "Defender o chute baixo e atacar junto", en: "Blocking low kicks while attacking" } }
+  - { youtube: "ZrLQcfK2Nh4", duracao: "1:46", canal: "Elite Martial Arts Richmond", idioma: en, estilo: kyokushin, titulo: { pt: "Defesa do chute baixo com contra-ataque", en: "Low kick defense and counter" } }

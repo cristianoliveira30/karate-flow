@@ -1,0 +1,40 @@
+---
+// One glyph per technique tipo, so the kind of move reads by SHAPE (never by color).
+// Decorative: always rendered next to a text label.
+interface Props { tipo: string; size?: number; class?: string }
+const { tipo, size = 24, class: cls } = Astro.props;
+
+const glyphs: Record<string, string> = {
+  // a fist going straight in
+  tsuki: '<path d="M3 12h11"/><path d="m10.5 7.5 4.5 4.5-4.5 4.5"/><path d="M19.5 6v12"/>',
+  // a hand swinging in on an arc
+  uchi: '<path d="M4 18C4 9 10 5 18 6"/><path d="M14 2.8 18.2 6l-3.4 4"/><path d="M8 20h12"/>',
+  // a leg: hip, knee, foot
+  keri: '<circle cx="6" cy="5" r="2.2"/><path d="M6.5 7.2 10 14l10-5"/><path d="M10 14 8 21"/>',
+  // an incoming line stopped by a wall
+  uke: '<path d="M2.5 12H9"/><path d="M13 4v16"/><path d="M17 7v10"/><path d="M21 10v4"/>',
+  // two footprints leaving the line
+  sabaki: '<path d="M12 3v18" stroke-dasharray="2.5 2.5"/><path d="M5 17c0-6 5-5 13-5"/><path d="m14.5 8.5 3.8 3.5-3.8 3.5"/>',
+  // the support taken away
+  nage: '<path d="M4 20h16"/><path d="M9 20 15 5"/><path d="M19 13a8 8 0 0 0-3-7"/><path d="m20.8 10-1.8 3.4-3.2-2"/>',
+  // two arms hooked together
+  kumi: '<path d="M4 6c7 0 8 3 8 6s1 6 8 6"/><path d="M20 6c-7 0-8 3-8 6s-1 6-8 6"/>',
+};
+const glyph = glyphs[tipo] ?? glyphs.sabaki;
+---
+
+<svg
+  class:list={['tipo-icon', cls]}
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  data-tipo={tipo}
+  set:html={glyph}
+/>

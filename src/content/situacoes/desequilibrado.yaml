@@ -1,0 +1,6 @@
+nome: { pt: "Adversário desequilibrado", en: "Opponent off balance" }
+japones: { romaji: "Kuzushi", kanji: 崩し }
+categoria: desequilibrio
+ordem: 1
+papeis: { ataque: { vantagem: 8 }, defesa: { vantagem: 2 } }
+descricao: { pt: "O pé de apoio saiu do lugar ou o peso foi puxado. Enquanto procura o chão, o adversário não ataca nem defende bem.", en: "The supporting foot moved or the weight was pulled. While searching for the floor, the opponent can neither attack nor defend well." }

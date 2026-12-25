@@ -1,0 +1,244 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Donate from '../../../components/support/Donate.astro';
+import EstiloTag from '../../../components/content/EstiloTag.astro';
+import PageMotion from '../../../components/content/PageMotion.astro';
+import StateLink from '../../../components/content/StateLink.astro';
+import TipoIcon from '../../../components/content/TipoIcon.astro';
+import VideoList from '../../../components/content/VideoList.astro';
+import AdvantageMeter from '../../../components/technique/AdvantageMeter.astro';
+import PointsTag from '../../../components/technique/PointsTag.astro';
+import StyleFilter from '../../../components/technique/StyleFilter.astro';
+import '../../../components/content/content.css';
+import '../../../components/technique/filters.css';
+import { href, langs, tx, type Lang } from '../../../i18n/ui';
+import { alvoLabel, categoriaLabel, estilos, label, papelLabel, tipoPlural } from '../../../i18n/terms';
+import { pg } from '../../../i18n/pages';
+import { incoming, loadGraph, opponentState, outgoing, type Transition } from '../../../lib/graph';
+import { inOrder, longestPiece, onlyKnockdown, tipoOrder } from '../../../components/technique/helpers';
+
+export async function getStaticPaths() {
+  const { situacoes } = await loadGraph();
+  return langs.flatMap((lang) => situacoes.map((s) => ({ params: { lang, id: s.id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const p = pg(lang);
+const g = await loadGraph();
+const sit = g.situacao.get(Astro.params.id!)!;
+const d = sit.data;
+const name = tx(d.nome, lang);
+const tec = (tr: Transition) => g.tecnica.get(tr.tecnica)!.data;
+
+const byKind = (list: Transition[]) => tipoOrder
+  .map((tipo) => ({ tipo, moves: list.filter((tr) => tec(tr).tipo === tipo).sort((a, b) => tec(a).nome.localeCompare(tec(b).nome) || b.pontos - a.pontos) }))
+  .filter((grp) => grp.moves.length);
+
+const roles = Object.entries(d.papeis).map(([papel, v]) => {
+  const state = `${sit.id}/${papel}`;
+  const mine = { key: `${papel}-in`, title: p('sit.in'), out: false, list: incoming(g.transitions, state) };
+  // when the opponent's technique reaches the other role, you are in this one
+  const theirs = { key: `${papel}-opp`, title: p('sit.inOpp'), out: false, list: papel === 'neutro' ? [] : incoming(g.transitions, opponentState(state)) };
+  const ways = [
+    { key: `${papel}-out`, title: p('sit.out'), out: true, list: outgoing(g.transitions, state) },
+    ...(papel === 'defesa' ? [theirs, mine] : [mine, theirs]).filter((w) => w.list.length),
+  ];
+  return { papel, name: label(papelLabel, papel, lang), vantagem: v!.vantagem, ways: ways.map((w) => ({ ...w, groups: byKind(w.list) })), play: `${href.home(lang)}?estado=${state}#explorer` };
+});
+const tabbed = roles.length > 1;
+const sameName = d.nome.pt === d.nome.en;
+---
+
+<Base lang={lang} title={sameName ? `${name} (${p('sit.word')})` : name} description={tx(d.descricao, lang)}>
+  <PageMotion />
+  <section class="c-hero container">
+    <nav class="c-crumbs" aria-label={p('crumbs')} data-hero-item>
+      <ol>
+        <li><a href={href.situations(lang)}>{p('sit.title')}</a></li>
+        <li><a href={`${href.situations(lang)}#${d.categoria}`}>{label(categoriaLabel, d.categoria, lang)}</a></li>
+        <li><span aria-current="page">{name}</span></li>
+      </ol>
+    </nav>
+    <h1 class="c-hero-title s-title" style={`--chars:${longestPiece(name)};--len:${name.length}`} data-split>{name}</h1>
+    <div class="s-intro">
+      <p class="c-lead" data-hero-item>{tx(d.descricao, lang)}</p>
+      {d.japones && <p class="s-ja" data-hero-item><span class="kanji" lang="ja">{d.japones.kanji}</span> <span class="s-romaji">{d.japones.romaji}</span></p>}
+    </div>
+    {d.estilos.length < estilos.length && <p class="s-styles" data-hero-item>{inOrder(d.estilos).map((e) => <EstiloTag estilo={e} />)}</p>}
+  </section>
+
+  <section class:list={['roles', 'container', { 'roles--tabbed': tabbed }]} id="papeis" aria-labelledby="h-roles">
+    <header class="c-head" data-reveal>
+      <span class="c-head-n" aria-hidden="true">01</span>
+      <h2 id="h-roles">{p(tabbed ? 'sit.roles' : 'sit.neutral')}</h2>
+      <p>{p(tabbed ? 'sit.rolesHint' : 'sit.neutralHint')}</p>
+    </header>
+
+    {tabbed && (
+      <div class="role-tabs" role="tablist" aria-labelledby="h-roles" data-tablist>
+        {roles.map((r, i) => (
+          <button class="role-tab" type="button" role="tab" id={`tab-${r.papel}`} aria-controls={r.papel} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span class="role-tab-name display">{r.name}</span>
+            <AdvantageMeter value={r.vantagem} lang={lang} />
+            <span class="role-tab-stats">
+              {p('sit.outs')} <span data-n={r.ways[0].key}>{r.ways[0].list.length}</span> {r.ways[1] && <>· {p('sit.ins')} <span data-n={r.ways[1].key}>{r.ways[1].list.length}</span></>}
+            </span>
+          </button>
+        ))}
+      </div>
+    )}
+    {d.estilos.length > 1 && <div class="s-filter"><StyleFilter lang={lang} options={inOrder(d.estilos)} /></div>}
+
+    {roles.map((r) => (
+      <section class="role-panel" id={r.papel} aria-labelledby={`h-${r.papel}`} data-panel>
+        <div class="role-head">
+          <h3 class="role-title" id={`h-${r.papel}`}>{r.name}</h3>
+          <p class="role-adv"><AdvantageMeter value={r.vantagem} lang={lang} /> <span aria-hidden="true">{p('sit.advantage', { n: r.vantagem })}</span></p>
+          <a class="btn role-play" href={r.play}>{p('sit.play')} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="role-cols">
+          {r.ways.map((w) => (
+            <div data-way={w.key}>
+              <h4 class="col-title">{w.title} <span class="col-n display" data-n={w.key}>{w.list.length}</span></h4>
+              <p class="empty" data-way-empty hidden={w.list.length > 0}>{p('sit.none')}</p>
+              {w.groups.map((grp) => (
+                <div class="move-group" data-move-group>
+                  <h5 class="group-title"><TipoIcon tipo={grp.tipo} size={20} /> {label(tipoPlural, grp.tipo, lang)}</h5>
+                  <ul class="moves" role="list">
+                    {grp.moves.map((tr) => (
+                      <li class="move" data-move data-estilos={tr.estilos.join(' ')}>
+                        <div class="move-what">
+                          <a class="move-name" href={href.technique(lang, tr.tecnica)}>{tec(tr).nome}</a>
+                          <span class="move-alt">{tx(tec(tr).traducao, lang)}</span>
+                          {(tr.alvo || tr.estilos.length < d.estilos.length) && (
+                            <span class="move-meta">
+                              {tr.alvo && <span>{label(alvoLabel, tr.alvo, lang)}</span>}
+                              {tr.pontos > 0 && !onlyKnockdown(tr) && <PointsTag pontos={tr.pontos as 1 | 2 | 3} lang={lang} />}
+                              {tr.para === null && (!tr.pontos || onlyKnockdown(tr)) && <span class="muted" data-so="competitivo">{p(onlyKnockdown(tr) ? 'pts.knockdown' : 'pts.no')}</span>}
+                              {tr.estilos.length < d.estilos.length && <span class="move-styles">{inOrder(tr.estilos).map((e) => <EstiloTag estilo={e} markOnly />)}</span>}
+                            </span>
+                          )}
+                        </div>
+                        <span class="move-state">
+                          {w.out && <svg class="move-arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M21 1.5 26 6l-5 4.5" /></svg>}
+                          <StateLink state={w.out ? tr.para : tr.de} lang={lang} pontos={tr.pontos} />
+                          {!w.out && <svg class="move-arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M21 1.5 26 6l-5 4.5" /></svg>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </section>
+
+  {d.videos.length > 0 && (
+    <section class="section container" id="videos" aria-labelledby="h-vid">
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">02</span>
+        <h2 id="h-vid">{p('vid.title')}</h2>
+        <p>{p('vid.hint')}</p>
+      </header>
+      <VideoList videos={d.videos} lang={lang} />
+    </section>
+  )}
+
+  <div class="container back" data-reveal>
+    <a class="btn" href={href.situations(lang)}><span aria-hidden="true">←</span> {p('sit.back')}</a>
+  </div>
+  <Donate lang={lang} variant={2} />
+</Base>
+
+<script>
+  import '../../../scripts/pages/role-tabs';
+</script>
+
+<style>
+  .s-title { margin-top: var(--space-5); }
+  .s-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: end; }
+  .s-ja .kanji { display: block; font-size: var(--step-3); line-height: 1.1; }
+  .s-romaji { color: var(--muted); }
+  .s-styles { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
+
+  .roles { padding-top: var(--space-5); }
+  .role-tabs { display: none; gap: var(--space-2); margin-bottom: var(--space-4); }
+  :global(.has-js) .role-tabs { display: flex; }
+  .s-filter { display: none; margin-bottom: var(--space-4); }
+  :global(.has-js) .s-filter { display: block; }
+  /* before the tab script runs, show only the first panel so the layout doesn't jump */
+  :global(.has-js) .roles--tabbed:not(.is-tabbed) .role-panel ~ .role-panel { display: none; }
+  .role-tab {
+    flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--space-4); text-align: left; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--radius); background: transparent;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .role-tab:hover { border-color: var(--text); }
+  .role-tab-name { font-size: var(--step-2); }
+  .role-tab-stats { grid-column: 1 / -1; font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .role-tab[aria-selected='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .role-tab[aria-selected='true'] .role-tab-stats { color: inherit; }
+  .role-tab[aria-selected='true'] :global(.tick) { background: color-mix(in srgb, var(--bg) 30%, transparent); }
+  .role-tab[aria-selected='true'] :global(.tick.on) { background: var(--bg); }
+
+  .role-panel { padding-top: var(--space-4); border-top: 2px solid var(--text); }
+  .role-panel + .role-panel { margin-top: var(--space-6); }
+  :global(.has-js) .roles--tabbed .role-panel { margin-top: 0; }
+  .role-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-5); }
+  .role-title { font-size: var(--step-2); }
+  .role-adv { display: flex; align-items: center; gap: var(--space-2); font-size: var(--step--1); color: var(--muted); }
+  .role-play { margin-left: auto; }
+
+  .role-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5) var(--space-6); align-items: start; }
+  .col-title {
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+    font-size: var(--step--1); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); margin-bottom: var(--space-3);
+  }
+  .col-n { font-size: var(--step-1); }
+  .empty { color: var(--muted); font-size: var(--step--1); padding-block: var(--space-2); }
+
+  .move-group + .move-group { margin-top: var(--space-4); }
+  .group-title { display: flex; align-items: center; gap: 0.5em; font-weight: 600; font-size: var(--step--1); color: var(--muted); }
+  .group-title :global(svg) { color: var(--text); }
+  .moves { list-style: none; padding: 0; }
+  .move { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .move-what { flex: 1 1 11rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7em; min-width: 0; }
+  .move-name { font-weight: 650; text-decoration: none; padding-block: 0.35rem; }
+  .move-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .move-alt { color: var(--muted); font-size: var(--step--1); }
+  .move-meta { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font-size: var(--step--1); }
+  .move-styles { display: inline-flex; gap: 0.3rem; }
+  .move-state { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; margin-left: auto; }
+  .move-arrow { flex: none; width: 24px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .back { margin-top: var(--space-6); }
+
+  @media (max-width: 900px) {
+    .role-cols { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .s-intro { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .role-tab { padding: var(--space-3); align-content: start; grid-template-columns: minmax(0, 1fr); }
+    .role-tab-name { font-size: var(--step-1); }
+    .role-play { margin-left: 0; }
+    .role-cols { gap: var(--space-6); }
+    .move-what { flex-basis: 100%; }
+    .move-state { margin-left: 0; }
+  }
+  /* long names: the role drops under the name instead of overlapping it */
+  @media (max-width: 420px) {
+    .move-state :global(a.state) { flex-wrap: wrap; border-radius: var(--radius); }
+    .move-state :global(.state > .state-role) { border-left: 0; padding-left: 1.04em; }
+  }
+  @media (pointer: coarse) {
+    .move-state :global(a.state) { min-height: 2.5rem; }
+    .move-name { padding-block: 0.6rem; }
+  }
+</style>

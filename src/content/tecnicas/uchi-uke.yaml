@@ -1,0 +1,40 @@
+nome: Uchi-uke
+kanji: 内受け
+traducao: { pt: "Defesa de dentro para fora", en: "Inside-out block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Uchi ude-uke", "Chudan uchi-uke", "Yoko-uke (Goju-ryu)", "Chudan-uke (Goju-ryu)", "Soto-uke (Goju-ryu)"]
+superficie: { pt: "Antebraço, do lado do polegar", en: "Forearm, thumb side" }
+descricao: { pt: "O antebraço sai de baixo do outro braço e abre de dentro para fora, como um limpador de para-brisa, levando o soco para o lado. No Goju-ryu este movimento tem outro nome: chudan-uke ou yoko-uke.", en: "The forearm starts under the other arm and opens from inside out, like a windshield wiper, carrying the punch to the side. Goju-ryu gives this movement another name: chudan-uke or yoko-uke." }
+bases: [zenkutsu-dachi, sanchin-dachi, kokutsu-dachi]
+transicoes:
+  - { id: uchi-uke-neutraliza, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque }
+  - { id: uchi-uke-abre-a-guarda, de: ataque-em-linha/defesa, para: guarda-aberta/ataque, exige: [deai] }
+  - id: uchi-uke-solta-o-punho
+    de: agarre/defesa
+    para: curta/neutro
+    passos:
+      - texto: { pt: "Com o punho preso, feche a mão, dobre o cotovelo e aproxime-o do corpo", en: "With your wrist held, close your hand, bend the elbow and bring it close to your body" }
+      - texto: { pt: "Gire o antebraço para fora, contra o polegar dele, que é a parte fraca da pegada", en: "Rotate the forearm outward against their thumb, the weak part of the grip" }
+        erro: { pt: "Puxar para trás em linha reta: vira disputa de força", en: "Pulling straight back: it becomes a contest of strength" }
+      - texto: { pt: "Saia com a guarda pronta, porque a outra mão dele está livre", en: "Come out with your guard ready, because their other hand is free" }
+  - { id: uchi-uke-do-kakie, de: kakie/neutro, para: guarda-aberta/ataque, estilos: [goju-ryu], exige: [antebraco-colado] }
+passos:
+  - texto: { pt: "Leve o punho que defende para baixo do outro braço, perto do quadril oposto", en: "Take the blocking fist under the other arm, near the opposite hip" }
+  - texto: { pt: "Abra o antebraço para fora, usando o cotovelo como dobradiça", en: "Open the forearm outward, using the elbow as a hinge" }
+    detalhe: { pt: "O cotovelo quase não sai do lugar, a um punho das costelas", en: "The elbow hardly moves, one fist from the ribs" }
+    erro: { pt: "Levantar o cotovelo: a força some e as costelas ficam abertas", en: "Lifting the elbow: the power is gone and your ribs are open" }
+  - texto: { pt: "Pare com o punho na altura do ombro, na linha de fora do corpo, e gire o antebraço no contato", en: "Stop with the fist at shoulder height, at the outer line of the body, and rotate the forearm on contact" }
+  - texto: { pt: "Contra-ataque pelo centro, que acabou de abrir", en: "Counter through the center, which has just opened" }
+nos_estilos:
+  shotokan: { pt: "Uchi-uke vai de dentro para fora: uchi é dentro, de onde o braço sai. Aparece com o soco e o chute no Heian Nidan.", en: "Uchi-uke goes from inside out: uchi is inside, where the arm starts. It appears with the kick and punch in Heian Nidan." }
+  goju-ryu: { pt: "É a defesa média principal, circular e em sanchin-dachi. Chama-se chudan-uke em muitas escolas e no exame da Federação Paulista, e yoko-uke na Goju-kai. Se um professor de Goju-ryu pedir uchi-uke, em geral ele quer a defesa para dentro.", en: "This is the main middle block, circular and in sanchin-dachi. Many schools, and the São Paulo federation’s exam, call it chudan-uke; Goju-kai says yoko-uke. If a Goju-ryu teacher asks for uchi-uke, they usually want the inward block." }
+  kyokushin: { pt: "Chudan uchi-uke, com o mesmo sentido do Shotokan: de dentro para fora. O programa também treina os dois braços juntos, uchi-uke em cima e gedan-barai embaixo.", en: "Chudan uchi-uke, same direction as Shotokan: from inside out. The syllabus also trains both arms together, uchi-uke above and gedan-barai below." }
+tradicional: { pt: "Contra uma pegada no pulso, o giro do antebraço sai pelo polegar dele. Contra um soco, o mesmo braço que abriu a guarda segue direto para o rosto, sem voltar à cintura. Com parceiro, pare o golpe antes de tocar.", en: "Against a wrist grab, the turning forearm comes out past their thumb. Against a punch, the same arm that opened the guard goes straight on to the face, without returning to the hip. With a partner, stop the strike before contact." }
+contras: [ura-zuki, mawashi-geri]
+encadeia: [gyaku-zuki, kizami-zuki, mae-geri]
+videos:
+  - { youtube: "TqUf9m0xXjE", duracao: "14:38", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Uchi-uke para iniciantes", en: "Uchi-uke for beginners" } }
+  - { youtube: "neAANL1sATY", duracao: "6:12", canal: "Seamus O'Dowd", idioma: en, estilo: shotokan, titulo: { pt: "Uchi-uke passo a passo", en: "Uchi-uke step by step" } }
+  - { youtube: "c2AUOR5CNH8", duracao: "3:46", canal: "We Who Pursue", idioma: en, estilo: goju-ryu, titulo: { pt: "O mesmo movimento no Goju-ryu: chudan-uke", en: "The same movement in Goju-ryu: chudan-uke" } }

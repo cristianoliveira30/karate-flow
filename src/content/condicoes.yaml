@@ -1,0 +1,13 @@
+# O que uma técnica precisa para existir: um momento, um contato ou uma condição do corpo.
+- { id: deai, tipo: momento, nome: { pt: "No instante em que ele avança (deai)", en: "The instant they step in (deai)" } }
+- { id: ele-recua, tipo: momento, nome: { pt: "Enquanto ele recua", en: "While they step back" } }
+- { id: fim-do-ataque, tipo: momento, nome: { pt: "No fim do ataque dele", en: "At the end of their attack" } }
+- { id: troca-de-apoio, tipo: momento, nome: { pt: "Quando o peso dele está em um pé só", en: "When their weight is on one foot" } }
+- { id: apos-finta, tipo: momento, nome: { pt: "Depois de uma finta", en: "After a feint" } }
+- { id: hikite, tipo: contato, nome: { pt: "Puxada do braço (hikite)", en: "Pulling hand (hikite)" } }
+- { id: antebraco-colado, tipo: contato, nome: { pt: "Antebraço colado no dele", en: "Forearm stuck to theirs" } }
+- { id: mao-na-guarda, tipo: contato, nome: { pt: "Mão tirando a guarda dele", en: "Hand clearing their guard" } }
+- { id: quadril-girado, tipo: corpo, nome: { pt: "Quadril recuado, pronto para girar", en: "Hip pulled back, ready to turn" } }
+- { id: joelho-alto, tipo: corpo, nome: { pt: "Joelho alto na preparação", en: "High knee chamber" } }
+- { id: pe-da-frente-livre, tipo: corpo, nome: { pt: "Pouco peso no pé da frente", en: "Little weight on the front foot" } }
+- { id: guarda-fechada, tipo: corpo, nome: { pt: "Guarda alta e cotovelos fechados", en: "High guard, elbows in" } }

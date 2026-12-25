@@ -1,0 +1,25 @@
+nome: "Gekisai Dai"
+kanji: "撃砕大"
+estilo: kyokushin
+significado: { pt: "Atacar e destruir, versão grande", en: "Attack and destroy, large version" }
+ordem: 12
+nivel: 2
+movimentos: 19
+apelidos: ["Gekisai Sono Ichi", "撃塞大"]
+descricao: { pt: "Irmão do Gekisai Dai Ichi do Goju-ryu, com o jeito do Kyokushin. As três defesas do meio saem devagar e com ibuki, a respiração forte e sonora. Logo depois, cinco golpes seguidos sem pausa e a rasteira que prepara a mão em faca.", en: "A sibling of Goju-ryu’s Gekisai Dai Ichi, done the Kyokushin way. The three middle blocks are slow, with ibuki, the strong audible breath. Right after come five strikes with no pause and the sweep that sets up the knife hand." }
+origem: { pt: "Vem dos Gekisai do Goju-ryu, que Chojun Miyagi criou em 1940 para ensinar iniciantes. O currículo de 2022 da IKO usa os nomes Gekisai Sono Ichi, Ni e San, e o Sono Ichi parece ser este. A contagem é 19, ou 20 quando se conta o fechamento.", en: "It comes from the Goju-ryu Gekisai, which Chojun Miyagi created in 1940 to teach beginners. The IKO’s 2022 syllabus uses the names Gekisai Sono Ichi, Ni and San, and Sono Ichi seems to be this one. The count is 19, or 20 when the closing is counted." }
+observe:
+  - { pt: "Passo rápido, defesa lenta", en: "Quick step, slow block" }
+  - { pt: "A rasteira é baixa e não passa da perna de apoio", en: "The sweep is low and does not go past the supporting leg" }
+  - { pt: "A mão em faca vai ao pescoço: com parceiro, pare antes de tocar. No knockdown, mão na cabeça ou no pescoço é falta", en: "The knife hand goes to the neck: with a partner, stop before contact. In knockdown fights, hands to the head or neck are a foul" }
+equivalentes: [gekisai-dai-ichi]
+tecnicas: [age-uke, oi-zuki, gedan-barai, uchi-uke, mae-geri, hiji-ate, uraken-uchi, gyaku-zuki, ashi-barai, shuto-uchi, morote-zuki]
+bases: [sanchin-dachi, zenkutsu-dachi, kiba-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/gekisai_dai.html"
+  - "https://kyokushin-shiga.org/list06/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "VC72OPPqp9A", duracao: "1:09", canal: "Zen Budo Mizukagami Dojo", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Gekisai Dai na linha Shinkyokushin", en: "Gekisai Dai, Shinkyokushin line" } }

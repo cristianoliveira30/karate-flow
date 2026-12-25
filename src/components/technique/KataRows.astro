@@ -1,0 +1,35 @@
+---
+// The kata a technique appears in. A long list opens with the first ones each style teaches.
+import EstiloTag from '../content/EstiloTag.astro';
+import More from '../content/More.astro';
+import { estilos } from '../../i18n/terms';
+import { href, type Lang } from '../../i18n/ui';
+import type { Kata } from '../../lib/graph';
+import { FOLD } from './helpers';
+
+interface Props { /** in teaching order */ katas: Kata[]; lang: Lang; /** no folding */ all?: boolean }
+const { katas, lang, all = false } = Astro.props;
+const top = all || katas.length <= FOLD.over ? katas : estilos.flatMap((e) => katas.filter((k) => k.data.estilo === e).slice(0, FOLD.keep / estilos.length));
+const rest = katas.filter((k) => !top.includes(k));
+---
+
+<ul class="katas" role="list" data-reveal={!all}>
+  {top.map((k) => (
+    <li>
+      <a href={href.kata(lang, k.id)}>
+        <span class="katas-name display">{k.data.nome}</span>
+        {k.data.kanji && <span class="kanji muted" lang="ja">{k.data.kanji}</span>}
+        <EstiloTag estilo={k.data.estilo} />
+      </a>
+    </li>
+  ))}
+</ul>
+{rest.length > 0 && <More n={rest.length} lang={lang}><Astro.self katas={rest} lang={lang} all /></More>}
+
+<style>
+  .katas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 var(--space-5); }
+  .katas a { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-height: 4rem; height: 100%; padding-block: var(--space-3); border-bottom: 1px solid var(--line); text-decoration: none; transition: border-color 0.2s; }
+  .katas a:hover { border-color: var(--text); }
+  .katas-name { font-size: var(--step-1); }
+  .katas a > :global(.estilo) { margin-left: auto; }
+</style>

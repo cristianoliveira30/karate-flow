@@ -1,0 +1,463 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Donate from '../../../components/support/Donate.astro';
+import EstiloTag from '../../../components/content/EstiloTag.astro';
+import Landing from '../../../components/content/Landing.astro';
+import NivelTag from '../../../components/content/NivelTag.astro';
+import PageMotion from '../../../components/content/PageMotion.astro';
+import StanceDiagram from '../../../components/content/StanceDiagram.astro';
+import StateLink from '../../../components/content/StateLink.astro';
+import TipoIcon from '../../../components/content/TipoIcon.astro';
+import VideoList from '../../../components/content/VideoList.astro';
+import KataRows from '../../../components/technique/KataRows.astro';
+import PointsTag from '../../../components/technique/PointsTag.astro';
+import StepList from '../../../components/technique/StepList.astro';
+import TechniqueCard from '../../../components/technique/TechniqueCard.astro';
+import TechniqueRows from '../../../components/technique/TechniqueRows.astro';
+import '../../../components/content/content.css';
+import { href, langs, tx, type Lang } from '../../../i18n/ui';
+import { alvoLabel, condicaoTipoLabel, estiloInfo, estilos, label, papelLabel, tipoJapones, tipoLabel } from '../../../i18n/terms';
+import { pg } from '../../../i18n/pages';
+import { loadGraph, parseState, transitionsOf, type Transition } from '../../../lib/graph';
+import { legalInKnockdown } from '../../../lib/points';
+import { atTarget, inOrder, longestPiece, onlyKnockdown, sortTechniques, thatName, whyNoPoints } from '../../../components/technique/helpers';
+
+export async function getStaticPaths() {
+  const { tecnicas } = await loadGraph();
+  return langs.flatMap((lang) => tecnicas.map((t) => ({ params: { lang, id: t.id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const p = pg(lang);
+const g = await loadGraph();
+const t = g.tecnica.get(Astro.params.id!)!;
+const d = t.data;
+const paths = transitionsOf(t);
+
+const stateText = (state: string) => {
+  const s = parseState(state);
+  const name = tx(g.situacao.get(s.situacao)!.data.nome, lang);
+  return s.papel === 'neutro' ? name : `${name} (${label(papelLabel, s.papel, lang).toLowerCase()})`;
+};
+
+const vitals = d.vitais.map((r) => g.vital.get(r.id)!);
+const vitalHref = (id: string) => `${href.traditional(lang)}#${id}`;
+
+// One diagram per route; versions with another target or style are listed under it.
+const byRoute = new Map<string, Transition[]>();
+for (const tr of paths) byRoute.set(`${tr.de}>${tr.para}`, [...(byRoute.get(`${tr.de}>${tr.para}`) ?? []), tr]);
+const routes = [...byRoute.values()];
+
+const strikes = ['tsuki', 'uchi', 'keri'].includes(d.tipo);
+const landing = paths.filter((tr) => tr.para === null);
+const why = (tr: Transition) => { const key = whyNoPoints(tr); return key ? p(key) : ''; };
+const notes = [
+  !landing.length && p(!strikes ? (d.tipo === 'nage' ? 'note.nage' : 'note.support') : 'note.path'),
+  !landing.length && strikes && !d.wkf && `${p('pts.no')}. ${why(paths[0])}`,
+  landing.some((tr) => tr.estilos.includes('kyokushin')) && p('note.kyokushin'),
+  d.estilos.includes('kyokushin') && landing.some((tr) => !legalInKnockdown(d.tipo, tr.alvo)) && p('note.kyokushinFace'),
+].filter((n): n is string => !!n);
+
+// Steps: the technique's own, plus any path that overrides them.
+const sequences = [{ path: null, passos: d.passos }, ...paths.filter((tr) => tr.passos?.length).map((tr) => ({ path: tr, passos: tr.passos! }))];
+
+const refs = (list: { id: string }[]) => list.map((r) => g.tecnica.get(r.id)!);
+const stances = d.bases.map((r) => g.base.get(r.id)!);
+const attack = strikes || d.tipo === 'nage';
+const counters = refs(d.contras);
+const guards = ['uke', 'sabaki', 'kumi'];
+const beaten = thatName(t, 'contras', g.tecnicas);
+// the first block with something in it takes the section heading
+const defense = [
+  { title: p(attack ? 'def.title' : 'def.beats'), hint: p(attack ? 'def.hint' : 'def.beatsHint'), cards: true, list: counters },
+  { title: p('def.answers'), hint: '', cards: false, list: beaten.filter((o) => !guards.includes(o.data.tipo)) },
+  { title: p('def.past'), hint: '', cards: false, list: beaten.filter((o) => guards.includes(o.data.tipo)) },
+].filter((b) => b.list.length);
+const chains = refs(d.encadeia);
+const follows = thatName(t, 'encadeia', g.tecnicas);
+const katas = g.katas
+  .filter((k) => k.data.tecnicas.some((r) => r.id === t.id))
+  .sort((a, b) => estilos.indexOf(a.data.estilo) - estilos.indexOf(b.data.estilo) || a.data.ordem - b.data.ordem);
+const videoParts = [
+  { foco: 'ataque' as const, title: p('vid.do') },
+  { foco: 'defesa' as const, title: p('vid.defend') },
+].filter(({ foco }) => d.videos.some((v) => v.foco === foco));
+
+const ordered = sortTechniques(g.tecnicas);
+const at = ordered.indexOf(t);
+const prev = ordered[at - 1];
+const next = ordered[at + 1];
+
+const sectionN = (() => { let n = 0; return () => String(++n).padStart(2, '0'); })();
+const translation = tx(d.traducao, lang);
+const title = `${d.nome}: ${translation[0].toLowerCase()}${translation.slice(1)}`;
+---
+
+<Base lang={lang} title={title} description={tx(d.descricao, lang)}>
+  <PageMotion />
+  <section class="c-hero container t-hero">
+    <div class="t-hero-text">
+      <nav class="c-crumbs" aria-label={p('crumbs')} data-hero-item>
+        <ol>
+          <li><a href={href.techniques(lang)}>{p('tec.title')}</a></li>
+          <li><a href={`${href.techniques(lang)}#${d.tipo}`}>{tipoJapones[d.tipo].romaji}</a></li>
+          <li><span aria-current="page">{d.nome}</span></li>
+        </ol>
+      </nav>
+      <p class="t-tipo" data-hero-item><TipoIcon tipo={d.tipo} size={30} /><span class="eyebrow">{label(tipoLabel, d.tipo, lang)}</span></p>
+      <h1 class="c-hero-title t-title" style={`--chars:${longestPiece(d.nome)};--len:${d.nome.length}`} data-split>{d.nome}</h1>
+      <p class="t-alt" data-hero-item>{translation}</p>
+      <p class="c-lead" data-hero-item>{tx(d.descricao, lang)}</p>
+    </div>
+    <p class="t-kanji kanji" lang="ja" style={`--n:${[...d.kanji].length}`} data-hero-item>{d.kanji}</p>
+
+    <dl class="t-facts" data-hero-item>
+      <div><dt>{p('tec.styles')}</dt><dd class="t-styles">{inOrder(d.estilos).map((e) => <EstiloTag estilo={e} />)}</dd></div>
+      <div><dt>{p('tec.level')}</dt><dd><NivelTag nivel={d.nivel} lang={lang} /></dd></div>
+      {d.superficie && <div><dt>{p('tec.surface')}</dt><dd>{tx(d.superficie, lang)}</dd></div>}
+      {d.apelidos.length > 0 && <div><dt>{p('tec.aka')}</dt><dd>{d.apelidos.join(' · ')}</dd></div>}
+    </dl>
+  </section>
+
+  {(vitals.length > 0 || d.tradicional) && (
+    <section class="container" id="tradicional" aria-labelledby="h-trad" data-so="tradicional">
+      <div class="trad">
+        <div>
+          <h2 id="h-trad">{p('trad.title')}</h2>
+          {d.tradicional && <p class="trad-text">{tx(d.tradicional, lang)}</p>}
+        </div>
+        {vitals.length > 0 && (
+          <div>
+            <h3 class="trad-label">{p('trad.aims')}</h3>
+            <ul class="trad-aims" role="list">
+              {vitals.map((v) => <li><a class="display" href={vitalHref(v.id)}>{tx(v.data.nome, lang)}</a></li>)}
+            </ul>
+            <p class="trad-care">{p('trad.care')}</p>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {stances.length > 0 && (
+    <section class="t-section container" id="bases" aria-labelledby="h-bases">
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+        <h2 id="h-bases">{p('tec.stances')}</h2>
+        <p>{p('tec.stancesHint')}</p>
+      </header>
+      <ul class="stances" role="list" data-stagger>
+        {stances.map((b) => (
+          <li>
+            <StanceDiagram base={b} class="stances-art" />
+            <div>
+              <h3>{b.data.nome}</h3>
+              <p class="stances-alt">{tx(b.data.traducao, lang)} <span class="kanji" lang="ja">{b.data.kanji}</span></p>
+              <p>{tx(b.data.descricao, lang)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="t-section container split" id="passos" aria-labelledby="h-steps">
+    <header class="c-head split-head" data-reveal>
+      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+      <h2 id="h-steps">{p('tec.steps')}</h2>
+    </header>
+    <div>
+      {sequences.map((seq) => (
+        <div class="sequence">
+          {seq.path && <h3 class="seq-title" data-reveal>{p('tec.stepsFor')} {stateText(seq.path.de)} → {seq.path.para ? stateText(seq.path.para) : <Landing pontos={seq.path.pontos} lang={lang} />}</h3>}
+          <StepList passos={seq.passos} lang={lang} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="t-section container" id="caminhos" aria-labelledby="h-paths">
+    <header class="c-head" data-reveal>
+      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+      <h2 id="h-paths">{p('tec.paths')}</h2>
+      <p>{p('tec.pathsHint')}</p>
+    </header>
+    <ul class="routes" role="list">
+      {routes.map((versions) => (
+        <li class="route" data-reveal>
+          <div class="route-flow">
+            <StateLink state={versions[0].de} lang={lang} size="lg" />
+            <span class="wire" data-wire aria-hidden="true"><span class="wire-fill"></span></span>
+            <span class="visually-hidden">→</span>
+            <span class="route-to" data-wire-end><StateLink state={versions[0].para} lang={lang} size="lg" pontos={Math.max(...versions.map((v) => v.pontos))} /></span>
+          </div>
+          <ul class="versions" role="list">
+            {versions.map((v) => (
+              <li class="version">
+                <div class="version-who">
+                  {v.alvo && <strong>{label(alvoLabel, v.alvo, lang)}</strong>}
+                  <span class="version-styles">{inOrder(v.estilos).map((e) => <EstiloTag estilo={e} markOnly={v.estilos.length > 1} />)}</span>
+                </div>
+                {v.exige.length > 0 && (
+                  <div class="version-req">
+                    <span class="eyebrow">{p('tec.needs')}</span>
+                    <ul class="conds" role="list">
+                      {v.exige.map((r) => {
+                        const c = g.condicao.get(r.id)!.data;
+                        return <li><span class="cond-tipo">{label(condicaoTipoLabel, c.tipo, lang)}</span> {tx(c.nome, lang)}</li>;
+                      })}
+                    </ul>
+                  </div>
+                )}
+                {v.para === null && atTarget(vitals, v.alvo).length > 0 && (
+                  <div class="version-pts" data-so="tradicional">
+                    <span class="eyebrow">{p('trad.aim')}</span>
+                    <ul class="version-aims" role="list">{atTarget(vitals, v.alvo).map((a) => <li><a href={vitalHref(a.id)}>{tx(a.data.nome, lang)}</a></li>)}</ul>
+                  </div>
+                )}
+                {v.para === null && (
+                  <div class="version-pts" data-so="competitivo">
+                    {onlyKnockdown(v)
+                      ? <span class="pts-no">{p('pts.knockdown')}</span>
+                      : v.pontos > 0
+                        ? <PointsTag pontos={v.pontos as 1 | 2 | 3} lang={lang} />
+                        : <><span class="pts-no">{p('pts.no')}</span>{why(v) && <span class="pts-why">{why(v)}</span>}</>}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+    {notes.length > 0 && <div class="notes" data-reveal data-so="competitivo">{notes.map((n) => <p>{n}</p>)}</div>}
+    {landing.length > 0 && <div class="notes" data-reveal data-so="tradicional"><p>{p('note.trad')}</p></div>}
+  </section>
+
+  <section class="t-section container" id="estilos" aria-labelledby="h-cmp">
+    <header class="c-head" data-reveal>
+      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+      <h2 id="h-cmp">{p('cmp.title')}</h2>
+      <p>{p('cmp.hint')}</p>
+    </header>
+    <ul class="cmp" role="list" data-stagger>
+      {estilos.map((e) => {
+        const has = d.estilos.includes(e);
+        return (
+          <li class:list={{ 'is-missing': !has }}>
+            <span class="cmp-mark kanji" lang="ja" aria-hidden="true">{estiloInfo[e].mark}</span>
+            <h3>{estiloInfo[e].nome}</h3>
+            <p>{has ? tx(d.nos_estilos[e], lang) || p('cmp.same') : p('cmp.missing')}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  {defense.length > 0 && (
+    <section class="t-section container" id="defesa" aria-labelledby="h-def">
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+        <h2 id="h-def">{defense[0].title}</h2>
+        {defense[0].hint && <p>{defense[0].hint}</p>}
+      </header>
+      {defense.map(({ title, cards, list }, i) => (
+        <>
+          {i > 0 && <h3 class="sub" data-reveal>{title}</h3>}
+          {cards
+            ? <ul class="c-cards" role="list" data-stagger>{list.map((o) => <li><TechniqueCard technique={o} lang={lang} /></li>)}</ul>
+            : <TechniqueRows techniques={list} lang={lang} />}
+        </>
+      ))}
+    </section>
+  )}
+
+  {(chains.length > 0 || follows.length > 0) && (
+    <section class="t-section container" id="encadeia" aria-labelledby="h-chain">
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+        <h2 id="h-chain">{p(chains.length ? 'chain.title' : 'chain.from')}</h2>
+      </header>
+      {chains.length > 0 && <ul class="c-cards" role="list" data-stagger>{chains.map((o) => <li><TechniqueCard technique={o} lang={lang} /></li>)}</ul>}
+      {chains.length > 0 && follows.length > 0 && <h3 class="sub" data-reveal>{p('chain.from')}</h3>}
+      {follows.length > 0 && <TechniqueRows techniques={follows} lang={lang} />}
+    </section>
+  )}
+
+  {katas.length > 0 && (
+    <section class="t-section container" id="katas" aria-labelledby="h-kata">
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+        <h2 id="h-kata">{p('kata.title')}</h2>
+        <p>{p('kata.hint')}</p>
+      </header>
+      <KataRows katas={katas} lang={lang} />
+    </section>
+  )}
+
+  {videoParts.length > 0 && (
+    <section class="t-section container" id="videos" aria-labelledby="h-vid">
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+        <h2 id="h-vid">{p('vid.title')}</h2>
+        <p>{p('vid.hint')}</p>
+      </header>
+      {videoParts.map(({ foco, title }) => (
+        <div class="vid-part">
+          <h3 data-reveal>{title}</h3>
+          <VideoList videos={d.videos} lang={lang} foco={foco} />
+        </div>
+      ))}
+    </section>
+  )}
+
+  <nav class="container pager" aria-label={p('tec.title')} data-reveal>
+    {prev ? (
+      <a class="pager-link" href={href.technique(lang, prev.id)} rel="prev">
+        <span class="eyebrow">← {p('tec.prev')}</span>
+        <span class="pager-name display">{prev.data.nome}</span>
+      </a>
+    ) : <span />}
+    <a class="pager-all chip" href={href.techniques(lang)}>{p('tec.back')}</a>
+    {next ? (
+      <a class="pager-link pager-link--next" href={href.technique(lang, next.id)} rel="next">
+        <span class="eyebrow">{p('tec.next')} →</span>
+        <span class="pager-name display">{next.data.nome}</span>
+      </a>
+    ) : <span />}
+  </nav>
+  <Donate lang={lang} variant={1} />
+</Base>
+
+<style>
+  .t-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: start; }
+  .t-hero-text { min-width: 0; container-type: inline-size; }
+  .t-tipo { display: flex; align-items: center; gap: var(--space-2); margin-block: var(--space-5) var(--space-3); }
+  .t-title { margin-bottom: var(--space-4); }
+  .t-alt { font-size: var(--step-2); line-height: 1.2; margin-bottom: var(--space-3); color: var(--muted); }
+  /* set vertically, like on a belt; long names get smaller so the column stays in the first screen */
+  .t-kanji { writing-mode: vertical-rl; font-size: min(10rem, 32rem / var(--n)); line-height: 1; overflow: clip; /* the font's line gap would widen the page */ }
+
+  .t-facts {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6);
+    padding-top: var(--space-4); border-top: 1px solid var(--text);
+  }
+  .t-facts div { display: flex; flex-direction: column; gap: var(--space-2); max-width: 26rem; }
+  .t-facts dt { font-size: var(--step--1); color: var(--muted); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .t-facts dd { font-weight: 600; font-size: var(--step--1); }
+  .t-styles { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+
+  /* the room is red: the block is a sheet of paper in it */
+  .trad { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-5) var(--space-6); padding: var(--space-5); border-radius: var(--radius); background: var(--text); color: var(--bg); }
+  .trad :global(:focus-visible) { outline-color: var(--bg); }
+  .trad h2 { margin-bottom: var(--space-4); }
+  .trad-text { font-size: var(--step-1); line-height: 1.45; font-weight: 500; }
+  .trad-label { margin-bottom: var(--space-2); font: 600 var(--step--1) / 1.6 var(--font-body); letter-spacing: 0.18em; }
+  .trad-aims { list-style: none; padding: 0; border-top: 2px solid; }
+  .trad-aims li { border-bottom: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); }
+  .trad-aims a { display: flex; align-items: center; min-height: 3rem; padding-block: var(--space-2); font-size: var(--step-1); text-decoration: none; }
+  .trad-aims a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .trad-care { margin-top: var(--space-3); font-size: var(--step--1); }
+
+  .t-section { padding-top: var(--space-7); }
+  .sub { margin: var(--space-5) 0 var(--space-3); }
+
+  .stances { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-4) var(--space-5); }
+  .stances li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--space-4); align-items: start; max-width: 38rem; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+  .stances h3 { overflow-wrap: anywhere; }
+  .stances-alt { color: var(--muted); font-size: var(--step--1); margin-bottom: var(--space-2); }
+  .stances p { font-size: var(--step--1); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); align-items: start; }
+  .split-head { position: sticky; top: calc(var(--header-h) + var(--space-4)); grid-template-columns: minmax(0, 1fr); }
+  .sequence + .sequence { margin-top: var(--space-6); }
+  .seq-title { margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+
+  .routes { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+  .route { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--space-4) var(--space-4) var(--space-3); }
+  .route-flow { display: flex; align-items: center; gap: var(--space-3); }
+  .route-flow > :global(.state), .route-to { flex: none; max-width: 44%; }
+  .route-to { display: flex; }
+  .wire { --p: 1; position: relative; flex: 1; min-width: 3rem; height: 2px; background: var(--line); }
+  .wire-fill { position: absolute; inset: 0; background: var(--text); transform: scaleX(var(--p)); transform-origin: left; }
+  .wire::after {
+    content: ''; position: absolute; right: -1px; top: 50%; width: 10px; height: 10px; translate: 0 -50%; rotate: 45deg;
+    border-top: 2px solid var(--text); border-right: 2px solid var(--text); opacity: var(--p);
+  }
+  .versions { list-style: none; padding: 0; margin-top: var(--space-4); border-top: 1px solid var(--line); }
+  .version { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 15rem); align-items: center; gap: var(--space-2) var(--space-4); padding-block: var(--space-3); }
+  .version + .version { border-top: 1px dashed var(--line); }
+  .version-who { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--step--1); }
+  .version-styles { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .version-req { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .conds { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .conds li { padding: 0.35em 0.8em; border-radius: 4px; background: var(--surface-2); font-size: var(--step--1); font-weight: 600; line-height: 1.3; }
+  .cond-tipo { margin-right: 0.3em; font-size: 0.72em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  :global([data-theme='light']) .cond-tipo { color: var(--text); }
+  .version-pts { grid-column: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; text-align: right; font-size: var(--step--1); }
+  .pts-no { font-weight: 700; }
+  .pts-why { color: var(--muted); line-height: 1.4; }
+  .version-aims { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: inherit; gap: 0 var(--space-3); font-weight: 650; }
+  .version-aims a { display: inline-block; padding-block: 0.6rem; text-underline-offset: 3px; }
+  .notes { display: grid; gap: var(--space-2); margin-top: var(--space-4); padding-left: var(--space-4); border-left: 3px solid var(--text); }
+
+  .cmp { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .cmp li { padding-top: var(--space-4); border-top: 2px solid var(--text); }
+  .cmp-mark { display: block; font-size: var(--step-4); line-height: 1; margin-bottom: var(--space-3); }
+  .cmp h3 { font-size: var(--step-2); margin-bottom: var(--space-2); }
+  .cmp .is-missing { border-top: 2px dashed var(--line); color: var(--muted); }
+  .cmp .is-missing .cmp-mark { color: transparent; -webkit-text-stroke: 1px var(--muted); }
+
+  .vid-part { padding-top: var(--space-3); border-top: 2px solid var(--text); }
+  .vid-part + .vid-part { margin-top: var(--space-5); }
+  .vid-part h3 { font-size: var(--step-2); margin-bottom: var(--space-4); }
+
+  .pager {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--space-4);
+    margin-top: var(--space-7); padding-top: var(--space-4); border-top: 2px solid var(--text);
+  }
+  .pager-link { display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; min-width: 0; }
+  .pager-link--next { text-align: right; align-items: flex-end; }
+  .pager-name { font-size: var(--step-2); line-height: 1.05; transition: transform 0.4s var(--ease-out); }
+  .pager-link:hover .pager-name { transform: translateX(-6px); }
+  .pager-link--next:hover .pager-name { transform: translateX(6px); }
+  .pager-all { min-height: 2.5rem; }
+
+  @media (max-width: 900px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .split-head { position: static; grid-template-columns: auto minmax(0, 1fr); }
+    .trad { grid-template-columns: minmax(0, 1fr); }
+    .version { grid-template-columns: minmax(0, 1fr); }
+    .version-req, .version-pts { grid-column: 1; }
+    .version-pts { align-items: flex-start; text-align: left; }
+    /* vertical flow on small screens */
+    .route-flow { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+    .route-flow > :global(.state), .route-to { max-width: 100%; }
+    .wire { width: 2px; height: 2.5rem; flex: none; min-width: 0; margin-left: 1.6rem; }
+    .wire-fill { transform: scaleY(var(--p)); transform-origin: top; }
+    .wire::after { right: auto; left: 50%; top: auto; bottom: -1px; translate: -50% 0; rotate: 135deg; }
+  }
+  @media (max-width: 760px) {
+    /* one column, with the kanji right under the name */
+    .t-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .t-hero-text { display: contents; }
+    .t-hero-text > :is(.c-crumbs, .t-tipo, .t-title) { order: -2; }
+    .t-kanji { order: -1; writing-mode: horizontal-tb; overflow: visible; font-size: min(4rem, 100cqi / var(--n)); margin-bottom: var(--space-4); }
+    .t-facts { margin-top: var(--space-5); }
+    .t-section { padding-top: var(--space-6); }
+    .cmp { grid-template-columns: minmax(0, 1fr); }
+    .cmp li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-4); }
+    .cmp-mark { grid-row: 1 / 3; }
+    .stances li { grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-3); }
+  }
+  @media (max-width: 640px) {
+    .split-head { grid-template-columns: minmax(0, 1fr); }
+    .trad { padding: var(--space-4); }
+    .route { padding: var(--space-4) var(--space-3) var(--space-2); }
+    /* name over role: long pairs don't fit side by side */
+    .route-flow :global(a.state) { flex-direction: column; border-radius: var(--radius); }
+    .route-flow :global(.state > .state-role) { border-left: 0; padding: 0 1.65em 0.6em; }
+    .pager { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pager-all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  }
+</style>

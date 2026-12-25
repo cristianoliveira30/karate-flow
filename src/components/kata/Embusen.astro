@@ -1,0 +1,24 @@
+---
+// Small drawing of a kata's floor line: start as a ring, kiai as red dots. Decorative; the text next to it carries the facts.
+import type { Kata } from '../../lib/graph';
+import { legs, plan, tidy } from '../../lib/kata-path';
+
+interface Props { seq: Kata['data']['sequencia'] }
+const seq = tidy(Astro.props.seq);
+const p = plan(seq, 0.4, 3.4);
+const d = legs(seq).filter((l) => l.length).map(p.d).join('');
+const [sx, sy] = p.at([0, 0]);
+---
+
+<svg class="emb" viewBox={`0 0 ${p.w} ${p.h}`} style={`--u:${Math.max(p.w, p.h) / 96}px`} aria-hidden="true">
+  <path d={d} />
+  <circle class="emb-start" cx={sx} cy={sy} r={Math.max(p.w, p.h) / 24} />
+  {seq.filter((m) => m.kiai).map((m) => { const [x, y] = p.at(m.pos); return <circle class="emb-kiai" cx={x} cy={y} r={Math.max(p.w, p.h) / 34} />; })}
+</svg>
+
+<style>
+  .emb { width: 100%; height: 100%; }
+  path { fill: none; stroke: var(--text); stroke-width: calc(var(--u) * 2); stroke-linecap: round; stroke-linejoin: round; }
+  .emb-start { fill: var(--surface); stroke: var(--text); stroke-width: calc(var(--u) * 2); }
+  .emb-kiai { fill: var(--red); }
+</style>

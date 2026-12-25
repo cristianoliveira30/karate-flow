@@ -1,0 +1,24 @@
+nome: "Unsu"
+kanji: "雲手"
+estilo: shotokan
+significado: { pt: "Mãos de nuvem", en: "Cloud hands" }
+ordem: 24
+nivel: 3
+movimentos: 48
+apelidos: ["Unshu"]
+descricao: { pt: "As mãos se abrem como quem separa as nuvens, e daí o kata vai de um extremo ao outro: estocadas com um dedo só, dois chutes circulares deitado no chão e um salto com volta completa. Usa muitas bases, menos a recuada (kokutsu-dachi). Pede anos de treino e pernas em dia.", en: "The hands open as if parting the clouds, and from there the kata goes from one extreme to the other: one-finger thrusts, two roundhouse kicks lying on the floor and a jump with a full turn. It uses many stances, but not the back stance (kokutsu-dachi). It asks for years of training and fit legs." }
+origem: { pt: "Pode ter nascido com Seisho Aragaki, de Okinawa. Yoshitaka Funakoshi o trouxe para o Shotokan depois de aprendê-lo com Kenwa Mabuni, fundador do Shito-ryu.", en: "It may have started with Seisho Aragaki, of Okinawa. Yoshitaka Funakoshi brought it into Shotokan after learning it from Kenwa Mabuni, founder of Shito-ryu." }
+observe:
+  - { pt: "No começo, o pé varre em arco pelo chão antes de cada estocada com o dedo", en: "At the start, the foot sweeps an arc on the floor before each one-finger thrust" }
+  - { pt: "Nos chutes do chão, os olhos seguem o adversário de pé", en: "On the floor kicks, the eyes follow the standing opponent" }
+  - { pt: "No salto, o giro termina no ar e você chega ao chão com as mãos apoiadas. Aprenda por partes, com um professor", en: "On the jump, the turn finishes in the air and you land with the hands on the floor. Learn it in parts, with a teacher" }
+tecnicas: [nukite, gyaku-zuki, mawashi-geri, haito-uchi, mae-geri, soto-uke, gedan-barai, mikazuki-geri, tobi-geri, ushiro-geri, age-uke, teisho-uchi, mawashi-uke]
+bases: [heisoku-dachi, neko-ashi-dachi, zenkutsu-dachi, kiba-dachi, fudo-dachi, sanchin-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://karate.groups.stanford.edu/resources/kata"
+  - "https://garenewing.co.uk/kanzenki/kata_26Unsu.php"
+  - "https://andrebertel.blogspot.com/2014/05/unsu-kata-generic-outline.html"
+videos:
+  - { youtube: "F6Z2iYo1-y0", duracao: "2:11", canal: "JKA KURDISTAN", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Unsu completo, JKA", en: "Unsu, full kata, JKA" } }
+  - { youtube: "HmrGjMWCkCY", duracao: "1:32", canal: "iZafod", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Unsu por Ohta sensei", en: "Unsu by Ohta sensei" } }

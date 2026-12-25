@@ -1,0 +1,212 @@
+---
+import '../styles/global.css';
+import 'lenis/dist/lenis.css';
+import { href, languages, langs, switchLang, t, type Lang } from '../i18n/ui';
+import Wordmark from '../components/brand/Wordmark.astro';
+import Contribute from '../components/support/Contribute.astro';
+import { hasDonation, repoUrl } from '../config';
+
+interface Props { lang: Lang; title?: string; description?: string; /** the page about traditional karate is always in that mode */ tradicional?: boolean }
+const { lang, title, description, tradicional = false } = Astro.props;
+const tr = t(lang);
+const path = Astro.url.pathname;
+const nav = [
+  { href: href.home(lang), label: tr('nav.home'), match: (p: string) => p === href.home(lang) },
+  { href: href.situations(lang), label: tr('nav.situations'), match: (p: string) => p.startsWith(href.situations(lang)) },
+  { href: href.techniques(lang), label: tr('nav.techniques'), match: (p: string) => p.startsWith(href.techniques(lang)) },
+  { href: href.katas(lang), label: tr('nav.katas'), match: (p: string) => p.startsWith(href.katas(lang)) },
+  { href: href.fundamentals(lang), label: tr('nav.fundamentals'), match: (p: string) => p.startsWith(href.fundamentals(lang)) },
+  ...(hasDonation ? [{ href: href.support(lang), label: tr('footer.donate'), short: tr('nav.support'), match: (p: string) => p.startsWith(href.support(lang)) }] : []),
+];
+const authorUrl = 'https://cristianoliveira30.github.io/';
+const askContrib = repoUrl && /^\/(en|pt)\/(tecnicas|situacoes|katas|fundamentos)\//.test(path);
+const fullTitle = title ? `${title} · ${tr('site.title')}` : `${tr('site.title')} · ${tr('site.tagline')}`;
+const desc = description ?? tr('site.description');
+const canonical = new URL(path, Astro.site);
+const noindex = !/^\/(en|pt)\//.test(path); // 404 and anything outside the language trees
+const langHref = (l: Lang) => (noindex ? href.home(l) : switchLang(path, l)); // the 404 page has no address of its own
+const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
+---
+
+<!doctype html>
+<html lang={hreflang(lang)} data-modo={tradicional ? 'tradicional' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Karate Flow" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f0f11" />
+    {!noindex && langs.map((l) => <link rel="alternate" hreflang={hreflang(l)} href={new URL(switchLang(path, l), Astro.site)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <script is:inline>
+      // Before paint: apply saved theme (or OS preference) so there's no flash.
+      // Same for the mode; a shared link can carry it (?modo=tradicional).
+      let theme, modo = new URLSearchParams(location.search).get('modo');
+      try { // storage throws when the browser blocks site data
+        theme = localStorage.getItem('theme');
+        if (modo) localStorage.setItem('modo', modo);
+        else modo = localStorage.getItem('modo');
+      } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      if (modo === 'tradicional') document.documentElement.dataset.modo = modo;
+    </script>
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">{tr('skip')}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-block">
+          <a class="brand" href={href.home(lang)}>
+            <Wordmark />
+          </a>
+          <a class="byline" href={authorUrl} rel="author">{tr('footer.by')} <strong>Cristian Oliveira</strong></a>
+        </div>
+        <nav class="main-nav" aria-label={tr('nav.main')}>
+          {nav.map((n) => <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>
+            {'short' in n ? <><span class="nav-long">{n.label}</span><span class="nav-short">{n.short}</span></> : n.label}
+          </a>)}
+        </nav>
+        <div class="header-tools">
+          <nav class="lang" aria-label={tr('lang.switch')}>
+            {Object.entries(languages).map(([l, name]) => (
+              <a href={langHref(l as Lang)} hreflang={hreflang(l as Lang)} lang={hreflang(l as Lang)}
+                 aria-current={l === lang ? 'true' : undefined} data-lang={l} title={name}>{l.toUpperCase()}</a>
+            ))}
+          </nav>
+          <button class="modo-toggle" type="button" role="switch" aria-checked="false" aria-label={tr('modo.switch')} title={tr('modo.switch')}
+                  data-trad={tr('modo.trad')} data-comp={tr('modo.comp')} data-home={tradicional ? href.home(lang) : undefined}>
+            <span class="kanji" lang="ja" aria-hidden="true">武</span><span class="modo-label">{tr('modo.short')}</span>
+          </button>
+          <button class="theme-toggle" type="button" aria-label={tr('theme.toggle')}
+                  data-label-dark={tr('theme.dark')} data-label-light={tr('theme.light')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    {askContrib && <Contribute lang={lang} />}
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand"><Wordmark /></span>
+        <p class="muted">{tr('footer.by')} <a href={authorUrl} rel="author">Cristian Oliveira</a>. {tr('footer.note')}</p>
+        <span class="footer-links">
+          {hasDonation && <a class="muted" href={href.support(lang)}>{tr('footer.donate')}</a>}
+          {repoUrl && <a class="muted" href={repoUrl}>{tr('footer.source')}</a>}
+        </span>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/motion';
+      import '../scripts/modo';
+      // storage throws when the browser blocks site data: the choice then lasts for this page only
+      const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch {} };
+      // Remember an explicit language choice; the root redirect honors it.
+      document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
+        a.addEventListener('click', () => remember('lang', a.dataset.lang!)),
+      );
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+      const sync = () => {
+        const dark = document.documentElement.dataset.theme !== 'light';
+        toggle.title = dark ? toggle.dataset.labelLight! : toggle.dataset.labelDark!;
+        toggle.setAttribute('aria-pressed', String(!dark)); // pressed = light (Gi) theme
+        document.querySelector('meta[name="theme-color"]')!.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+      };
+      sync();
+      document.addEventListener('modochange', sync);
+      toggle.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        remember('theme', next);
+        sync();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip:focus { position: fixed !important; top: 8px; left: 8px; width: auto; height: auto; clip: auto; clip-path: none; padding: 8px 12px; background: var(--text); color: var(--bg); z-index: 200; }
+  .site-header {
+    position: sticky; top: 0; z-index: 50; height: var(--header-h);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  }
+  .header-inner { height: 100%; display: flex; align-items: center; gap: var(--space-4); }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.7rem; text-decoration: none; }
+  .brand-block { display: grid; justify-items: start; }
+  .byline { font-size: 0.75rem; line-height: 1.5; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .byline strong { color: var(--text); font-weight: 600; }
+  .byline:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .nav-short { display: none; }
+  .main-nav { display: flex; gap: var(--space-4); margin-inline: auto; white-space: nowrap; }
+  .main-nav a, .lang a { text-decoration: none; font-size: var(--step--1); font-weight: 500; color: var(--muted); transition: color 0.2s; }
+  .main-nav a:hover, .lang a:hover, .main-nav a[aria-current], .lang a[aria-current] { color: var(--text); }
+  .main-nav a[aria-current] { box-shadow: 0 2px 0 var(--text); }
+  .header-tools { display: flex; align-items: center; gap: var(--space-3); }
+  .lang { display: flex; gap: 0.6rem; letter-spacing: 0.08em; }
+  .theme-toggle { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; }
+  .modo-toggle {
+    height: 36px; min-width: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; padding: 0 0.95em 0 0.7em;
+    border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; font-size: var(--step--1); font-weight: 600; white-space: nowrap;
+  }
+  .modo-toggle .kanji { font-size: 1.15em; line-height: 1; }
+  .modo-toggle:hover, .theme-toggle:hover { border-color: var(--text); }
+  .modo-toggle[aria-checked='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .theme-toggle svg { width: 18px; height: 18px; transition: transform 0.5s var(--ease-out); }
+  :global([data-theme='light']) .theme-toggle svg { transform: rotate(180deg); }
+  .site-footer { border-top: 1px solid var(--line); padding-block: var(--space-5); margin-top: var(--space-7); }
+  .footer-inner { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: baseline; justify-content: space-between; }
+  .footer-links { display: flex; gap: var(--space-4); }
+  .footer-brand { font-size: var(--step-1); }
+  @media (max-width: 1240px) {
+    .modo-toggle { padding: 0; }
+    .modo-label { display: none; }
+  }
+  @media (max-width: 1080px) {
+    .nav-long { display: none; }
+    .nav-short { display: inline; }
+    .main-nav { gap: var(--space-3); }
+  }
+  @media (min-width: 761px) and (max-width: 920px) {
+    .header-inner { gap: var(--space-3); }
+    .main-nav { gap: 0.6rem; }
+    .main-nav a:first-child { display: none; } /* the brand links home */
+  }
+  /* Phones: two rows (brand + tools, then the sections spread full width). */
+  @media (max-width: 760px) {
+    .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .header-inner { flex-wrap: wrap; align-content: center; gap: 0 var(--space-3); }
+    .brand-block { margin-right: auto; height: 52px; align-content: center; }
+    .brand { font-size: 1.3rem; }
+    .main-nav { order: 3; flex-basis: 100%; justify-content: space-between; margin: 0; height: 44px; align-items: center; border-top: 1px solid var(--line); }
+    .main-nav a { padding-block: 0.4rem; }
+  }
+  /* five tabs don't fit: the brand right above already links home */
+  @media (max-width: 480px) {
+    .main-nav { gap: var(--space-2); }
+    .main-nav a:first-child { display: none; }
+  }
+  @media (max-width: 375px) { .main-nav a { font-size: 0.76rem; } }
+  @media (max-width: 375px) {
+    .header-tools { gap: 0.4rem; }
+    .header-inner { column-gap: var(--space-2); }
+    .theme-toggle, .modo-toggle { width: 34px; min-width: 34px; height: 34px; }
+    .byline { font-size: 0.68rem; }
+    .lang { gap: 0.4rem; letter-spacing: 0.02em; }
+  }
+  @media (max-width: 340px) { .main-nav { gap: 0.3rem; } .main-nav a { font-size: 0.7rem; } }
+</style>

@@ -1,0 +1,25 @@
+nome: "Sanchin"
+kanji: "三戦"
+estilo: kyokushin
+significado: { pt: "Três batalhas", en: "Three battles" }
+ordem: 6
+nivel: 1
+movimentos: 19
+apelidos: ["Sanchin no Kata"]
+descricao: { pt: "Kata de tensão e respiração. Os passos em base sanchin são rápidos e os braços são lentos: puxe o ar, soque soltando o ar com força (ibuki) e volte para a guarda. Tem dois giros, coisa que o Sanchin mais comum do Goju-ryu não tem.", en: "A kata of tension and breathing. The steps in sanchin stance are quick and the arms are slow: breathe in, punch while forcing the air out (ibuki) and return to guard. It has two turns, which the most common Goju-ryu Sanchin does not." }
+origem: { pt: "Chegou pelo treino de Oyama no Goju-ryu, com Nei-Chu So e Gogen Yamaguchi. Oyama usava este kata para ensinar três coisas: o ritmo da técnica, a hora certa da força e o controle da respiração. A contagem de 19 vem de um guia da linha Hollander.", en: "It came through Oyama’s Goju-ryu training with Nei-Chu So and Gogen Yamaguchi. Oyama used this kata to teach three things: the tempo of the technique, when to use strength, and control of the breath. The count of 19 comes from a guide in the Hollander line." }
+observe:
+  - { pt: "Ande sem mexer a guarda", en: "Step without moving the guard" }
+  - { pt: "Os punhos ficam na altura dos ombros", en: "The fists stay at shoulder height" }
+  - { pt: "Solte o ar até o fim em cada soco. Se sentir tontura, pare", en: "Let the air out to the end on each punch. If you feel dizzy, stop" }
+equivalentes: [sanchin-goju]
+tecnicas: [uchi-uke, gyaku-zuki, kagi-zuki, oi-zuki, nukite, mawashi-uke, teisho-uchi, morote-uke]
+bases: [sanchin-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/sanchin_no_kata.html"
+  - "https://kyokushin-shiga.org/list03/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "QPGLyHwtepA", duracao: "1:34", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Sanchin completo", en: "Sanchin, full kata" } }

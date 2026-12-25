@@ -1,0 +1,25 @@
+nome: "Wankan"
+kanji: "王冠"
+estilo: shotokan
+significado: { pt: "Coroa do rei", en: "King’s crown" }
+ordem: 25
+nivel: 3
+movimentos: 24
+apelidos: ["Okan", "Matsukaze", "Shofu", "Hito"]
+descricao: { pt: "Um kata curto, com um único kiai, no último movimento. Começa em diagonal, com duas defesas em kokutsu-dachi, a base com o peso atrás, e segue com um agarrão que recolhe e empurra a perna do adversário. Fecha com três chutes frontais seguidos de soco e o yama-zuki, o soco duplo.", en: "A short kata with a single kiai, on the last move. It starts on the diagonals, with two blocks in kokutsu-dachi, the stance with the weight at the back, and goes on with a grab that scoops and pushes the opponent’s leg. It closes with three front kicks, each followed by a punch, and yama-zuki, the double punch." }
+origem: { pt: "Kata da região de Tomari, em Okinawa. No Shotokan entrou tarde, talvez pelas mãos de Yoshitaka Funakoshi. Shofu, Hito e Matsukaze são outros nomes dele.", en: "A kata from the Tomari area of Okinawa. It joined Shotokan late, perhaps through Yoshitaka Funakoshi. Shofu, Hito and Matsukaze are other names for it." }
+observe:
+  - { pt: "Os passos curtos do movimento 4 são naturais, sem parar em base", en: "The short steps on move 4 are natural, without settling into a stance" }
+  - { pt: "O kiai fica guardado para o yama-zuki do final", en: "The kiai is saved for the yama-zuki at the end" }
+  - { pt: "O empurrão no joelho pode machucar: em dupla, vá devagar e sem peso", en: "The push on the knee can injure: with a partner, go slowly and without weight" }
+bunkai: { pt: "Na base do gato, uma mão recolhe a perna do adversário e a outra pressiona o joelho para derrubar. Em dupla, vá devagar, sem peso na perna, e só com quem já sabe cair.", en: "In cat stance, one hand scoops the opponent’s leg and the other presses the knee to bring them down. With a partner, go slowly, put no weight on the leg, and only with someone who already knows how to fall." }
+tecnicas: [kakiwake-uke, gyaku-zuki, tettsui-uchi, mae-geri, oi-zuki, yama-zuki]
+bases: [hachiji-dachi, neko-ashi-dachi, zenkutsu-dachi, kiba-dachi, fudo-dachi, kokutsu-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://karate.groups.stanford.edu/resources/kata"
+  - "https://garenewing.co.uk/kanzenki/kata_25Wankan.php"
+  - "https://andrebertel.blogspot.com/2017/03/wankan-kata-video.html"
+videos:
+  - { youtube: "f8p0n3ODswk", duracao: "0:56", canal: "Paulo Pestana | KARATE JKA", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Wankan pela equipe do Brasil no Japão", en: "Wankan by the Brazilian team in Japan" } }
+  - { youtube: "WfSChFnL4_s", duracao: "0:52", canal: "iZafod", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Wankan por Enoeda sensei", en: "Wankan by Enoeda sensei" } }

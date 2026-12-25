@@ -1,0 +1,25 @@
+nome: "Pinan Sono Ni"
+kanji: "平安その二"
+estilo: kyokushin
+significado: { pt: "Paz e segurança, número dois", en: "Peaceful and safe, number two" }
+ordem: 5
+nivel: 1
+movimentos: 20
+descricao: { pt: "O primeiro Pinan com chutes. Abre com os dois braços defendendo ao mesmo tempo, um no meio e outro no alto, e responde com dois golpes. No caminho aparecem o chute lateral junto com as costas do punho e a mão em lança (nukite) com kiai.", en: "The first Pinan with kicks. It opens with both arms blocking at once, one at chest height and one high, and answers with two strikes. Along the way come the side kick thrown together with a backfist and the spear hand (nukite) with kiai." }
+origem: { pt: "Um dos cinco Pinan que Anko Itosu levou para as escolas de Okinawa por volta de 1904. Corresponde ao Heian Nidan do Shotokan, que nos estilos de Okinawa se chama Pinan Shodan.", en: "One of the five Pinan that Anko Itosu took into Okinawan schools around 1904. It matches Shotokan’s Heian Nidan, which Okinawan styles call Pinan Shodan." }
+observe:
+  - { pt: "A perna do chute volta dobrada antes de descer", en: "The kicking leg comes back bent before it goes down" }
+  - { pt: "O punho de apoio encosta no cotovelo de quem defende", en: "The supporting fist touches the elbow of the blocking arm" }
+  - { pt: "A mão em lança perto do final mira os olhos: com parceiro, pare longe", en: "The spear hand near the end aims at the eyes: with a partner, stop well short" }
+equivalentes: [heian-nidan]
+tecnicas: [uchi-uke, age-uke, tettsui-uchi, yoko-geri-kekomi, uraken-uchi, shuto-uke, osae-uke, nukite, mae-geri, gyaku-zuki, morote-uke, gedan-barai]
+bases: [kokutsu-dachi, kiba-dachi, zenkutsu-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/pinan.html"
+  - "https://kyokushin-shiga.org/list02/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/"
+videos:
+  - { youtube: "B2PpUr9KaFw", duracao: "5:11", canal: "Kyokushin Brasil", idioma: pt, estilo: kyokushin, titulo: { pt: "Pinan Sono Ni explicado passo a passo", en: "Pinan Sono Ni step by step, in Portuguese" } }
+  - { youtube: "6JLhRJdzJyA", duracao: "1:05", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Pinan Sono Ni completo", en: "Pinan Sono Ni, full kata" } }

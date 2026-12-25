@@ -1,0 +1,27 @@
+nome: "Seiyunchin"
+kanji: "制引戦"
+estilo: goju-ryu
+significado: { pt: "Controlar e puxar na luta", en: "Control and pull into battle" }
+ordem: 5
+nivel: 2
+apelidos: ["Seiunchin", "Seienchin", "征遠鎮"]
+descricao: { pt: "Um kata sem nenhum chute. Quase tudo acontece em shiko-dachi, base larga e baixa, com braços lentos e pesados que agarram, puxam e desequilibram. As pernas trabalham o tempo todo.", en: "A kata with no kicks at all. Almost everything happens in shiko-dachi, a wide, low stance, with slow, heavy arms that grab, pull and break balance. The legs work the whole time." }
+origem: { pt: "Também se escreve 征遠鎮: a grafia foi trocada antes da guerra, numa época mais militar. A tradição do estilo o liga a Kanryo Higaonna e à China, mas o Toon-ryu, da mesma linha, não o tem, e ninguém provou com quem Chojun Miyagi o aprendeu.", en: "It is also written 征遠鎮: the spelling was changed before the war, in more military times. Style tradition links it to Kanryo Higaonna and China, but Toon-ryu, from the same line, does not have it, and nobody has proved who taught it to Chojun Miyagi." }
+observe:
+  - { pt: "De uma base baixa para a outra, a cabeça não sobe", en: "From one low stance to the next, the head does not rise" }
+  - { pt: "A força do puxão vem do quadril que assenta na base", en: "The pulling power comes from the hips settling into the stance" }
+  - { pt: "Varie o ritmo: agarrar é lento e pesado, varrer para baixo é rápido", en: "Vary the rhythm: the grabs are slow and heavy, the low sweeps are fast" }
+bunkai: { pt: "O kata responde a quem agarra a sua gola ou o seu punho e puxa. Você segura o cotovelo do adversário, desequilibra e entra com a ponta dos dedos rente ao corpo dele. Mais adiante, uma mão apoia a outra num empurrão forte na boca do estômago.", en: "The kata answers someone who grabs your collar or wrist and pulls. You take hold of the opponent’s elbow, break their balance and drive your fingertips in close along their body. Later, one hand backs up the other in a strong push to the pit of the stomach." }
+equivalentes: [seienchin]
+tecnicas: [gedan-barai, kake-uke, nukite, hiji-ate, uchi-uke, uraken-uchi, age-zuki, morote-uke]
+bases: [musubi-dachi, shiko-dachi, zenkutsu-dachi, sanchin-dachi, neko-ashi-dachi, renoji-dachi]
+fontes:
+  - "https://www.kenkon.org/download/The_katas_of_Goju_Ryu_def1.pdf"
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://seikikan-karatedo.com/about-karate/kata/"
+  - "https://www.goju.co.za/site/kata/seiyunchin.php"
+  - "https://goshinkai.c.ooco.jp/about_gojuryu.html"
+  - "https://www.odks.jp/karate/model.html"
+videos:
+  - { youtube: "FyBDIxeRzvc", duracao: "1:50", canal: "IOGKF International", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Seiyunchin completo, por Tetsuji Nakamura", en: "Seiyunchin, full kata, by Tetsuji Nakamura" } }
+  - { youtube: "otY1cHtghOo", duracao: "1:51", canal: "IOGKF Newcastle", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Seiyunchin completo, linha IOGKF", en: "Seiyunchin, full kata, IOGKF line" } }

@@ -1,0 +1,273 @@
+---
+import { href, type Lang } from '../../i18n/ui';
+import { estiloInfo, estilos } from '../../i18n/terms';
+import { hs, type HomeKey } from '../../i18n/home';
+import { hand, seiken, smooth } from './hand';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = hs(lang);
+
+const W = 800, H = 750, TOP = 40; // viewBox
+type Point = [number, number];
+// The parts of the hand that strike: `at` is the part itself, `label` where its name goes.
+const names = [
+  { id: 'nukite', pose: 'open', at: [418, 53], label: [640, 72] },
+  { id: 'haito', pose: 'open', at: [574, 372], label: [700, 300] },
+  { id: 'shuto', pose: 'open', at: [233, 500], label: [84, 430] },
+  { id: 'teisho', pose: 'open', at: [330, 610], label: [96, 600] },
+  { id: 'uraken', pose: 'fist', at: [640, 263], label: [700, 160] },
+  { id: 'tettsui', pose: 'fist', at: [166, 409], label: [104, 648] },
+] satisfies { id: string; pose: 'open' | 'fist'; at: Point; label: Point }[];
+const hit: Point = [508, 84];
+const lead = ([x, y]: Point, [lx, ly]: Point) => `M${x},${y} Q${(x + lx) / 2},${ly} ${lx},${ly}`;
+const pct = ([x, y]: Point) => `left:${+((x / W) * 100).toFixed(2)}%;top:${+(((y - TOP) / H) * 100).toFixed(2)}%`;
+const cap = (id: string) => id[0].toUpperCase() + id.slice(1);
+const gloss = (id: string) => s(`hand.${id}` as HomeKey);
+const drawing = s('hero.drawing', { list: [...names.map((n) => n.id), 'seiken'].map((id) => `${cap(id)} (${gloss(id)})`).join(', ') });
+const modes = [
+  { so: 'competitivo', k: 'hero', kanji: '空手', long: 3.9 },
+  { so: 'tradicional', k: 'hero.t', kanji: '武道', long: 5 },
+] as const;
+---
+
+<script is:inline>
+  // Before the hero paints: opt into intro animations (CSS hides animated parts until JS starts them).
+  // Failsafe: if the module never runs, show everything anyway.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const h = document.documentElement;
+    h.classList.add('home-anim');
+    if (!location.hash) h.classList.add('home-wait'); // a link to a section goes straight there
+    setTimeout(() => h.classList.contains('home-ready') || h.classList.remove('home-anim', 'home-wait'), 5000);
+  }
+</script>
+
+<div class="veil" aria-hidden="true"><span></span></div>
+<section class="hero" id="hero" data-hero aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow" data-intro>
+        {modes.map((m) => <span data-so={m.so}>{s(`${m.k}.eyebrow`)} <span class="kanji" lang="ja">{m.kanji}</span></span>)}
+      </p>
+      <h1 class="hero__title" id="hero-title" data-intro>
+        {modes.map((m) => (
+          <span class="hero__words" data-so={m.so} style={`--long:${m.long}`}>
+            <span class="hero__line">{s(`${m.k}.title.1`)}</span>
+            <span class="hero__line hero__line--outline">{s(`${m.k}.title.2`)}</span>
+          </span>
+        ))}
+      </h1>
+      <div class="hero__text" data-intro>
+        {modes.map((m) => <p class="hero__lead" data-so={m.so}>{s(`${m.k}.lead`)}</p>)}
+        <ul class="hero__styles" aria-label={s('hero.styles')}>
+          {estilos.map((e) => <li><span class="kanji" lang="ja">{estiloInfo[e].kanji}</span> {estiloInfo[e].nome}</li>)}
+        </ul>
+      </div>
+      <div class="hero__ctas" data-intro>
+        <a class="btn btn--primary" href="#explorer">
+          {s('hero.cta.kumite')}
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </a>
+        {[{ so: 'competitivo', to: href.katas(lang), text: s('hero.cta.katas') }, { so: 'tradicional', to: href.traditional(lang), text: s('hero.t.cta') }].map((c) => (
+          <a class="btn" href={c.to} data-so={c.so}>
+            {c.text}
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <figure class="hero__figure" data-intro>
+      <div class="hero__map" role="img" aria-label={drawing}>
+        <svg class="hero__svg" viewBox={`0 ${TOP} ${W} ${H}`} aria-hidden="true" focusable="false">
+          <g class="hero__hand">
+            {hand.map((l) => <path class={`hero__ink hero__ink--${l.part}`} d={smooth(l.fist, l.closed)} data-open={smooth(l.open, l.closed)} />)}
+            {seiken.map(([cx, cy]) => <circle class="hero__hit" cx={cx} cy={cy} r="14" />)}
+          </g>
+          {names.map((n) => (
+            <g class={`hero__lead-line hero__lead-line--${n.pose}`}>
+              <path d={lead(n.at, n.label)} />
+              <circle cx={n.at[0]} cy={n.at[1]} r="4" />
+            </g>
+          ))}
+          {seiken.map(([x, y]) => <path class="hero__edge--end" d={`M${x},${y} Q${x},${(y + hit[1]) / 2} ${hit[0]},${hit[1] + 26}`} />)}
+        </svg>
+        {names.map((n) => <span class={`hero__node hero__node--${n.pose}`} style={pct(n.label)}>{n.id} <small>{gloss(n.id)}</small></span>)}
+        <span class="hero__node hero__node--fist hero__node--end" style={pct(hit)}>seiken <small>{gloss('seiken')}</small></span>
+      </div>
+      <figcaption class="hero__caption">{modes.map((m) => <span data-so={m.so}>{s(`${m.k}.caption`)}</span>)}</figcaption>
+    </figure>
+  </div>
+
+  <div class="hero__cue" data-cue-out aria-hidden="true">
+    <span class="hero__cue-inner" data-cue-in><span class="hero__cue-line"></span>{s('hero.scroll')}</span>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/home/hero';
+</script>
+
+<style>
+  /* ---- loading: covers the page, under the header, while .home-wait is on ---- */
+  .veil {
+    position: fixed; inset: var(--header-h) 0 0; z-index: 40; display: grid; place-items: center; background: var(--bg);
+    visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0s 0.3s;
+  }
+  :global(.home-wait) .veil { visibility: visible; opacity: 1; transition: none; }
+  :global(.home-wait) { overflow: hidden; }
+  .veil span { width: 9rem; height: 6px; overflow: hidden; background: var(--line); }
+  .veil span::before { content: ''; display: block; height: 100%; background: var(--text); transform-origin: 0 50%; animation: veil 3s cubic-bezier(0.1, 0.6, 0.3, 1) both; }
+  @keyframes veil { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .hero {
+    position: relative;
+    min-height: calc(100svh - var(--header-h));
+    display: grid;
+    align-items: center;
+    padding-block: var(--space-5) var(--space-6);
+  }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .hero__copy { position: relative; z-index: 1; container-type: inline-size; }
+  .hero__eyebrow { display: flex; align-items: center; gap: 0.9em; }
+  .hero__eyebrow::before { content: ''; width: 2.5em; height: 1px; background: currentColor; }
+
+  .hero__title {
+    line-height: 1.12; /* room for Portuguese accents (É, Ó) between the lines */
+    letter-spacing: -0.005em;
+    margin-block: var(--space-4) var(--space-4);
+  }
+  /* --long: a little over the longest line of each mode, in em, so it always fits its column */
+  .hero__words { display: block; font-size: min(var(--step-5), 10.2vw, 100cqi / var(--long)); }
+  /* each line clips its own chars for the reveal; padding keeps accents (É, Ó) inside the clip */
+  .hero__line { display: block; white-space: nowrap; overflow: clip; padding-block: 0.2em 0.04em; margin-block: -0.2em -0.04em; }
+  .hero__line--outline { color: transparent; -webkit-text-stroke: max(1.5px, 0.022em) var(--text); }
+
+  .hero__lead { font-size: var(--step-1); line-height: 1.45; max-width: 34ch; color: var(--muted); }
+  .hero__styles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); }
+  .hero__styles .kanji { margin-right: 0.25em; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+  .hero__ctas svg { transition: transform 0.3s var(--ease-out); }
+  .hero__ctas a:hover svg { transform: translate(2px, 2px); }
+  .hero__ctas a + a:hover svg { transform: translateX(3px); }
+
+  .hero__figure { position: relative; }
+  .hero__map {
+    position: relative;
+    aspect-ratio: 800 / 750;
+    width: min(100%, calc((100svh - var(--header-h) - 2 * var(--space-6)) * 800 / 750));
+    margin-inline: auto;
+  }
+  /* tatame grid under the hand, fading at the edges */
+  .hero__map::before {
+    content: '';
+    position: absolute;
+    inset: -4%;
+    background-image: radial-gradient(circle, var(--line) 1.1px, transparent 1.6px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .hero__svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+
+  .hero__ink { fill: var(--bg); stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .hero__ink--crease { fill: none; stroke-width: 1.3; stroke-opacity: 0.5; }
+  .hero__ink--hem { fill: none; stroke-width: 1; stroke-opacity: 0.55; stroke-dasharray: 5 6; }
+  .hero__hit { fill: var(--red); }
+  .hero__edge--end { fill: none; stroke: var(--red); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .hero__lead-line { fill: var(--text); stroke: none; }
+  .hero__lead-line path { fill: none; stroke: var(--text); stroke-width: 1; stroke-opacity: 0.5; vector-effect: non-scaling-stroke; }
+  /* the open hand's names only exist while animating: the still view is the fist */
+  .hero__lead-line--open, .hero__node--open { display: none; }
+
+  .hero__node {
+    position: absolute;
+    translate: -50% -50%;
+    padding: 0.4em 0.85em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: clamp(0.62rem, 0.5rem + 0.4vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .hero__node small { margin-left: 0.35em; font-size: 0.92em; font-weight: 400; letter-spacing: 0.02em; text-transform: none; color: var(--muted); }
+  .hero__node--end { border-color: transparent; background: none; color: var(--accent-text); }
+
+  .hero__caption {
+    margin-top: var(--space-3);
+    text-align: center;
+    text-wrap: balance;
+    font-size: var(--step--1);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .hero__cue {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-4);
+    translate: -50% 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero__cue-inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+  .hero__cue-line { width: 1px; height: 40px; background: var(--line); position: relative; overflow: hidden; }
+  .hero__cue-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--text);
+    transform-origin: top;
+    animation: cue 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  }
+  @keyframes cue {
+    0% { transform: scaleY(0); transform-origin: top; }
+    45% { transform: scaleY(1); transform-origin: top; }
+    55% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* Animated mode (JS + motion allowed): hide what the intro reveals, show the open hand. */
+  :global(.home-anim) [data-intro] { visibility: hidden; }
+  :global(.home-anim) .hero__lead-line--open, :global(.home-anim) .hero__node--open { display: inline; }
+
+  .is-closing .hero__lead-line--open, .is-closing .hero__node--open { opacity: 0 !important; transition: opacity 0.25s; }
+
+  @media (max-width: 899.98px) {
+    .hero { min-height: 0; padding-block: var(--space-4) var(--space-7); }
+    /* narrow: title, then the hand (so the signature graphic is on the first screen), then lead + CTAs */
+    .hero__inner { grid-template-columns: 1fr; gap: 0; }
+    .hero__copy { display: contents; }
+    .hero__eyebrow { order: 1; }
+    .hero__title { order: 2; margin-bottom: var(--space-4); }
+    .hero__words { font-size: min(84vw / var(--long), 9rem); }
+    .hero__figure { order: 3; }
+    .hero__text { order: 4; margin-top: var(--space-5); }
+    .hero__ctas { order: 5; }
+    .hero__map { width: min(100%, 34rem); }
+    .hero__cue { display: none; }
+  }
+  /* short laptops: the buttons stay on the first screen */
+  @media (min-width: 900px) and (max-height: 759.98px) {
+    .hero { padding-block: var(--space-4) var(--space-5); }
+    .hero__words { font-size: min(100cqi / var(--long), 16svh); }
+    .hero__title { margin-block: var(--space-3); }
+  }
+  /* no room for the translations */
+  @media (max-width: 600px), (min-width: 900px) and (max-width: 1239.98px) { .hero__node small { display: none; } }
+  @media (max-width: 600px) { .hero__node { padding: 0.35em 0.7em; } }
+</style>

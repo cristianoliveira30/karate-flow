@@ -1,0 +1,44 @@
+nome: Tsugi-ashi
+kanji: 継ぎ足
+traducao: { pt: "Passo emendado", en: "Follow-up step" }
+tipo: sabaki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Passo e desliza"]
+descricao: { pt: "O pé de trás chega perto do pé da frente, sem passar dele, e então o da frente avança. Parece que você não saiu do lugar, mas ganhou meio passo: é assim que se rouba distância.", en: "The back foot comes up to the front foot without passing it, and then the front foot advances. It looks as if you never moved, yet you gained half a step: this is how distance is stolen." }
+bases: [kumite-dachi, kiba-dachi, zenkutsu-dachi]
+transicoes:
+  - { id: tsugi-ashi-rouba-distancia, de: longa/neutro, para: media/neutro }
+  - id: tsugi-ashi-ataca
+    de: media/neutro
+    para: ataque-em-linha/ataque
+    exige: [apos-finta]
+    passos:
+      - texto: { pt: "Mexa a mão da frente para prender o olhar dele", en: "Move your front hand to catch their eyes" }
+      - texto: { pt: "Nesse instante, traga o pé de trás para junto do pé da frente", en: "In that instant, bring your back foot up to the front one" }
+        erro: { pt: "Subir o corpo ao juntar os pés: ele percebe que você vem", en: "Rising as the feet meet: they can tell you are coming" }
+      - texto: { pt: "Dispare a perna ou a mão da frente, que agora alcança", en: "Fire the front leg or hand, which now reaches" }
+  - { id: tsugi-ashi-encurta, de: media/neutro, para: curta/neutro }
+  - id: tsugi-ashi-recupera-a-base
+    de: desequilibrado/defesa
+    para: longa/neutro
+    passos:
+      - texto: { pt: "Puxaram ou varreram sua perna: junte o outro pé debaixo do quadril", en: "Your leg was pulled or swept: bring the other foot under your hips" }
+      - texto: { pt: "Dobre os joelhos e baixe o centro do corpo", en: "Bend your knees and lower your center" }
+      - texto: { pt: "Abra um passo para longe dele e só então refaça a guarda completa", en: "Open one step away from them, and only then rebuild your full guard" }
+passos:
+  - texto: { pt: "Comece na sua base de luta, com o tronco parado", en: "Start in your fighting stance, torso still" }
+  - texto: { pt: "Aproxime o pé de trás do pé da frente, rente ao chão", en: "Bring the back foot close to the front one, brushing the floor" }
+    detalhe: { pt: "Ele para antes de passar. Se passar, vira ayumi-ashi", en: "It stops before passing. If it passes, it becomes ayumi-ashi" }
+    erro: { pt: "Parar com os pés juntos: é a hora em que uma varredura derruba", en: "Pausing with the feet together: that is when a sweep drops you" }
+  - texto: { pt: "Na mesma hora, empurre o chão e avance o pé da frente", en: "Right away, push the floor and advance the front foot" }
+  - texto: { pt: "Para recuar, inverta: o pé da frente vem até o de trás, e o de trás abre", en: "To retreat, reverse it: the front foot comes to the back one, and the back one opens" }
+nos_estilos:
+  shotokan: { pt: "Muito usado com chute lateral em kiba-dachi e com chutes da perna da frente. Alguns professores chamam de tsugi-ashi outros passos parecidos: veja o que o seu quer dizer.", en: "Often used with side kicks from kiba-dachi and with front-leg kicks. Some teachers use tsugi-ashi for other similar steps: check what yours means." }
+  kyokushin: { pt: "Coloca peso no chute da perna da frente: o pé de trás empurra o corpo todo para dentro do golpe.", en: "It puts weight into the front-leg kick: the back foot pushes the whole body into the strike." }
+tradicional: { pt: "Junta o corpo todo atrás da perna da frente, que chuta baixo, na canela ou no joelho, antes de as mãos chegarem. Joelho não se conserta fácil: com parceiro, mire na coxa ou pare no ar.", en: "It gathers the whole body behind the front leg, which kicks low, to the shin or knee, before the hands arrive. Knees do not mend easily: with a partner, aim at the thigh or stop in the air." }
+contras: [ashi-barai, kizami-zuki]
+encadeia: [yoko-geri-kekomi, mawashi-geri, kizami-zuki]
+videos:
+  - { youtube: "3EOEvV7ESdg", duracao: "5:21", canal: "Sergio Murilo Karate", idioma: pt, titulo: { pt: "Ayumi-ashi, tsugi-ashi, yori-ashi e outros passos", en: "Ayumi-ashi, tsugi-ashi, yori-ashi and other steps" } }
+  - { youtube: "hp8skxtyhRw", duracao: "10:04", canal: "Karate for Beginners", idioma: en, estilo: shotokan, titulo: { pt: "Tsugi-ashi e yori-ashi para iniciantes", en: "Tsugi-ashi and yori-ashi for beginners" } }

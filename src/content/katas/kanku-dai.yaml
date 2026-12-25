@@ -1,0 +1,27 @@
+nome: "Kanku Dai"
+kanji: "観空大"
+estilo: shotokan
+significado: { pt: "Olhar para o céu, versão grande", en: "To look at the sky, big version" }
+ordem: 9
+nivel: 2
+movimentos: 65
+apelidos: ["Kusanku", "Kushanku", "Koshokun"]
+descricao: { pt: "Abre com as mãos formando um triângulo e subindo devagar, enquanto os olhos seguem o céu. São 65 movimentos, com trechos que você já conhece dos Heian. Mais adiante vem uma descida rente ao chão e, no último movimento, um chute duplo no ar.", en: "It opens with the hands forming a triangle and rising slowly while the eyes follow the sky. It has 65 moves, with passages you already know from the Heian. Later comes a drop close to the floor and, on the last move, a double kick in the air." }
+origem: { pt: "O nome antigo, Kusanku, é o de um enviado chinês citado num registro de 1762; a ligação dele com o kata não está provada. Funakoshi o rebatizou e o tinha como favorito: foi ele que apresentou em 1921, no castelo de Shuri, para o príncipe herdeiro do Japão. Dai quer dizer grande.", en: "The old name, Kusanku, belongs to a Chinese envoy mentioned in a record from 1762; his link to the kata is not proven. Funakoshi renamed it, and it was his favorite: he performed it in 1921, at Shuri Castle, for the crown prince of Japan. Dai means big." }
+observe:
+  - { pt: "Procure os trechos do Heian Nidan e do Heian Yondan dentro dele", en: "Look for the passages from Heian Nidan and Heian Yondan inside it" }
+  - { pt: "Distribua o fôlego: o kata é longo e o chute duplo vem no último movimento", en: "Spread your energy: the kata is long and the double kick comes on the last move" }
+  - { pt: "Na descida do movimento 43 os olhos ficam no adversário, não no chão", en: "On the drop of move 43 the eyes stay on the opponent, not on the floor" }
+bunkai: { pt: "O kata imagina adversários de todos os lados: você sai da linha do ataque, defende e responde virando para o próximo. Num trecho que se repete, uma mão aberta defende no alto enquanto a outra bate de lado, na altura do pescoço, e o chute frontal vem logo atrás. Com parceiro, o golpe no pescoço é só o gesto.", en: "The kata imagines opponents on every side: you leave the line of attack, block and answer, turning to the next one. In a passage that repeats, one open hand blocks high while the other strikes from the side at neck height, and the front kick follows at once. With a partner, the strike to the neck is only the gesture." }
+equivalentes: [kanku]
+tecnicas: [choku-zuki, uchi-uke, yoko-geri-keage, uraken-uchi, shuto-uke, osae-uke, nukite, shuto-uchi, mae-geri, manji-uke, nagashi-uke, gedan-barai, hiji-ate, gyaku-zuki, ura-zuki, hiza-geri, tettsui-uchi, juji-uke, tobi-geri, fumikomi]
+bases: [hachiji-dachi, kokutsu-dachi, zenkutsu-dachi, kosa-dachi, kiba-dachi, renoji-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_10KankuDai.php"
+  - "https://www.jkf.ne.jp/karate-word/kw-kankudai"
+  - "https://andrebertel.blogspot.com/2021/12/kanku-dai-part-two-summary-and-some.html"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/"
+videos:
+  - { youtube: "-P4_U97rLEs", duracao: "5:31", canal: "ShotokanTV", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Kanku Dai devagar, padrão JKA", en: "Kanku Dai, slow, JKA standard" } }
+  - { youtube: "QOikIi0juF8", duracao: "23:03", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Kanku Dai explicado passo a passo", en: "Kanku Dai explained step by step" } }

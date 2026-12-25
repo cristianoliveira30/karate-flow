@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Karate Flow design tokens (same system as The BJJ Flow). Ink on gi.
+   Rules: belt colors ONLY mean a belt; red ONLY means "it lands" (point, kiai)
+   or the primary action. Styles are told apart by their kanji, never by color.
+   ========================================================================== */
+@import '@fontsource/anton/400.css';
+@import '@fontsource-variable/inter/index.css';
+/* only the kanji the site uses: regenerate with scripts/kanji-font.mjs when content brings new ones (kanji.test.ts fails) */
+@font-face { font-family: 'Kanji'; src: url('../assets/kanji.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+
+:root {
+  /* belts (fills; pair with --on-belt text) */
+  --belt-white: #f2eee6;
+  --belt-blue: #2f5bd3;
+  --belt-purple: #7b3fc4;
+  --belt-brown: #7a4a2a;
+  --belt-black: #0f0f11;
+  --red: #d7262e;          /* graphic accent: lines, dots, the point node */
+  --red-strong: #c41e26;   /* button fills (white text passes AA) */
+  --on-belt: #f2eee6;
+
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-kanji: 'Kanji', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.13rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.6rem);
+  --step-2: clamp(1.6rem, 1.35rem + 1.2vw, 2.4rem);
+  --step-3: clamp(2.2rem, 1.6rem + 3vw, 4.2rem);
+  --step-4: clamp(3rem, 1.8rem + 6vw, 7.5rem);
+  --step-5: clamp(4rem, 2rem + 10vw, 12rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 1rem; --space-4: 1.5rem;
+  --space-5: 2.5rem; --space-6: 4rem; --space-7: 6rem; --space-8: 10rem;
+
+  --radius: 6px;
+  --container: 1240px;
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark = "faixa preta" (default) */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f0f11;
+  --surface: #1b1b1f;
+  --surface-2: #26262c;
+  --line: #34343b;          /* hairlines, graph edges at rest */
+  --text: #f2eee6;
+  --muted: #9a968e;
+  --accent-text: #ff4a52;   /* red used as TEXT */
+  --grain-opacity: 0.06;
+}
+
+/* Light = "karategi" */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2eee6;
+  --surface: #e8e3d9;
+  --surface-2: #ddd7cb;
+  --line: #c9c2b4;
+  --text: #0f0f11;
+  --muted: #625e57;
+  --accent-text: #b01b22;
+  --grain-opacity: 0.08;
+}
+
+/* Traditional mode (src/scripts/modo.ts): the whole room turns red. Dark = oxblood, light = vermilion.
+   Red can't mean "it lands" on red, so there the hit is --red, a hot orange-red on oxblood and ink on vermilion. */
+[data-modo='tradicional'] {
+  --bg: #33070a;
+  --surface: #440c10;
+  --surface-2: #561418;
+  --line: #803033;
+  --text: #f7ecde;
+  --muted: #d3a79b;
+  --red: #ff4b33;
+  --red-strong: #c9211b;
+  --accent-text: #ff8a73;
+  --grain-opacity: 0.1;
+}
+[data-modo='tradicional'][data-theme='light'] {
+  color-scheme: dark; /* light text on red */
+  --bg: #b5171c;
+  --surface: #9a1116;
+  --surface-2: #820b10;
+  --line: #d65a58;
+  --text: #fff4e6;
+  --muted: #fbdccf;
+  --red: #17090a;
+  --red-strong: #17090a;
+  --accent-text: #ffd9a8;
+  --grain-opacity: 0.12;
+}
+/* Content that belongs to one mode only. Without JS the site is in competitive mode, except /tradicional/. */
+html:not([data-modo='tradicional']) [data-so='tradicional'],
+html[data-modo='tradicional'] [data-so='competitivo'] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+/* woven-fabric grain over everything, like a gi */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 2px; }
+/* sticky header: every in-page anchor lands below it (Lenis reads this too) */
+html { scroll-padding-top: calc(var(--header-h) + var(--space-3)); }
+/* the hidden attribute must win over component display rules (filters, tabs, explorer) */
+[hidden] { display: none !important; }
+::selection { background: var(--red); color: var(--on-belt); }
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.02; /* below ~1 Anton accents (Â, É) hit the line above */
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); }
+p { text-wrap: pretty; max-width: 65ch; }
+
+/* ---- utilities ---- */
+.container { width: min(100% - 2 * var(--space-4), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--space-7); }
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.muted { color: var(--muted); }
+.kanji { font-family: var(--font-kanji); font-weight: 800; font-style: normal; letter-spacing: 0; }
+.accent { color: var(--accent-text); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 0.8em 1.4em; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; text-decoration: none; font-weight: 600; cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+}
+.btn:hover { border-color: var(--text); }
+.btn:active { transform: scale(0.97); }
+.btn--primary { background: var(--red-strong); border-color: var(--red-strong); color: var(--on-belt); }
+.btn--primary:hover { background: var(--red); border-color: var(--red); }
+
+/* chips: filters, toggles */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  padding: 0.3em 0.85em; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; font-size: var(--step--1); font-weight: 500; cursor: pointer;
+  text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed='true'], .chip[aria-current='page'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* card */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+/* Anything with [data-reveal] starts visible; JS opts it into animation. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Phone header has two rows (see Base.astro) */
+@media (max-width: 760px) { :root { --header-h: 97px; } }
+
+/* The doors of the mode switch (scripts/modo.ts) */
+.doors { position: fixed; inset: 0; z-index: 90; overflow: hidden; color: #f7ecde; }
+.doors > i { position: absolute; inset-block: -10px; width: 50.1%; background: #7d0c10; }
+.doors > i:first-child { left: 0; border-right: 3px solid #17090a; }
+.doors > i:nth-child(2) { right: 0; border-left: 3px solid #17090a; }
+/* the frame of a wooden sliding door: rails and stiles, no paper */
+.doors > i::before { content: ''; position: absolute; inset: 6vh 3vw; border: 3px solid #17090a; background: linear-gradient(#17090a, #17090a) 0 62% / 100% 3px no-repeat, linear-gradient(#17090a, #17090a) 50% 0 / 3px 100% no-repeat; }
+.doors--competitivo > i { background: #1b1b1f; }
+.doors--competitivo > i, .doors--competitivo > i::before { border-color: #45454e; }
+.doors--competitivo > i::before { background-image: linear-gradient(#45454e, #45454e), linear-gradient(#45454e, #45454e); }
+.doors > p { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: none; padding: 0.3em 0.6em; display: grid; justify-items: center; gap: 0.3em; background: inherit; opacity: 0; }
+.doors > p { background: #17090a; }
+.doors > p .kanji { font-size: clamp(5rem, 18vw, 12rem); line-height: 1; }
+.doors > p span:last-child { font-family: var(--font-display); font-size: var(--step-2); text-transform: uppercase; line-height: 1.1; }

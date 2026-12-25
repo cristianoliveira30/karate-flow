@@ -1,0 +1,25 @@
+nome: "Gojushiho Dai"
+kanji: "五十四歩大"
+estilo: shotokan
+significado: { pt: "Cinquenta e quatro passos, versão grande", en: "Fifty-four steps, big version" }
+ordem: 22
+nivel: 3
+movimentos: 67
+apelidos: ["Useishi", "Uesheishi", "Hotaku"]
+descricao: { pt: "O mais longo do Shotokan, com 67 movimentos, quase sempre voltando para neko-ashi-dachi, a base do gato. A marca são as estocadas com a ponta dos dedos, que lembram um pica-pau bicando. Atenção ao nome: em alguns grupos, como os da linha de Kanazawa, esta versão se chama Sho.", en: "The longest in Shotokan, with 67 moves, almost always coming back to neko-ashi-dachi, the cat stance. Its mark is the fingertip thrusts, like a woodpecker pecking. Mind the name: in some groups, such as those from Kanazawa’s line, this version is called Sho." }
+origem: { pt: "Vem do Useishi de Okinawa, ligado a Sokon Matsumura. O número 54 é a metade de 108, que também dá nome a um kata do Goju-ryu. Quem fez as duas versões do Shotokan ainda se discute. Dai quer dizer grande.", en: "It comes from the Okinawan Useishi, linked to Sokon Matsumura. The number 54 is half of 108, which also names a Goju-ryu kata. Who made the two Shotokan versions is still debated. Dai means big." }
+observe:
+  - { pt: "O pé da frente toca de leve: dá para levantá-lo sem mexer o corpo", en: "The front foot touches lightly: you can lift it without moving the body" }
+  - { pt: "O equilíbrio nas viradas de uma base de gato para outra é o ponto difícil", en: "Balance on the turns from one cat stance to another is the hard part" }
+  - { pt: "Os golpes com a ponta dos dedos miram pontos frágeis: em dupla, sem contato", en: "The fingertip strikes aim at weak points: with a partner, no contact" }
+equivalentes: [sushiho]
+tecnicas: [nukite, uraken-uchi, tettsui-uchi, morote-uke, gyaku-zuki, mae-geri, hiji-ate, osae-uke, oi-zuki, kakiwake-uke, fumikomi]
+bases: [neko-ashi-dachi, zenkutsu-dachi, kiba-dachi, kosa-dachi, hachiji-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_21GojushihoDai.php"
+  - "https://garenewing.co.uk/kanzenki/kata_22GojushihoSho.php"
+  - "https://andrebertel.blogspot.com/2014/07/gojushiho-dai-kata-generic-outline.html"
+  - "https://andrebertel.blogspot.com/2014/06/gojushiho-dai.html"
+videos:
+  - { youtube: "0fWUHnVtP5I", duracao: "2:35", canal: "JKATSKC", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Gojushiho Dai por Ayano Takaki, JKA", en: "Gojushiho Dai by Ayano Takaki, JKA" } }

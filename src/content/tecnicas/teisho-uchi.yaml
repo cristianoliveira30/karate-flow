@@ -1,0 +1,35 @@
+nome: Teisho-uchi
+kanji: 底掌打ち
+traducao: { pt: "Golpe com a base da palma", en: "Palm-heel strike" }
+tipo: uchi
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Shotei-uchi", "Teisho-zuki", "Palma da mão"]
+superficie: { pt: "Teisho: a base dura da palma, com a mão dobrada para trás", en: "Teisho: the hard base of the palm, with the hand bent back" }
+wkf: false
+descricao: { pt: "Golpe com a base da palma, que não machuca os dedos nem o punho. Serve para bater e também para empurrar e quebrar o equilíbrio. Na WKF, mão aberta no rosto é proibida; na luta de Kyokushin, empurrar também é.", en: "A strike with the base of the palm, which spares the fingers and wrist. It can hit, and it can also push and break balance. In WKF, open hands to the face are forbidden; in Kyokushin fighting, so is pushing." }
+bases: [sanchin-dachi, zenkutsu-dachi, shiko-dachi, kiba-dachi]
+transicoes:
+  - { id: teisho-uchi-queixo, de: curta/neutro, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [mao-na-guarda] }
+  - { id: teisho-uchi-empurra, de: curta/neutro, para: desequilibrado/ataque, alvo: chudan, estilos: [shotokan, goju-ryu] }
+  - { id: teisho-uchi-kakie, de: kakie/neutro, para: desequilibrado/ataque, alvo: chudan, estilos: [goju-ryu], exige: [antebraco-colado] }
+  - { id: teisho-uchi-derruba, de: desequilibrado/ataque, para: caido/ataque, alvo: chudan, estilos: [shotokan, goju-ryu], exige: [troca-de-apoio] }
+  - { id: teisho-uchi-corpo, de: curta/neutro, para: null, alvo: chudan, estilos: [kyokushin] }
+passos:
+  - texto: { pt: "Dobre a mão para trás e feche um pouco os dedos", en: "Bend the hand back and curl the fingers a little" }
+    erro: { pt: "Deixar os dedos esticados para a frente: eles batem antes da palma", en: "Leaving the fingers pointing forward: they hit before the palm does" }
+  - texto: { pt: "Saia com o cotovelo baixo, como em um soco direto", en: "Leave with the elbow low, as in a straight punch" }
+  - texto: { pt: "Acerte com a base da palma, empurrando o chão com a perna de trás", en: "Hit with the base of the palm, pushing the floor with the back leg" }
+    detalhe: { pt: "Para derrubar, mire no peito quando o peso dele estiver em um pé só. Só faça isso com quem sabe cair", en: "To topple someone, aim at the chest when their weight is on one foot. Only do it with a partner who can fall safely" }
+  - texto: { pt: "Recolha a mão ou use-a para segurar e controlar", en: "Pull the hand back or use it to hold and control" }
+nos_estilos:
+  shotokan: { pt: "Aparece no kata Jion, avançando com golpes de palma seguidos.", en: "It appears in the kata Jion, stepping forward with palm strikes one after another." }
+  goju-ryu: { pt: "É a mão do Tensho e do Shisochin: empurra e bate com o corpo inteiro ligado.", en: "It is the hand of Tensho and Shisochin: it pushes and hits with the whole body connected." }
+  kyokushin: { pt: "Chama-se shotei e o kihon treina três alturas: rosto, tronco e baixo. Na luta, só o tronco.", en: "It is called shotei and kihon drills three heights: face, trunk and low. In fighting, only the trunk." }
+vitais: [queixo, nariz, virilha]
+tradicional: { pt: "Para bater na cabeça, a palma poupa a mão que o soco quebraria. Sobe pelo centro até o queixo enquanto a outra mão segura; no fim do mawashi-uke, uma palma vai ao queixo e a outra à virilha. O tranco no queixo chega ao pescoço: com parceiro, empurre o peito.", en: "For hitting the head, the palm spares the hand a punch would break. It rises through the center to the chin while the other hand holds on; at the end of mawashi-uke, one palm goes to the chin and the other to the groin. The jolt to the chin reaches the neck: with a partner, push the chest." }
+contras: [nagashi-uke, uchi-uke, mawashi-uke, osae-uke]
+encadeia: [hiji-ate, osoto-gari, gyaku-zuki, hiza-geri]
+videos:
+  - { youtube: ITkSnSn_Dlo, duracao: "12:54", canal: "Professor Natal", idioma: pt, titulo: { pt: "Teisho-uchi: golpe com a base da palma", en: "Teisho-uchi: striking with the base of the palm" } }
+  - { youtube: nwH6ePck_fs, duracao: "4:06", canal: "Fiore Tartaglia", idioma: en, estilo: shotokan, titulo: { pt: "O teisho no Shotokan, passo a passo", en: "Teisho in Shotokan, step by step" } }

@@ -1,0 +1,23 @@
+nome: "Gojushiho Sho"
+kanji: "五十四歩小"
+estilo: shotokan
+significado: { pt: "Cinquenta e quatro passos, versão pequena", en: "Fifty-four steps, small version" }
+ordem: 23
+nivel: 3
+movimentos: 65
+apelidos: ["Useishi", "Uesheishi", "Hotaku"]
+descricao: { pt: "Apesar do nome “pequeno”, tem quase o mesmo tamanho do Dai: 65 movimentos. A marca são as defesas de mão aberta que terminam em três estocadas seguidas com a ponta dos dedos. Atenção ao nome: em alguns grupos, como os da linha de Kanazawa, esta versão se chama Dai.", en: "Despite the name “small”, it is almost as long as the Dai: 65 moves. Its mark is the open-hand blocks that end in three spear-hand thrusts in a row. Mind the name: in some groups, such as those from Kanazawa’s line, this version is called Dai." }
+origem: { pt: "Vem do Useishi de Okinawa, ligado a Sokon Matsumura. O número 54 é a metade de 108, que também dá nome a um kata do Goju-ryu. Quem fez as duas versões do Shotokan ainda se discute. Sho quer dizer pequeno.", en: "It comes from the Okinawan Useishi, linked to Sokon Matsumura. The number 54 is half of 108, which also names a Goju-ryu kata. Who made the two Shotokan versions is still debated. Sho means small." }
+observe:
+  - { pt: "As defesas de mão aberta são contínuas; as três estocadas são rápidas", en: "The open-hand blocks flow; the three thrusts are fast" }
+  - { pt: "As estocadas miram pontos frágeis: em dupla, sem contato", en: "The thrusts aim at weak points: with a partner, no contact" }
+equivalentes: [sushiho]
+tecnicas: [nukite, uchi-uke, mae-geri, fumikomi]
+bases: [zenkutsu-dachi, kokutsu-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_22GojushihoSho.php"
+  - "https://garenewing.co.uk/kanzenki/kata_21GojushihoDai.php"
+  - "https://andrebertel.blogspot.com/2014/06/gojushiho-dai.html"
+videos:
+  - { youtube: "0RY7WXRLGzw", duracao: "2:43", canal: "JKATSKC", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Gojushiho Sho completo, JKA", en: "Gojushiho Sho, full kata, JKA" } }

@@ -1,0 +1,22 @@
+nome: "Jiin"
+kanji: "慈陰"
+estilo: shotokan
+significado: { pt: "Compaixão e sombra", en: "Mercy and shadow" }
+ordem: 27
+nivel: 3
+movimentos: 35
+apelidos: ["Shokyo"]
+descricao: { pt: "Irmão pouco treinado de Jion e Jitte, com a mesma saudação do punho coberto pela mão. A defesa que mais aparece é a kosa-uke, os dois braços cruzando para defender o tronco e embaixo ao mesmo tempo. Avança com cortes seguidos da mão em faca e com viradas usando o martelo da mão.", en: "A rarely trained sibling of Jion and Jitte, with the same salute of the fist covered by the hand. The block that appears the most is kosa-uke, both arms crossing to block the torso and low at the same time. It moves forward with knife-hand strikes in a row and turns with the hammer fist." }
+origem: { pt: "O nome é discutido: pelos ideogramas é “compaixão e sombra”, mas também se lê “terreno do templo”. Funakoshi o citou em 1914 entre os katas de Tomari, em Okinawa, junto com o Jitte. Shokyo, “sombra do pinheiro”, é outro nome dele. Saiu da lista oficial da JKA, e hoje poucos dojos o ensinam.", en: "The name is disputed: by the characters it is “mercy and shadow”, but it is also read as “temple ground”. In 1914 Funakoshi listed it among the kata of Tomari, Okinawa, along with Jitte. Shokyo, “pine shadow”, is another name for it. It was dropped from the JKA’s official list, and few dojos teach it today." }
+observe:
+  - { pt: "Compare a abertura e a defesa dupla com as do Jion", en: "Compare the opening and the double block with those of Jion" }
+  - { pt: "Nas viradas com o martelo da mão, os pés mudam e a altura não", en: "On the turns with the hammer fist, the feet change and the height does not" }
+tecnicas: [uchi-uke, gedan-barai, manji-uke, age-uke, oi-zuki, shuto-uchi, kakiwake-uke, mae-geri, gyaku-zuki, tettsui-uchi, choku-zuki]
+bases: [heisoku-dachi, zenkutsu-dachi, kokutsu-dachi, kiba-dachi]
+fontes:
+  - "https://karate.groups.stanford.edu/resources/kata"
+  - "https://garenewing.co.uk/kanzenki/kata_16Jiin.php"
+  - "https://andrebertel.blogspot.com/2022/01/jiin.html"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-3-seisan-wanshu-chinto-jitte-jion-kata/"
+videos:
+  - { youtube: "f1G65rilxu8", duracao: "0:53", canal: "iZafod", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Jiin por Ohta sensei", en: "Jiin by Ohta sensei" } }

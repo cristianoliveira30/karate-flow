@@ -1,0 +1,23 @@
+nome: "Pinan Sono San"
+kanji: "平安その三"
+estilo: kyokushin
+significado: { pt: "Paz e segurança, número três", en: "Peaceful and safe, number three" }
+ordem: 7
+nivel: 2
+movimentos: 20
+descricao: { pt: "Kata curto e de perto. Começa com os pés juntos e os braços trocando de lugar, um defende no meio e o outro embaixo. Na volta, os punhos ficam no quadril e quem defende é o cotovelo. Termina com dois giros batendo para trás.", en: "A short, close-range kata. It starts with the feet together and the arms swapping places, one blocking at chest height and the other low. On the way back the fists rest on the hips and the elbow does the blocking. It ends with two turns, striking backward." }
+origem: { pt: "Um dos cinco Pinan que Anko Itosu levou para as escolas de Okinawa por volta de 1904. Corresponde ao Heian Sandan do Shotokan.", en: "One of the five Pinan that Anko Itosu took into Okinawan schools around 1904. It matches Shotokan’s Heian Sandan." }
+observe:
+  - { pt: "Os punhos não saem do quadril, a não ser para bater", en: "The fists do not leave the hips except to strike" }
+  - { pt: "Nos giros de costas, ache o equilíbrio antes de acelerar", en: "On the backward turns, find your balance before you speed up" }
+equivalentes: [heian-sandan]
+tecnicas: [uchi-uke, gedan-barai, morote-uke, osae-uke, nukite, tettsui-uchi, oi-zuki, mae-geri, uraken-uchi, hiji-ate]
+bases: [kokutsu-dachi, musubi-dachi, zenkutsu-dachi, kiba-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/pinan.html"
+  - "https://kyokushin-shiga.org/list02/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/"
+videos:
+  - { youtube: "HqxrJFDqCbw", duracao: "0:50", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Pinan Sono San completo", en: "Pinan Sono San, full kata" } }

@@ -1,0 +1,12 @@
+---
+interface Props { id: string; n: string; title: string; lead: string; /** shown instead in traditional mode */ trad?: { title: string; lead: string } }
+const { id, n, title, lead, trad } = Astro.props;
+const so = trad && 'competitivo';
+---
+
+<header class="c-head fu-head" data-reveal>
+  <span class="c-head-n" aria-hidden="true">{n}</span>
+  <h2 id={`${id}-title`}><span data-so={so}>{title}</span>{trad && <span data-so="tradicional">{trad.title}</span>}</h2>
+  <p data-so={so}>{lead}</p>
+  {trad && <p data-so="tradicional">{trad.lead}</p>}
+</header>

@@ -1,0 +1,33 @@
+nome: Shita-zuki
+kanji: 下突き
+traducao: { pt: "Soco de baixo para cima no corpo", en: "Body uppercut" }
+tipo: tsuki
+estilos: [goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Shita-tsuki", "Seiken shita-tsuki", "Uppercut no corpo"]
+superficie: { pt: "Seiken: os nós do indicador e do médio, com a palma virada para cima", en: "Seiken: the knuckles of the index and middle fingers, palm facing up" }
+descricao: { pt: "Soco curto que sai de baixo e sobe para o estômago, o fígado ou o baço, com a palma para cima. É uma das armas mais usadas no kumite do Kyokushin, onde a luta de mãos é toda no corpo.", en: "A short punch that starts low and rises into the stomach, liver or spleen, palm up. It is one of the most used weapons in Kyokushin kumite, where all hand fighting is to the body." }
+bases: [kumite-dachi, sanchin-dachi, moto-dachi]
+transicoes:
+  - { id: shita-zuki-curta, de: curta/neutro, para: null, alvo: chudan, exige: [quadril-girado] }
+  - { id: shita-zuki-figado, de: guarda-aberta/ataque, para: null, alvo: chudan }
+  - { id: shita-zuki-angulo, de: lateral/ataque, para: null, alvo: chudan, exige: [quadril-girado] }
+  - { id: shita-zuki-dobra, de: pressao/ataque, para: desequilibrado/ataque, alvo: chudan }
+  - { id: shita-zuki-termina, de: desequilibrado/ataque, para: null, alvo: chudan }
+passos:
+  - texto: { pt: "Chegue perto, queixo protegido, e dobre um pouco os joelhos", en: "Get close, chin protected, and bend your knees a little" }
+  - texto: { pt: "Carregue o quadril do lado que vai bater, com o cotovelo colado nas costelas", en: "Load the hip on the side that will hit, elbow tight to the ribs" }
+    erro: { pt: "Baixar a mão lá atrás para pegar impulso: abre a guarda e atrasa o golpe", en: "Dropping the hand far back for momentum: it opens your guard and slows the punch" }
+  - texto: { pt: "Suba com as pernas, gire o quadril e entre com o punho por baixo do cotovelo dele", en: "Rise with the legs, turn the hips and drive the fist in under their elbow" }
+    detalhe: { pt: "Do lado direito dele, logo abaixo das costelas, está o fígado", en: "On their right side, just below the ribs, is the liver" }
+  - texto: { pt: "Afunde o soco e volte com a mão para a guarda, pronto para o próximo", en: "Sink the punch and bring the hand back to guard, ready for the next one" }
+nos_estilos:
+  goju-ryu: { pt: "Golpe de distância curta, do corpo enraizado, com a outra mão controlando o braço dele.", en: "A close-distance technique from a rooted body, with the other hand controlling their arm." }
+  kyokushin: { pt: "Vem em sequência com socos no peito e chutes baixos, até a guarda dele cair.", en: "It comes in combinations with chest punches and low kicks, until their guard drops." }
+vitais: [plexo-solar, costelas-flutuantes]
+tradicional: { pt: "De perto, por baixo dos braços dele, tira o ar e dobra o corpo. Sem regra que proteja o rosto, a outra mão fica alta ou segurando o braço dele. Aumente a força aos poucos: a região das costelas flutuantes protege mal o fígado e o baço.", en: "Up close, under their arms, it takes the breath away and folds the body. With no rule guarding your face, the other hand stays high or holds their arm. Build up the force slowly: the floating ribs give the liver and spleen little protection." }
+contras: [osae-uke, gedan-barai, hiza-geri]
+encadeia: [gedan-mawashi-geri, hiza-geri, kagi-zuki, gyaku-zuki]
+videos:
+  - { youtube: cisZLCoI12A, duracao: "14:18", canal: "Yuzo Suzuki KARATE & fitness", idioma: ja, estilo: kyokushin, titulo: { pt: "Como dar o shita-zuki (legendas em inglês)", en: "How to throw a shita-zuki (English subtitles)" } }
+  - { youtube: nJgmi_lVWMk, duracao: "0:22", canal: "Kyokushin Philly", idioma: en, estilo: kyokushin, titulo: { pt: "Seiken shita-tsuki do Kyokushin", en: "Kyokushin seiken shita-tsuki" } }

@@ -1,0 +1,166 @@
+---
+// The heart of karate: the three K, what a strike needs, character, the body behind it and the instant to go in.
+import StateLink from '../content/StateLink.astro';
+import Principle from './Principle.astro';
+import SectionHead from './SectionHead.astro';
+import { bodyPrinciples, fu, precepts, senMoments, strikePrinciples, threeK } from '../../i18n/fundamentals';
+import { href, tx, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+const legend = ['intent', 'attack', 'defend', 'strike'] as const;
+const explorer = `${href.home(lang)}#explorer`;
+const links = { techniques: href.techniques(lang), katas: href.katas(lang), explorer };
+---
+
+<section class="fu-section" id="coracao" aria-labelledby="coracao-title">
+  <SectionHead id="coracao" n={n} title={f('coracao.title')} lead={f('coracao.lead')} />
+
+  <ol class="kkk" role="list" data-stagger>
+    {threeK.map((k) => (
+      <li>
+        <p class="kkk-k kanji" lang="ja" aria-hidden="true">{k.kanji}</p>
+        <h3>{k.name}</h3>
+        <p class="kkk-g">{tx(k.gloss, lang)}</p>
+        <p class="muted">{tx(k.text, lang)}</p>
+        <a href={links[k.link]}>{tx(k.cta, lang)} →</a>
+      </li>
+    ))}
+  </ol>
+  <p class="fu-note muted">{f('coracao.kkkNote')}</p>
+
+  <h3 class="fu-sub">{f('coracao.lead3')}</h3>
+  <ul class="principles" role="list" data-stagger>
+    {strikePrinciples.map((p) => <Principle p={p} lang={lang} h="h4" />)}
+  </ul>
+
+  <h3 class="fu-sub">{f('coracao.char')}</h3>
+  <p class="fu-hint muted">{f('coracao.charLead')}</p>
+  <ul class="precepts" role="list" data-stagger>
+    {precepts.map((p) => (
+      <li>
+        <p class="precept display">{tx(p.quote, lang)}</p>
+        <p class="muted">{tx(p.text, lang)}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h3 class="fu-sub">{f('coracao.body')}</h3>
+  <ul class="principles principles--body" role="list" data-stagger>
+    {bodyPrinciples.map((p) => <Principle p={p} lang={lang} h="h4" />)}
+  </ul>
+
+  <h3 class="fu-sub">{f('coracao.sen')}</h3>
+  <p class="fu-hint muted">{f('coracao.senLead')}</p>
+
+  <ul class="legend" role="list" aria-hidden="true">
+    {legend.map((k) => <li><span class={`bar bar--${k}`}></span>{f(`coracao.${k}`)}</li>)}
+    <li><span class="lands"></span>{f('coracao.lands')}</li>
+  </ul>
+
+  <ol class="sens" role="list">
+    {senMoments.map((m) => (
+      <li class="sen" data-reveal>
+        <div>
+          <p class="sen-k kanji" lang="ja" aria-hidden="true">{m.kanji}</p>
+          <h4 class="display">{m.name}</h4>
+          <p class="sen-g">{tx(m.gloss, lang)}</p>
+        </div>
+        <div class="sen-body">
+          <div class="tracks" aria-hidden="true">
+            {([['them', m.them], ['you', m.you]] as const).map(([who, bars]) => (
+              <>
+                <span class="who">{f(`coracao.${who}`)}</span>
+                <span class="track">
+                  {bars.map((b) => <span class={`bar bar--${b.kind}`} style={`left:${b.at[0]}%;width:${b.at[1] - b.at[0]}%`}></span>)}
+                  {who === 'you' && <span class="lands" style={`left:${m.lands}%`}></span>}
+                </span>
+              </>
+            ))}
+          </div>
+          <p data-so="competitivo">{tx(m.text, lang)}</p>
+          <p data-so="tradicional">{tx(m.trad, lang)}</p>
+          <div class="states">
+            {m.states.map((s) => <StateLink state={s} lang={lang} />)}
+            <a class="play" href={`${href.home(lang)}?estado=${m.play}#explorer`}>{f('coracao.play')}<span class="visually-hidden">: {m.name}</span> →</a>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <aside class="now" data-reveal>
+    <p class="now-k kanji" lang="ja" aria-hidden="true">稽古</p>
+    <div>
+      <h3>{f('coracao.card')}</h3>
+      <p>{f('coracao.cardBody')}</p>
+      <p class="now-links">
+        <a class="btn btn--primary" href={explorer}>{f('coracao.explore')}</a>
+        <a class="btn" href={href.katas(lang)}>{f('coracao.katas')}</a>
+      </p>
+    </div>
+  </aside>
+</section>
+
+<style>
+  .kkk { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .kkk li { display: flex; flex-direction: column; padding: var(--space-4); }
+  .kkk li + li { border-left: 1px solid var(--line); }
+  .kkk-k { font-size: clamp(3.5rem, 2rem + 4vw, 6rem); line-height: 1.1; margin-bottom: var(--space-4); }
+  .kkk h3 { font-size: var(--step-3); }
+  .kkk-g { font-weight: 600; margin-block: var(--space-1) var(--space-2); }
+  .kkk a { display: inline-flex; align-items: center; align-self: start; min-height: 2.5rem; margin-top: auto; font-weight: 600; font-size: var(--step--1); }
+  .kkk .muted { margin-bottom: var(--space-3); }
+
+  .fu-sub + .principles { margin-top: var(--space-4); }
+  .principles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--space-5) var(--space-4); }
+  .principles--body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .precepts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-5); border-bottom: 1px solid var(--line); }
+  .precepts li { padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .precept { font-size: var(--step-2); line-height: 1.35; /* room between Ç and Ê */ margin-bottom: var(--space-2); text-wrap: balance; }
+
+  .states { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+  .states :global(a.state) { min-height: 2.5rem; }
+  .play { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.5rem; margin-left: var(--space-2); font-size: var(--step--1); font-weight: 600; }
+
+  .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); font-size: var(--step--1); color: var(--muted); }
+  .legend li { display: inline-flex; align-items: center; gap: 0.6em; }
+  .legend .bar { position: static; width: 2rem; height: 0.85rem; }
+  .legend .lands { position: static; translate: none; }
+
+  .sens { list-style: none; padding: 0; }
+  .sen { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-3) var(--space-5); padding-block: var(--space-5); border-top: 1px solid var(--line); }
+  .sen-k { font-size: var(--step-2); line-height: 1.2; }
+  .sen h4 { font-size: var(--step-2); margin-block: var(--space-2) var(--space-1); }
+  .sen-g { font-weight: 600; }
+  .tracks { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-4); }
+  .who { font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+  .track { position: relative; height: 1.5rem; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+  /* told apart by fill and pattern, not color */
+  .bar { position: absolute; top: 0; height: 100%; border: 1.5px solid var(--text); border-radius: 3px; background: var(--bg); }
+  .bar--intent { border-style: dashed; border-color: var(--muted); }
+  .bar--attack { background: var(--muted); border-color: var(--muted); }
+  .bar--defend { background: repeating-linear-gradient(135deg, var(--text) 0 1.5px, var(--bg) 1.5px 6px); }
+  .bar--strike { background: var(--text); }
+  .lands { position: absolute; top: 50%; translate: -50% -50%; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px var(--bg); }
+
+  .now {
+    margin-top: var(--space-5); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-5); align-items: center;
+    padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  }
+  .now-k { font-size: clamp(4rem, 2rem + 6vw, 7.5rem); line-height: 1; }
+  .now h3 { font-size: var(--step-2); margin-bottom: var(--space-3); }
+  .now-links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+
+  @media (max-width: 860px) {
+    .sen { grid-template-columns: minmax(0, 1fr); }
+    .now { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); }
+  }
+  @media (max-width: 720px) {
+    .kkk, .principles--body, .precepts { grid-template-columns: minmax(0, 1fr); }
+    .kkk li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .kkk-k { font-size: 3.5rem; margin-bottom: var(--space-2); }
+  }
+</style>

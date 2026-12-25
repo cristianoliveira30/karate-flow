@@ -1,0 +1,47 @@
+nome: "Taikyoku Sono Ichi"
+kanji: 太極その一
+estilo: kyokushin
+significado: { pt: "Grande princípio, número um", en: "Grand ultimate, number one" }
+ordem: 1
+nivel: 1
+movimentos: 20
+apelidos: ["Taikyoku Shodan"]
+descricao: { pt: "O primeiro kata do Kyokushin tem só duas técnicas: varrer para baixo e avançar socando no tronco. O desenho no chão é um I. Com tão pouco para decorar, sobra atenção para o giro, a base e o quadril.", en: "The first Kyokushin kata has only two techniques: sweep down, and step in with a punch to the torso. The line on the floor is an I. With so little to memorize, you can give your attention to the turn, the stance and the hips." }
+origem: { pt: "Veio do Shotokan com Masutatsu Oyama, que treinou com Gichin Funakoshi. Umas fontes dão a autoria a Funakoshi e outras ao filho dele, Yoshitaka.", en: "It came from Shotokan with Masutatsu Oyama, who trained under Gichin Funakoshi. Some sources credit Funakoshi and others his son, Yoshitaka." }
+observe:
+  - { pt: "O quadril fica na mesma altura do primeiro ao último passo", en: "The hips stay at the same height from the first step to the last" }
+  - { pt: "Na defesa o tronco fica de lado; no soco ele vira para a frente", en: "On the block the torso is side-on; on the punch it turns to the front" }
+  - { pt: "Olhe para a nova direção antes de girar", en: "Look in the new direction before you turn" }
+bunkai: { pt: "A varrida (gedan-barai) desvia um chute ou um soco na parte baixa da barriga. Logo em seguida você avança com o corpo inteiro e devolve um soco no tronco. É a troca que o kata repete para cada lado: virar, defender, entrar.", en: "The sweep (gedan-barai) deflects a kick or a punch to the lower belly. Right after it you step in with the whole body and answer with a punch to the torso. The kata repeats that exchange on every side: turn, block, go in." }
+equivalentes: [taikyoku-shodan]
+tecnicas: [gedan-barai, oi-zuki]
+bases: [zenkutsu-dachi]
+# pos = middle of the two feet (the standing foot when on one leg), in steps; one long stance = one step
+sequencia:
+  - { n: 1, dir: o, pos: [-0.5, 0], base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Vire à esquerda e varra para baixo", en: "Turn left and sweep down" } }
+  - { n: 2, dir: o, pos: [-1.5, 0], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 3, dir: l, pos: [-0.5, 0], giro: 180, base: zenkutsu-dachi, lado: dir, tecnica: gedan-barai, nome: "Migi gedan-barai", texto: { pt: "Gire 180° pela direita e varra para baixo", en: "Turn 180° over your right side and sweep down" } }
+  - { n: 4, dir: l, pos: [0.5, 0], base: zenkutsu-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 5, dir: n, pos: [0, 0.5], base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Vire 90° à esquerda, de volta para a frente, e varra para baixo", en: "Turn 90° left, back to the front, and sweep down" } }
+  - { n: 6, dir: n, pos: [0, 1.5], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 7, dir: n, pos: [0, 2.5], base: zenkutsu-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 8, dir: n, pos: [0, 3.5], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance, soque no tronco e solte o kiai", en: "Step in, punch to the torso and kiai" }, kiai: true }
+  - { n: 9, dir: l, pos: [0.5, 4], giro: -270, base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Gire 270° pela esquerda e varra para baixo", en: "Turn 270° over your left side and sweep down" } }
+  - { n: 10, dir: l, pos: [1.5, 4], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 11, dir: o, pos: [0.5, 4], giro: 180, base: zenkutsu-dachi, lado: dir, tecnica: gedan-barai, nome: "Migi gedan-barai", texto: { pt: "Gire 180° pela direita e varra para baixo", en: "Turn 180° over your right side and sweep down" } }
+  - { n: 12, dir: o, pos: [-0.5, 4], base: zenkutsu-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 13, dir: s, pos: [0, 3.5], base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Vire 90° à esquerda, de costas para a frente inicial, e varra para baixo", en: "Turn 90° left, with your back to the starting front, and sweep down" } }
+  - { n: 14, dir: s, pos: [0, 2.5], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 15, dir: s, pos: [0, 1.5], base: zenkutsu-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 16, dir: s, pos: [0, 0.5], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance, soque no tronco e solte o kiai", en: "Step in, punch to the torso and kiai" }, kiai: true }
+  - { n: 17, dir: o, pos: [-0.5, 0], giro: -270, base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Gire 270° pela esquerda e varra para baixo", en: "Turn 270° over your left side and sweep down" } }
+  - { n: 18, dir: o, pos: [-1.5, 0], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 19, dir: l, pos: [-0.5, 0], giro: 180, base: zenkutsu-dachi, lado: dir, tecnica: gedan-barai, nome: "Migi gedan-barai", texto: { pt: "Gire 180° pela direita e varra para baixo", en: "Turn 180° over your right side and sweep down" } }
+  - { n: 20, dir: l, pos: [0.5, 0], base: zenkutsu-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari chudan oi-zuki", texto: { pt: "Avance e soque no tronco; depois volte à posição inicial", en: "Step in and punch to the torso; then return to the starting position" } }
+fontes:
+  - "https://kyokushin-shiga.org/list01/"
+  - "https://jaapkooman.nl/karate/kata/taikyoku.html"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+videos:
+  - { youtube: "NCS6QB3ODnM", duracao: "0:50", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Taikyoku Sono Ichi completo", en: "Taikyoku Sono Ichi, full kata" } }

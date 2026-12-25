@@ -1,0 +1,26 @@
+nome: "Saiha"
+kanji: "最破"
+estilo: kyokushin
+significado: { pt: "Destruição máxima", en: "Maximum destruction" }
+ordem: 14
+nivel: 3
+movimentos: 20
+apelidos: ["Saifa", "砕破"]
+descricao: { pt: "Três vezes você solta o punho preso, sobe o cotovelo e responde com as costas do punho. Depois vêm chutes saindo da base de gato e o golpe mais lembrado: a rasteira que vira o corpo e o martelo de mão que cai de cima.", en: "Three times you free a held wrist, drive the elbow up and answer with a backfist. Then come kicks from cat stance and the best-known move: the sweep that turns the body and the hammer fist that drops from above." }
+origem: { pt: "Veio do Goju-ryu, onde se chama Saifa e se escreve 砕破, “quebrar e rasgar”. Oyama o aprendeu com Nei-Chu So, da linha de Gogen Yamaguchi. Na versão dele, o cotovelo entra logo depois de soltar o punho.", en: "It came from Goju-ryu, where it is called Saifa and written 砕破, “smash and tear”. Oyama learned it from Nei-Chu So, of Gogen Yamaguchi’s line. In his version, the elbow comes in right after the wrist breaks free." }
+observe:
+  - { pt: "O punho preso volta para o quadril pelo caminho mais curto", en: "The held fist comes back to the hip by the shortest way" }
+  - { pt: "Suba bem o joelho na rasteira e só então pise forte", en: "Lift the knee high in the sweep and only then stamp down" }
+  - { pt: "O martelo mira o topo da cabeça: com parceiro, só marque", en: "The hammer aims at the top of the head: with a partner, only mark it" }
+bunkai: { pt: "A abertura solta o seu punho quando o adversário agarra: a outra mão cobre, o corpo gira e o braço volta para o quadril. O cotovelo continua o mesmo caminho e as costas do punho fecham a conta. A ideia do kata é não dar tempo para ele atacar de novo.", en: "The opening frees your wrist when the opponent grabs it: the other hand covers, the body turns and the arm comes back to the hip. The elbow follows the same path and the backfist finishes. The idea of the kata is to give them no time to attack again." }
+equivalentes: [saifa]
+tecnicas: [hiji-ate, uraken-uchi, mae-geri, haito-uchi, morote-zuki, tettsui-uchi, ashi-barai, kake-uke, shita-zuki, gyaku-zuki, nukite, mawashi-uke, teisho-uchi]
+bases: [musubi-dachi, kiba-dachi, neko-ashi-dachi, zenkutsu-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/saiha.html"
+  - "https://kyokushin-shiga.org/list05/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "LNtxEnEmRUw", duracao: "1:18", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Saiha completo", en: "Saiha, full kata" } }

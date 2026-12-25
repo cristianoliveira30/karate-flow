@@ -1,0 +1,46 @@
+nome: Mikazuki-geri
+kanji: 三日月蹴り
+traducao: { pt: "Chute em lua crescente", en: "Crescent kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: [Crescent kick, Chute da lua crescente]
+superficie: { pt: "Teisoku (sola do pé) no Shotokan; chusoku (parte da frente da sola) no Kyokushin", en: "Teisoku (sole of the foot) in Shotokan; chusoku (ball of the foot) in Kyokushin" }
+descricao: { pt: "O pé faz a curva da lua crescente. No Shotokan ele varre com a sola, para afastar um braço ou acertar o tronco; no Kyokushin o mesmo nome é um chute no fígado, entre o frontal e o circular.", en: "The foot traces the curve of a crescent moon. In Shotokan it sweeps with the sole, to clear an arm or hit the torso; in Kyokushin the same name means a kick to the liver, halfway between front and roundhouse." }
+bases: [zenkutsu-dachi, kiba-dachi, kumite-dachi]
+transicoes:
+  - { id: mikazuki-geri-desvia, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque, alvo: chudan, estilos: [shotokan, goju-ryu] }
+  - { id: mikazuki-geri-tira-guarda, de: media/neutro, para: guarda-aberta/ataque, alvo: chudan, estilos: [shotokan, goju-ryu] }
+  - { id: mikazuki-geri-tronco, de: guarda-aberta/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu] }
+  - id: mikazuki-geri-figado
+    de: curta/neutro
+    para: null
+    alvo: chudan
+    estilos: [kyokushin]
+    exige: [quadril-girado]
+    passos:
+      - texto: { pt: "O chute sai com a perna esquerda. Antes, faça ele levantar o cotovelo direito com um soco alto no peito", en: "The kick comes from the left leg. First, make them lift the right elbow with a punch high on the chest" }
+      - texto: { pt: "Suba o joelho como num chute frontal e vire o quadril só um pouco", en: "Lift the knee as in a front kick and turn the hips just a little" }
+        detalhe: { pt: "O caminho é uma diagonal, entre o mae-geri e o mawashi-geri, e passa por dentro do cotovelo", en: "The path is a diagonal, between mae-geri and mawashi-geri, and slips inside the elbow" }
+      - texto: { pt: "Crave a parte da frente da sola embaixo da costela direita dele, onde fica o fígado", en: "Drive the ball of the foot under their right ribs, where the liver is" }
+        detalhe: { pt: "Derruba sem aviso. No treino, use pouca força e protetor", en: "It drops people without warning. In training, use little force and a body protector" }
+        erro: { pt: "Deixar os dedos esticados: eles batem no cotovelo e quebram", en: "Leaving the toes straight: they hit the elbow and break" }
+passos:
+  - texto: { pt: "Suba a perna de trás em curva, de fora para dentro, com o joelho um pouco dobrado", en: "Bring the back leg up in a curve, from outside to inside, knee slightly bent" }
+  - texto: { pt: "Vire o quadril e acerte com a sola do pé no braço, na mão ou no tronco dele", en: "Turn the hips and strike with the sole on their arm, hand or torso" }
+    detalhe: { pt: "No kata, a própria mão aberta serve de alvo: o pé vai até ela, e não o contrário", en: "In kata your own open hand is the target: the foot goes to it, never the other way round" }
+    erro: { pt: "Baixar a mão para encontrar o pé e inclinar o tronco", en: "Dropping the hand to meet the foot and tilting the torso" }
+  - texto: { pt: "Dobre o joelho e pise para dentro da distância, já com a mão ou o cotovelo prontos", en: "Bend the knee and step down inside their range, hand or elbow ready" }
+    detalhe: { pt: "O chute abre a porta; quem termina é o golpe seguinte", en: "The kick opens the door; the next strike finishes" }
+nos_estilos:
+  shotokan: { pt: "Está nos katas Heian Godan e Bassai Dai, com a sola do pé na própria palma, e também é usado para desviar um soco.", en: "It appears in the kata Heian Godan and Bassai Dai, sole against your own palm, and is also used to deflect a punch." }
+  goju-ryu: { pt: "É raro no currículo; o exemplo mais citado é o do kata avançado Suparinpei.", en: "It is rare in the curriculum; the most cited example is in the advanced kata Suparinpei." }
+  kyokushin: { pt: "É outro chute: curto e em diagonal, com a parte da frente da sola, no fígado. A versão com a perna em arco se chama uchi ou soto mawashi-geri.", en: "It is a different kick: short and diagonal, with the ball of the foot, to the liver. The version with a sweeping leg is called uchi or soto mawashi-geri." }
+vitais: [costelas-flutuantes, plexo-solar]
+tradicional: { pt: "A sola tira o braço da frente e o pé já pisa dentro da distância, com o cotovelo pronto. Se a mão dele estiver segurando você, chute baixo: perna no alto e roupa agarrada acabam em queda. Nas costelas, com parceiro, só encoste.", en: "The sole clears the arm and the foot steps straight down inside their range, elbow ready. If their hand is holding you, kick low: a leg in the air and a grabbed jacket end in a fall. To the ribs, with a partner, only touch." }
+contras: [soto-uke, gedan-barai, tai-sabaki]
+encadeia: [hiji-ate, yoko-geri-kekomi, gyaku-zuki, uraken-uchi]
+videos:
+  - { youtube: 1Tu1TV86H3E, duracao: "4:21", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Aula de mikazuki-geri para a faixa laranja", en: "Mikazuki-geri lesson for orange belt" } }
+  - { youtube: x1bpSgEGroU, duracao: "3:45", canal: "Karate Dojo waKu", idioma: en, titulo: { pt: "Tutorial do chute em lua crescente", en: "Crescent kick tutorial" } }
+  - { youtube: sTDw_VaecvQ, duracao: "5:15", canal: "Karate Mask / YouTube Karate Dojo for Beginners", idioma: en, titulo: { pt: "Mikazuki-geri no fígado, a versão do contato total", en: "Mikazuki-geri to the liver, the full contact version" } }

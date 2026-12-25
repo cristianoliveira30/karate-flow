@@ -1,0 +1,11 @@
+---
+// What a clean hit is called: a point only where it scores (pontos > 0), and never in traditional karate.
+import { pg } from '../../i18n/pages';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { pontos: number; lang: Lang }
+const { pontos, lang } = Astro.props;
+const p = pg(lang);
+---
+
+<span data-so="competitivo">{p(pontos > 0 ? 'land.point' : 'land.clean')}</span><span data-so="tradicional">{p('land.hit')}</span>

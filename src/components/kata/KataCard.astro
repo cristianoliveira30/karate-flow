@@ -1,0 +1,48 @@
+---
+import EstiloTag from '../content/EstiloTag.astro';
+import NivelTag from '../content/NivelTag.astro';
+import Embusen from './Embusen.astro';
+import { brief, kt } from '../../i18n/katas';
+import { href, tx, type Lang } from '../../i18n/ui';
+import type { Kata } from '../../lib/graph';
+
+interface Props { kata: Kata; lang: Lang; /** show the style: only where styles mix */ estilo?: boolean }
+const { kata, lang, estilo = false } = Astro.props;
+const d = kata.data;
+const p = kt(lang);
+---
+
+<article class="kcard">
+  <div class="kcard-top">
+    {d.kanji && <p class="kcard-kanji kanji" lang="ja" style={`--n:${[...d.kanji].length}`}>{d.kanji}</p>}
+    {d.sequencia.length > 0 && <div class="kcard-line"><Embusen seq={d.sequencia} /></div>}
+  </div>
+  <h3><a href={href.kata(lang, kata.id)}>{d.nome}</a></h3>
+  <p class="kcard-mean">{brief(tx(d.significado, lang))}</p>
+  <p class="kcard-meta">
+    {estilo && <EstiloTag estilo={d.estilo} />}
+    <NivelTag nivel={d.nivel} lang={lang} />
+    {d.movimentos && <span>{p('card.moves', { n: d.movimentos })}</span>}
+    {d.sequencia.length > 0 && <span class="kcard-steps">{p('card.steps')}</span>}
+  </p>
+</article>
+
+<style>
+  .kcard {
+    position: relative; height: 100%; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color 0.2s;
+  }
+  .kcard:hover { border-color: var(--text); }
+  .kcard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); min-height: 5.5rem; }
+  /* long names (五十四歩大) shrink to stay on one line next to the drawing */
+  .kcard-kanji { font-size: min(2.6rem, calc(10.5rem / var(--n))); line-height: 1.1; white-space: nowrap; }
+  .kcard-line { flex: none; width: 5.5rem; height: 5.5rem; }
+  h3 { font-size: var(--step-1); }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  h3 a:focus-visible { outline: none; }
+  h3 a:focus-visible::after { outline: 2px solid var(--text); outline-offset: 3px; }
+  .kcard-mean { line-height: 1.4; color: var(--muted); }
+  .kcard-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 1em; margin-top: auto; padding-top: var(--space-2); font-size: var(--step--1); color: var(--muted); }
+  .kcard-steps { font-weight: 600; color: var(--text); }
+</style>

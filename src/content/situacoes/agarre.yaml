@@ -1,0 +1,5 @@
+nome: { pt: "Braço controlado", en: "Controlled arm" }
+categoria: contato
+ordem: 2
+papeis: { ataque: { vantagem: 7 }, defesa: { vantagem: 3 } }
+descricao: { pt: "Uma mão do adversário está presa ou puxada (hikite). Dura um instante: tempo de bater, varrer ou perder o controle.", en: "One of the opponent’s arms is held or pulled (hikite). It lasts an instant: time to strike, sweep or lose control." }

@@ -1,0 +1,62 @@
+---
+// The body on the vital-point chart: one half drawn, the other mirrored. 240 x 600 units per view, x = 0 on the middle line.
+// Standing in yoi, in gi trousers and belt. Positions of the points (vitais.yaml) are read off this drawing.
+interface Props { view: 'frente' | 'costas'; halfWidth: number }
+const { view, halfWidth } = Astro.props;
+
+const arm = 'M57 110C71 111 81 120 83 137C84 151 82 163 85 178C89 194 97 204 97 220C97 240 88 262 77 284L59 279C62 262 67 246 71 230C74 219 73 210 68 198C63 186 59 172 58 157';
+const trunk = 'M15.5 72C15 86 16 94 20 99C30 105 45 106 57 110M58 157C57 178 53 197 49.5 212C47 224 46.5 236 47.5 250';
+const calf = 'M50 498C53 520 47 543 43 560C44 572 55 580 60 588C61 595 37 597 30 592C27 582 28 570 29 560C28 543 25 522 28 498';
+const trousers = 'M48 258C57 290 64 330 64 368C64 412 59 458 59 502C47 507 33 507 20 503C19 450 14 392 0 336V258Z';
+const fist = 'M59 277C50 281 45 290 46 301C48 309 56 313 66 312C75 311 80 305 80 296C80 290 79 286 77 282Z';
+const ear = 'M26 42C29.5 39 32 43 31 49C30 55 28 60 24.8 58';
+const face = 'M0 11C14 11 25 20 26 37C26.5 47 25.5 57 23 66C19.5 74 11 85 0 86';
+const skull = 'M0 11C14 11 25 20 26 37C26.5 50 24 60 20 67C14 71 7 72.5 0 72.5';
+
+const lines = {
+  frente: [
+    'M5 44C9 40.5 15 40.5 19 43.5M6.5 49C9 46.5 14.5 46.5 17.5 48.5M7.5 50.5C10.5 52 14 52 16.5 50.5M2.5 48C2.5 53 4.5 57 5 60C4.5 62 3 63 0 63.5M0 71.5C3 71 6 71 9 71.5M0 76.5H4',
+    'M0 24C9 23 17 26 20 33C21 38 23 41 25.5 43',
+    'M6 114C16 118 38 112 55 114M19 72C16 88 10 102 5 111M0 172C14 181 40 178 50 166C55 160 57 152 58 146M4 186C12 188 20 198 24 212',
+    'M62 124C68 132 70 142 68 152M66 160C71 172 75 186 75 200M74 204C78 208 84 208 88 205M78 226C80 242 77 262 72 278M52 176L46 181M51 187L45 192M49 197L44 202',
+    'M30 300C36 340 40 380 38 420M50 330C48 350 44 366 36 376M56 440C50 446 42 450 34 450M26 470C34 474 44 474 52 470',
+    'M36 592V586M43 593V587M50 593V587M41 556C38 553 34 553 31 556',
+  ],
+  costas: [
+    'M0 66C8 66 15 64 21 58M8 76C9 86 8 94 5 102M50 124C36 126 24 128 14 132M14 138C13 150 17 162 25 172C34 171 44 164 51 154M4 190C8 176 14 160 14 150M53 176C44 192 28 206 10 214M8 218C13 226 15 236 15 246',
+    'M62 122C67 132 68 142 66 154M66 160C73 172 78 184 80 196M78 214C82 218 88 217 91 213M84 226C84 242 80 262 74 278',
+    'M4 338C12 346 26 350 42 346M52 300C48 320 42 336 32 346M54 380C48 390 40 396 28 398M56 440C50 448 40 452 28 450M24 474C34 480 46 480 55 474',
+    'M33 574C36 577 40 577 43 574M37 560V530',
+  ],
+}[view];
+const knuckles = 'M55 283C59 289 66 291 78 290M47 299C51 295 58 293 62 296C65 299 62 302 58 302C54 302 50 304 48 306M59 312C61 308 62 305 61 302M69 311.5C71 306 71 300 68 295M77 306C78 301 77 296 75 292';
+const front = view === 'frente';
+---
+
+<svg class="body" viewBox={`${-halfWidth} 0 ${halfWidth * 2} 600`} aria-hidden="true" focusable="false">
+  <path class="body-fill" d="M-57 109H57V250H-57Z" />
+  {[1, -1].map((side) => (
+    <g transform={side < 0 ? 'scale(-1 1)' : undefined}>
+      {!front && <path class="body-skin" d={fist} />}
+      <path class="body-skin" d={calf} /><path class="body-gi" d={trousers} />
+      <path class="body-skin" d={trunk} />
+      <path class="body-line" d={ear} /><path class="body-skin" d={front ? face : skull} />
+      <path class="body-skin" d={arm} />
+      <path class="body-line" d={lines.join('')} />
+      {front && <><path class="body-skin" d={fist} /><path class="body-line" d={knuckles} /></>}
+    </g>
+  ))}
+  <path class="body-line" d={front ? 'M0 118V240M-3 229C-1 231 1 231 3 229' : 'M0 80V244'} />
+  <path class="body-belt" d="M-48.5 247C-20 253 20 253 48.5 247L49.5 262C20 268 -20 268 -49.5 262Z" />
+  {front && <path class="body-belt" d="M-6 262L-22 322L-11 325L3 266ZM4 264L15 328L26 325L10 260ZM-9 248L10 246L12 266L-8 268Z" />}
+  <slot />
+</svg>
+
+<style>
+  .body { width: 100%; height: auto; overflow: visible; }
+  .body-fill, .body-skin { fill: var(--bg); }
+  .body-gi { fill: var(--surface); }
+  .body-skin, .body-gi { stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .body-line { fill: none; stroke: var(--text); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .body-belt { fill: var(--belt-black); stroke: var(--text); stroke-width: 1.4; stroke-linejoin: round; }
+</style>

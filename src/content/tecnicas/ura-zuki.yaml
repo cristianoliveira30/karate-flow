@@ -1,0 +1,33 @@
+nome: Ura-zuki
+kanji: 裏突き
+traducao: { pt: "Soco curto com a palma para cima", en: "Close punch, palm up" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu]
+nivel: 2
+apelidos: ["Ura-tsuki", "Soco curto"]
+superficie: { pt: "Seiken: os nós do indicador e do médio, com a palma virada para cima", en: "Seiken: the knuckles of the index and middle fingers, palm facing up" }
+descricao: { pt: "Um soco que chega com a palma para cima e o cotovelo ainda dobrado. Serve quando ele está perto demais para um soco esticado, quase sempre na boca do estômago. No Kyokushin, o golpe desse tipo se chama shita-zuki.", en: "A punch that lands with the palm up and the elbow still bent. Use it when they are too close for a full-length punch, usually to the solar plexus. In Kyokushin, this kind of punch is called shita-zuki." }
+bases: [zenkutsu-dachi, kiba-dachi, sanchin-dachi, neko-ashi-dachi]
+transicoes:
+  - { id: ura-zuki-curta, de: curta/neutro, para: null, alvo: chudan, exige: [mao-na-guarda] }
+  - { id: ura-zuki-puxando, de: agarre/ataque, para: null, alvo: chudan, exige: [hikite] }
+  - { id: ura-zuki-kakie, de: kakie/neutro, para: null, alvo: chudan, estilos: [goju-ryu], exige: [antebraco-colado] }
+  - { id: ura-zuki-entra, de: ataque-neutralizado/ataque, para: curta/neutro, alvo: chudan }
+passos:
+  - texto: { pt: "Entre até quase encostar, com o punho junto às costelas e a palma para cima", en: "Move in until you almost touch, fist by the ribs with the palm up" }
+  - texto: { pt: "Empurre o punho para a frente sem girar a mão", en: "Drive the fist forward without turning the hand" }
+    detalhe: { pt: "O cotovelo para a mais ou menos um palmo do corpo, sem esticar", en: "The elbow stops about a hand’s width from your body, never straight" }
+    erro: { pt: "Esticar o braço todo: com a palma para cima o punho dobra e a força some", en: "Straightening the arm: palm up, the wrist folds and the power is gone" }
+  - texto: { pt: "Feche o quadril para a frente e contraia a barriga no impacto", en: "Bring the hips forward and tighten the stomach on impact" }
+    detalhe: { pt: "O braço viaja pouco, então a força vem do corpo", en: "The arm travels very little, so the power comes from the body" }
+  - texto: { pt: "Mantenha a outra mão no braço dele ou na guarda", en: "Keep the other hand on their arm or in guard" }
+nos_estilos:
+  shotokan: { pt: "Uma variação alta aparece no Tekki Shodan, em kiba-dachi, com o outro braço apoiado embaixo do cotovelo.", en: "A high variation appears in Tekki Shodan, in kiba-dachi, with the other arm supporting under the elbow." }
+  goju-ryu: { pt: "Está no kata Saifa e combina com a mão que segura ou desvia o braço dele.", en: "It is in the kata Saifa and pairs with the hand that holds or clears their arm." }
+vitais: [plexo-solar, queixo, costelas-flutuantes]
+tradicional: { pt: "É o soco de quem já está agarrado. Uma mão segura e puxa, a outra entra curta no plexo ou sobe ao queixo, como no Saifa e no Tekki Shodan. No queixo, com parceiro, só o gesto.", en: "It is the punch for when someone already has hold of you. One hand grabs and pulls, the other goes in short to the solar plexus or up to the chin, as in Saifa and Tekki Shodan. To the chin, with a partner, only show it." }
+contras: [osae-uke, gedan-barai, hiji-ate]
+encadeia: [hiji-ate, uraken-uchi, hiza-geri, osoto-gari]
+videos:
+  - { youtube: gxUoOzAt1zg, duracao: "4:47", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Ura-zuki no exame da faixa laranja para a verde", en: "Ura-zuki for the orange to green belt test" } }
+  - { youtube: 9xAmHjXjkCU, duracao: "10:25", canal: "Professor Natal", idioma: pt, titulo: { pt: "Ura-zuki na altura do tronco", en: "Ura-zuki to the body" } }

@@ -1,0 +1,24 @@
+nome: "Pinan Sono Go"
+kanji: "平安その五"
+estilo: kyokushin
+significado: { pt: "Paz e segurança, número cinco", en: "Peaceful and safe, number five" }
+ordem: 11
+nivel: 2
+movimentos: 20
+descricao: { pt: "O último Pinan junta muita coisa em cada movimento. Alterna um soco seco com um recolhimento lento dos pés, passa por duas defesas com os braços em cruz e, perto do fim, tem um salto que gira e chega ao chão agachado, em outra defesa em cruz.", en: "The last Pinan packs a lot into each move. It alternates a sharp punch with a slow gathering of the feet, goes through two blocks with crossed arms and, near the end, has a turning jump that lands crouched in another crossed block." }
+origem: { pt: "Um dos cinco Pinan que Anko Itosu levou para as escolas de Okinawa por volta de 1904. Corresponde ao Heian Godan do Shotokan. O primeiro kiai cai no movimento 9 ou no 10, conforme a organização.", en: "One of the five Pinan that Anko Itosu took into Okinawan schools around 1904. It matches Shotokan’s Heian Godan. The first kiai falls on move 9 or on move 10, depending on the organization." }
+observe:
+  - { pt: "No salto, suba os joelhos e chegue ao chão baixo, com as costas retas", en: "On the jump, lift the knees and land low, with a straight back" }
+  - { pt: "Os movimentos 2, 4 e 11 são lentos de propósito", en: "Moves 2, 4 and 11 are slow on purpose" }
+bunkai: { pt: "As duas últimas combinações servem para desequilibrar o adversário e projetar. Com parceiro, só com professor e com quem já sabe cair.", en: "The last two combinations are for breaking the opponent’s balance and throwing them. With a partner, only with a teacher and with someone who already knows how to fall." }
+equivalentes: [heian-godan]
+tecnicas: [uchi-uke, gyaku-zuki, morote-uke, juji-uke, oi-zuki, tettsui-uchi, mikazuki-geri, hiji-ate, age-zuki, shuto-uchi, manji-uke]
+bases: [kokutsu-dachi, musubi-dachi, zenkutsu-dachi, kiba-dachi, kosa-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/pinan.html"
+  - "https://kyokushin-shiga.org/list02/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/"
+videos:
+  - { youtube: "R6ZB1dYoPXY", duracao: "1:03", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Pinan Sono Go completo", en: "Pinan Sono Go, full kata" } }

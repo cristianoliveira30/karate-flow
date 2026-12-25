@@ -1,0 +1,43 @@
+nome: Shuto-uke
+kanji: 手刀受け
+traducao: { pt: "Defesa com a mão em faca", en: "Knife-hand block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Shuto chudan-uke"]
+superficie: { pt: "Shuto: o lado do dedo mínimo da mão aberta e do punho", en: "Shuto: the little-finger edge of the open hand and wrist" }
+descricao: { pt: "A mão aberta corta de perto da orelha para a frente e desvia um ataque ao tronco. Com o peso atrás, a perna da frente fica leve para chutar, e a mão aberta já pode segurar.", en: "The open hand cuts from near the ear to the front and deflects an attack to the torso. With the weight back, the front leg is light and ready to kick, and the open hand can already grab." }
+bases: [kokutsu-dachi, neko-ashi-dachi]
+transicoes:
+  - { id: shuto-uke-recua, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque, exige: [pe-da-frente-livre] }
+  - id: shuto-uke-segura
+    de: ataque-em-linha/defesa
+    para: agarre/ataque
+    estilos: [shotokan, goju-ryu]
+    exige: [fim-do-ataque]
+    passos:
+      - texto: { pt: "Defenda com a mão em faca no antebraço dele", en: "Block their forearm with the knife hand" }
+      - texto: { pt: "Sem perder o contato, vire a palma e segure a manga ou o punho", en: "Without losing contact, turn the palm and hold the sleeve or wrist" }
+        erro: { pt: "Tirar a mão para depois agarrar: ele já recolheu o braço", en: "Taking the hand away and then grabbing: the arm is already gone" }
+      - texto: { pt: "Puxe e bata no mesmo tempo. Na WKF, segurar com uma mão só vale se o golpe vier logo", en: "Pull and strike together. In WKF, holding with one hand is allowed only if the attack comes at once" }
+  - { id: shuto-uke-toma-a-mao, de: media/neutro, para: guarda-aberta/ataque, exige: [mao-na-guarda] }
+  - { id: shuto-uke-sob-pressao, de: pressao/defesa, para: ataque-neutralizado/ataque, exige: [fim-do-ataque] }
+passos:
+  - texto: { pt: "Leve a mão que defende para perto da orelha oposta, com a palma para o rosto, e estenda a outra mão aberta à frente", en: "Bring the blocking hand near the opposite ear, palm to your face, and extend the other open hand forward" }
+  - texto: { pt: "Recue ou avance para kokutsu-dachi, com a maior parte do peso na perna de trás", en: "Step back or forward into kokutsu-dachi, most of the weight on the back leg" }
+  - texto: { pt: "Corte para a frente e para fora, girando o antebraço no final", en: "Cut forward and outward, rotating the forearm at the end" }
+    detalhe: { pt: "Dedos juntos, punho reto, ponta dos dedos na altura do ombro", en: "Fingers together, straight wrist, fingertips at shoulder height" }
+    erro: { pt: "Dobrar o punho: a mão perde a força e pode se machucar", en: "Bending the wrist: the hand loses strength and can get hurt" }
+  - texto: { pt: "A outra mão recolhe para a frente do peito, palma para cima, protegendo o plexo", en: "The other hand returns in front of the chest, palm up, guarding the solar plexus" }
+nos_estilos:
+  shotokan: { pt: "É uma marca do estilo, sempre com kokutsu-dachi. Quatro deles fecham o Heian Shodan.", en: "A trademark of the style, paired with kokutsu-dachi. Four of them close Heian Shodan." }
+  goju-ryu: { pt: "Existe na lista de técnicas, mas a mão aberta do dia a dia é o kake-uke ou hiki-uke, que engancha e puxa em uma base curta.", en: "It is on the list of techniques, but the everyday open-hand block is kake-uke or hiki-uke, which hooks and pulls from a short stance." }
+  kyokushin: { pt: "Está nos Pinan em kokutsu-dachi. No kihon, o programa treina mais o shuto mawashi-uke, em que a outra mão faz um círculo antes.", en: "It is in the Pinan kata in kokutsu-dachi. In kihon the syllabus works more on shuto mawashi-uke, where the other hand circles first." }
+vitais: [lateral-do-pescoco]
+tradicional: { pt: "De perto, o corte não vai ao braço, vai ao pescoço. A mão estendida afasta e controla o braço dele, e a outra entra com a borda ou o antebraço no lado do pescoço, leitura que Iain Abernethy ensina. É lugar perigoso: treine devagar e só encoste.", en: "Up close, the cut does not go to the arm, it goes to the neck. The extended hand clears and controls their arm, and the other enters with the edge or the forearm to the side of the neck, a reading taught by Iain Abernethy. It is a dangerous place: train slowly and only touch." }
+contras: [gedan-mawashi-geri, ashi-barai]
+encadeia: [mae-geri, nukite, gyaku-zuki]
+videos:
+  - { youtube: "a7RD5CSaxh4", duracao: "20:33", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Shuto-uke para iniciantes", en: "Shuto-uke for beginners" } }
+  - { youtube: "71uCAUO5xgM", duracao: "5:53", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Aplicações do shuto-uke", en: "Applying shuto-uke" } }
+  - { youtube: "V3zDedz5yFo", duracao: "5:39", canal: "Karate Dojo waKu", idioma: en, titulo: { pt: "Tutorial de shuto-uke", en: "Shuto-uke tutorial" } }

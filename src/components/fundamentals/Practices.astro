@@ -1,0 +1,55 @@
+---
+// Do and don't: told apart by title, icon shape and a hatched rule, never by colour.
+import { badPractices, fu, goodPractices } from '../../i18n/fundamentals';
+import { tx, type Lang } from '../../i18n/ui';
+import SectionHead from './SectionHead.astro';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+const lists = [{ kind: 'do', items: goodPractices }, { kind: 'dont', items: badPractices }] as const;
+---
+
+<section class="fu-section" id="praticas" aria-labelledby="praticas-title">
+  <SectionHead id="praticas" n={n} title={f('praticas.title')} lead={f('praticas.lead')} />
+  {lists.map(({ kind, items }) => (
+    <div class={`pr-${kind}`}>
+      <h3 class="pr-h">{f(`praticas.${kind}`)}</h3>
+      <ul class="pr-list" role="list" data-stagger>
+        {items.map((it) => (
+          <li class="pr-item" data-so={it.so}>
+            <svg class="pr-icon" viewBox="0 0 32 32" aria-hidden="true">
+              {kind === 'do'
+                ? <><circle cx="16" cy="16" r="14" /><path d="M9.5 16.5l4.5 4.5 8.5-9" /></>
+                : <><rect x="2.5" y="2.5" width="27" height="27" rx="3" /><path d="M10.5 10.5l11 11M21.5 10.5l-11 11" /></>}
+            </svg>
+            <div>
+              <h4 class="display">{tx(it.title, lang)}</h4>
+              <p class="muted">{tx(it.text, lang)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .pr-h { font-size: var(--step-2); margin-bottom: var(--space-3); }
+  .pr-dont { margin-top: var(--space-6); }
+  .pr-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-5); border-top: 2px solid var(--text); }
+  .pr-item { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+  .pr-icon { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pr-dont .pr-icon { color: var(--muted); }
+  .pr-item h4 { font-size: var(--step-1); margin-bottom: var(--space-2); }
+  /* don'ts read as crossed-out habits: a hatched rule on the left */
+  .pr-dont .pr-item { position: relative; }
+  .pr-dont .pr-item::before {
+    content: ''; position: absolute; left: -0.9rem; top: var(--space-4); bottom: var(--space-4); width: 4px;
+    background: repeating-linear-gradient(135deg, var(--muted) 0 2px, transparent 2px 5px); opacity: 0.6;
+  }
+  @media (max-width: 760px) {
+    .pr-list { grid-template-columns: minmax(0, 1fr); }
+    .pr-dont .pr-item::before { display: none; }
+  }
+</style>

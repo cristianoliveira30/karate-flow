@@ -1,0 +1,5 @@
+nome: { pt: "Pressão", en: "Pressure" }
+categoria: iniciativa
+ordem: 2
+papeis: { ataque: { vantagem: 7 }, defesa: { vantagem: 3 } }
+descricao: { pt: "Um avança e o outro recua, sem espaço atrás ou sem conseguir responder. Quem avança emenda um golpe no outro; quem recua precisa sair para o lado.", en: "One advances and the other backs up, out of room or unable to answer. The one advancing chains one strike into the next; the one retreating must get out to the side." }

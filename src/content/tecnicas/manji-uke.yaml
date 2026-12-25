@@ -1,0 +1,41 @@
+nome: Manji-uke
+kanji: 卍受け
+traducao: { pt: "Defesa em manji", en: "Manji block" }
+tipo: uke
+estilos: [shotokan, kyokushin]
+nivel: 3
+superficie: { pt: "Os dois antebraços: um embaixo, na frente; outro no alto, atrás", en: "Both forearms: one low in front, the other high behind" }
+descricao: { pt: "Um braço varre para baixo na frente e o outro sobe dobrado atrás da cabeça, cobrindo dois lados de uma vez. O desenho lembra o manji (卍), símbolo budista antigo de boa sorte, sem relação com o nazismo.", en: "One arm sweeps down in front while the other rises bent behind the head, covering two sides at once. The shape recalls the manji (卍), an ancient Buddhist sign of good fortune, unrelated to Nazism." }
+bases: [kokutsu-dachi, kiba-dachi]
+transicoes:
+  - { id: manji-uke-saindo-da-linha, de: ataque-em-linha/defesa, para: lateral/ataque, exige: [deai] }
+  - id: manji-uke-dois-lados
+    de: lateral/defesa
+    para: ataque-neutralizado/ataque
+    passos:
+      - texto: { pt: "Vire o rosto para o lado do ataque antes de mexer os braços", en: "Turn your face toward the attack before moving the arms" }
+      - texto: { pt: "Desça o braço mais próximo contra o chute ou soco baixo", en: "Drop the nearest arm against the kick or low punch" }
+      - texto: { pt: "Ao mesmo tempo, suba o outro e afaste o tronco, com o peso na perna de trás", en: "At the same time, raise the other arm and lean your body away, weight on the back leg" }
+  - id: manji-uke-virando
+    de: costas/defesa
+    para: lateral/defesa
+    passos:
+      - texto: { pt: "Percebeu alguém atrás: gire já com um braço no alto e outro embaixo", en: "You sense someone behind you: turn with one arm already high and the other low" }
+      - texto: { pt: "O braço alto protege a cabeça, o baixo protege as costelas e o quadril", en: "The high arm guards the head, the low one guards ribs and hip" }
+        detalhe: { pt: "Isto só compra tempo. Você ainda está de lado: termine de girar ou saia", en: "This only buys time. You are still sideways: finish the turn or get out" }
+passos:
+  - texto: { pt: "Cruze os braços na frente do peito: um punho junto ao ombro, outro apontando para baixo", en: "Cross your arms in front of the chest: one fist by the shoulder, the other pointing down" }
+  - texto: { pt: "Separe os dois ao mesmo tempo, um para baixo à frente e outro para cima atrás", en: "Separate them at the same time, one down in front and the other up behind" }
+    erro: { pt: "Fazer um braço depois do outro: são duas defesas atrasadas em vez de uma", en: "Moving one arm after the other: two late blocks instead of one" }
+  - texto: { pt: "Leve o peso para a perna de trás e olhe por cima do punho de baixo", en: "Shift your weight to the back leg and look over the low fist" }
+    detalhe: { pt: "O cotovelo de trás fica dobrado, com o antebraço quase em pé ao lado da cabeça", en: "The rear elbow stays bent, the forearm almost upright beside the head" }
+nos_estilos:
+  shotokan: { pt: "Em kokutsu-dachi, aparece no Heian Godan, no Jion e no Bassai Dai. Uma leitura prática usa os dois braços para desequilibrar um adversário só.", en: "In kokutsu-dachi, it appears in Heian Godan, Jion and Bassai Dai. A practical reading uses both arms to unbalance a single opponent." }
+  kyokushin: { pt: "Está no fim do Pinan Sono Go, dos dois lados, em kiba-dachi. É técnica de kata, não de luta.", en: "It is at the end of Pinan Sono Go, on both sides, in kiba-dachi. It is a kata technique, not a fighting one." }
+tradicional: { pt: "São os dois braços trabalhando em um adversário só: um segura e puxa para baixo, o outro sobe e controla o alto do corpo, para derrubar ou atacar a articulação. Também cobre a cabeça enquanto você entra. Queda e chave, só com quem sabe cair e com calma.", en: "Both arms work on a single opponent: one holds and pulls down, the other rises and controls the upper body, to take them down or attack the joint. It also covers your head as you go in. Throws and locks only with someone who can fall safely, and calmly." }
+contras: [gyaku-zuki, mae-geri]
+encadeia: [shuto-uchi, gyaku-zuki, ashi-barai]
+videos:
+  - { youtube: "yHzekrFgGsk", duracao: "8:35", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Aplicações do manji-uke", en: "Applying manji-uke" } }
+  - { youtube: "aS4ZVof_E6g", duracao: "2:40", canal: "Fiore Tartaglia", idioma: en, estilo: shotokan, titulo: { pt: "Como fazer o manji-uke", en: "How to do manji-uke" } }
+  - { youtube: "C-sg3g9D4hU", duracao: "2:03", canal: "practicalkatabunkai", idioma: en, titulo: { pt: "Manji-uke na prática, com parceiro", en: "Practical manji-uke with a partner" } }

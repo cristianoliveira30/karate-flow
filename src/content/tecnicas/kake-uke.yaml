@@ -1,0 +1,41 @@
+nome: Kake-uke
+kanji: 掛け受け
+traducao: { pt: "Defesa em gancho", en: "Hooking block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Hiki-uke (Goju-ryu)"]
+superficie: { pt: "Punho e lado de fora da mão aberta, em forma de gancho", en: "Wrist and outer edge of the open hand, shaped like a hook" }
+descricao: { pt: "A mão aberta sai de dentro para fora, encosta no braço que ataca e se dobra sobre ele como um gancho. O contato continua depois da defesa: dali você sente, puxa ou conduz.", en: "The open hand travels from inside out, meets the attacking arm and folds over it like a hook. Contact continues after the block: from there you feel, pull or lead." }
+bases: [sanchin-dachi, neko-ashi-dachi, kiba-dachi]
+transicoes:
+  - { id: kake-uke-neutraliza, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque }
+  - { id: kake-uke-segura, de: ataque-em-linha/defesa, para: agarre/ataque, estilos: [shotokan, goju-ryu], exige: [antebraco-colado] }
+  - id: kake-uke-inverte-a-pegada
+    de: agarre/defesa
+    para: agarre/ataque
+    estilos: [shotokan, goju-ryu]
+    passos:
+      - texto: { pt: "Com o punho preso, abra a mão e aponte os dedos para cima", en: "With your wrist held, open your hand and point the fingers up" }
+      - texto: { pt: "Contorne o punho dele por fora até a sua mão ficar por cima", en: "Circle around their wrist from the outside until your hand is on top" }
+        detalhe: { pt: "O cotovelo desce e fecha; é o corpo que gira, não só a mão", en: "The elbow drops and closes in; the body turns, not just the hand" }
+      - texto: { pt: "Agora quem segura é você: puxe e bata, com controle", en: "Now you are the one holding: pull and strike, with control" }
+  - { id: kake-uke-do-kakie, de: kakie/neutro, para: agarre/ataque, estilos: [goju-ryu], exige: [antebraco-colado] }
+  - { id: kake-uke-puxa, de: curta/neutro, para: desequilibrado/ataque, estilos: [goju-ryu], exige: [mao-na-guarda, hikite] }
+passos:
+  - texto: { pt: "Passe a mão aberta por baixo do outro cotovelo, com os dedos para cima", en: "Pass the open hand under the other elbow, fingers up" }
+  - texto: { pt: "Faça um arco para fora até o lado do seu punho tocar o antebraço dele", en: "Draw an arc outward until the side of your wrist touches their forearm" }
+    detalhe: { pt: "O cotovelo fica baixo e perto do corpo", en: "The elbow stays low and close to your body" }
+  - texto: { pt: "Dobre a mão sobre o braço, sem apertar com os dedos", en: "Fold the hand over the arm without squeezing with the fingers" }
+    erro: { pt: "Agarrar com força logo de cara: ele sente e recolhe", en: "Gripping hard right away: they feel it and pull back" }
+  - texto: { pt: "Puxe alguns centímetros na sua direção enquanto a outra mão ataca", en: "Draw it a few centimeters toward you while the other hand attacks" }
+nos_estilos:
+  shotokan: { pt: "Aparece pouco. No Bassai Dai a mão engancha devagar em kiba-dachi, no meio do kata.", en: "It appears little. In Bassai Dai the hand hooks slowly in kiba-dachi, in the middle of the kata." }
+  goju-ryu: { pt: "É uma defesa básica: no exame da Federação Paulista vem com nukite em sanchin-dachi. Várias escolas chamam de hiki-uke, a defesa que puxa, como no Gekisai Dai Ni.", en: "A basic block: in the São Paulo federation’s exam it comes with nukite in sanchin-dachi. Several schools call it hiki-uke, the pulling block, as in Gekisai Dai Ni." }
+  kyokushin: { pt: "Está no programa da faixa azul da IKO e nos katas. Na luta ela só desvia: enganchar o pescoço ou agarrar é falta.", en: "It is in the IKO blue belt syllabus and in the kata. In fighting it only deflects: hooking the neck or grabbing is a foul." }
+tradicional: { pt: "A defesa é só o começo: a mão vira gancho, segura e puxa, e a outra bate curto no corpo que veio, como no Saifa. Puxe e bata no mesmo tempo. Segurar por muito tempo prende você também. Com parceiro, sem tranco no pulso e no ombro dele.", en: "The block is only the start: the hand becomes a hook, grabs and pulls, and the other strikes short into the body coming in, as in Saifa. Pull and strike in the same beat. Holding on too long traps you as well. With a partner, no jerking on their wrist or shoulder." }
+contras: [ura-zuki, mae-geri]
+encadeia: [nukite, gyaku-zuki, kansetsu-geri]
+videos:
+  - { youtube: "Omew3QmoflU", duracao: "14:10", canal: "Silvio Augusto Rodrigues Junior", idioma: pt, estilo: goju-ryu, titulo: { pt: "As 20 principais defesas do Goju-ryu", en: "The 20 main blocks of Goju-ryu" } }
+  - { youtube: "mOWMmwqYF8A", duracao: "1:15", canal: "GKCgoju", idioma: en, estilo: goju-ryu, titulo: { pt: "Hiki-uke, a defesa que puxa", en: "Hiki-uke, the pulling block" } }

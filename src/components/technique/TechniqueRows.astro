@@ -1,0 +1,36 @@
+---
+// Compact list of techniques, for the secondary relations (what it answers, what it follows). A long one is folded after its first items.
+import More from '../content/More.astro';
+import TipoIcon from '../content/TipoIcon.astro';
+import { label, tipoLabel } from '../../i18n/terms';
+import { href, tx, type Lang } from '../../i18n/ui';
+import type { Technique } from '../../lib/graph';
+import { FOLD, sortTechniques } from './helpers';
+
+interface Props { /** most relevant first */ techniques: Technique[]; lang: Lang; /** no folding */ all?: boolean }
+const { techniques, lang, all = false } = Astro.props;
+const top = all || techniques.length <= FOLD.over ? techniques : techniques.slice(0, FOLD.keep);
+const rest = techniques.slice(top.length);
+---
+
+<ul class="rows" role="list" data-reveal={!all}>
+  {top.map((t) => (
+    <li>
+      <a href={href.technique(lang, t.id)}>
+        <TipoIcon tipo={t.data.tipo} size={20} />
+        <span class="visually-hidden">{label(tipoLabel, t.data.tipo, lang)}:</span>
+        <span class="rows-text"><strong>{t.data.nome}</strong> <span class="muted">{tx(t.data.traducao, lang)}</span></span>
+      </a>
+    </li>
+  ))}
+</ul>
+{rest.length > 0 && <More n={rest.length} lang={lang}><Astro.self techniques={sortTechniques(rest)} lang={lang} all /></More>}
+
+<style>
+  .rows { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 var(--space-4); }
+  .rows a { position: relative; display: flex; align-items: center; gap: 0.7em; min-height: 3rem; height: 100%; padding-block: var(--space-2); border-bottom: 1px solid var(--line); text-decoration: none; transition: border-color 0.2s; }
+  .rows a:hover { border-color: var(--text); }
+  .rows :global(svg) { flex: none; }
+  .rows-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7em; }
+  .rows .muted { font-size: var(--step--1); }
+</style>

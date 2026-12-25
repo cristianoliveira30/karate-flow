@@ -1,0 +1,47 @@
+nome: Hikite
+kanji: 引き手
+traducao: { pt: "Mão que puxa", en: "Pulling hand" }
+tipo: kumi
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Puxada", "Mão de retorno"]
+descricao: { pt: "A mão que volta para o lado do corpo enquanto a outra ataca. No kihon ela organiza o giro do quadril; com um parceiro ela ganha outro sentido: traz o braço, a manga ou a guarda dele junto.", en: "The hand that returns to your side while the other attacks. In kihon it organizes the hip rotation; with a partner it gains another meaning: it brings their arm, sleeve or guard along." }
+bases: [zenkutsu-dachi, sanchin-dachi, heiko-dachi]
+transicoes:
+  - { id: hikite-segura-depois-da-defesa, de: ataque-neutralizado/ataque, para: agarre/ataque, estilos: [shotokan, goju-ryu], exige: [antebraco-colado] }
+  - { id: hikite-toma-o-braco, de: curta/neutro, para: agarre/ataque, estilos: [shotokan, goju-ryu], exige: [mao-na-guarda] }
+  - id: hikite-quebra-a-postura
+    de: agarre/ataque
+    para: desequilibrado/ataque
+    estilos: [shotokan, goju-ryu]
+    exige: [troca-de-apoio]
+    passos:
+      - texto: { pt: "Com a manga ou o punho dele na mão, espere o peso ir para o pé da frente", en: "With their sleeve or wrist in hand, wait for the weight to reach their front foot" }
+      - texto: { pt: "Puxe para o seu quadril em linha descendente, girando o corpo", en: "Pull down to your hip, turning your body" }
+        erro: { pt: "Puxar só com o braço: ele apenas puxa de volta", en: "Pulling with the arm alone: they simply pull back" }
+      - texto: { pt: "Quando o ombro dele descer, bata ou varra", en: "When their shoulder drops, strike or sweep" }
+  - id: hikite-arranca-a-mao
+    de: agarre/defesa
+    para: curta/neutro
+    passos:
+      - texto: { pt: "Aproxime-se um pouco, para a pegada dele perder tensão", en: "Move slightly closer so their grip loses tension" }
+      - texto: { pt: "Vire o punho até o lado fino apontar para o polegar dele", en: "Turn your wrist until the thin edge points at their thumb" }
+      - texto: { pt: "Recolha a mão para o lado do corpo, com o giro do quadril", en: "Draw the hand back to your side with the turn of the hips" }
+  - { id: hikite-recolhe-o-soco, de: ataque-neutralizado/defesa, para: media/neutro }
+passos:
+  - texto: { pt: "Estenda a mão que vai voltar: ela aponta, toca ou segura", en: "Extend the hand that will return: it points, touches or holds" }
+  - texto: { pt: "Puxe com o cotovelo para trás, rente às costelas, no mesmo tempo do ataque", en: "Pull with the elbow going back, close to the ribs, in the same beat as the attack" }
+    erro: { pt: "Abrir o cotovelo para fora: o ombro sobe e a puxada perde força", en: "Flaring the elbow: the shoulder rises and the pull weakens" }
+  - texto: { pt: "Termine com a palma para cima, no lado do corpo", en: "Finish with the palm up, at your side" }
+    detalhe: { pt: "Na luta, sem nada para puxar, a mão volta para a guarda e protege o rosto", en: "In sparring, with nothing to pull, the hand returns to guard and protects the face" }
+nos_estilos:
+  shotokan: { pt: "No kihon volta até o quadril, na altura da faixa. Na WKF dá para segurar com uma mão, desde que o golpe ou a projeção venha em seguida.", en: "In kihon it returns to the hip, at belt height. In WKF you may hold with one hand, as long as a strike or throw follows at once." }
+  goju-ryu: { pt: "A mão fica mais alta, junto às costelas, e quase sempre puxa alguma coisa: o braço que a outra mão acabou de enganchar.", en: "The hand sits higher, by the ribs, and almost always pulls something: the arm the other hand has just hooked." }
+  kyokushin: { pt: "Alta, ao lado do peito, no kihon. Na luta serve só para recolher a própria mão: agarrar o kimono ou o braço é falta, e há regras que só deixam controlar o antebraço com uma mão.", en: "High, beside the chest, in kihon. In fighting it only brings your own hand back: grabbing the uniform or the arm is a foul, and some rules allow only controlling the forearm with one hand." }
+tradicional: { pt: "Funakoshi escreveu que o hikite é agarrar o braço do adversário, torcer e puxar o máximo possível para quebrar a postura dele. Com alguém na sua frente, a mão volta com um pulso, uma manga ou uma gola, e a outra bate no mesmo instante. No treino, puxe sem tranco: é o cotovelo e o ombro do parceiro.", en: "Funakoshi wrote that hikite means grabbing the opponent’s arm, then twisting and pulling as much as possible to break their posture. With someone in front of you, the hand comes back with a wrist, a sleeve or a collar, and the other strikes in the same instant. In training, pull without jerking: it is your partner’s elbow and shoulder." }
+contras: [uchi-uke, kake-uke]
+encadeia: [gyaku-zuki, hiji-ate, ashi-barai]
+videos:
+  - { youtube: "p64YE9fVzoE", duracao: "6:51", canal: "Base & Combate", idioma: pt, titulo: { pt: "Por que o karatê puxa a mão para a cintura?", en: "Why does karate pull the hand to the waist?" } }
+  - { youtube: "4c37co7rzGw", duracao: "1:53", canal: "Helio Arakaki Karate Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Você está fazendo o hikite direito?", en: "Are you doing hikite right?" } }
+  - { youtube: "HPGL-fWSJWA", duracao: "1:29", canal: "Jesse Enkamp", idioma: en, titulo: { pt: "Para que serve o hikite", en: "The purpose of hikite" } }

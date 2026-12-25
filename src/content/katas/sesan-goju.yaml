@@ -1,0 +1,28 @@
+nome: "Sesan"
+kanji: "十三手"
+estilo: goju-ryu
+significado: { pt: "Treze mãos", en: "Thirteen hands" }
+ordem: 10
+nivel: 3
+apelidos: ["Seisan"]
+descricao: { pt: "O lado duro do Goju-ryu. Abre com três passos em sanchin-dachi, lentos e com o corpo todo contraído, e depois solta rajadas de socos, chutes e passos rápidos. Quase nada se repete dos dois lados.", en: "The hard side of Goju-ryu. It opens with three steps in sanchin-dachi, slow and with the whole body tensed, and then lets go bursts of punches, kicks and quick steps. Almost nothing repeats on both sides." }
+origem: { pt: "O Seisan é tido como um dos katas mais antigos de Okinawa, e muitos estilos têm a sua versão. A do Shotokan se chama Hangetsu. O motivo do número treze não é conhecido.", en: "Seisan is held to be one of the oldest kata in Okinawa, and many styles have their own version. Shotokan’s is called Hangetsu. The reason for the number thirteen is not known." }
+observe:
+  - { pt: "Os socos são curtos e saem em sequência: a base não balança", en: "The punches are short and come in a row: the stance does not rock" }
+  - { pt: "Marque bem a troca entre o lento e tenso e o rápido e solto", en: "Make the change clear between slow and tense and fast and loose" }
+  - { pt: "Defesa e soco saem quase colados: não pare entre um e outro", en: "Block and punch come almost together: do not stop between them" }
+bunkai: { pt: "A mão se enrola no braço do adversário como uma cobra, até agarrar, e o soco entra por ali. Há também uma defesa que apanha o ataque por baixo, de perto, para derrubar. A queda só com professor e com quem já sabe cair.", en: "The hand winds around the opponent’s arm like a snake until it grabs, and the punch goes in through there. There is also a block that scoops the attack from below, at close range, to bring them down. Practice the takedown only with a teacher and with someone who already knows how to fall." }
+equivalentes: [hangetsu]
+tecnicas: [uchi-uke, gyaku-zuki, mawashi-uke, morote-uke]
+bases: [sanchin-dachi]
+fontes:
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://www.jkf.ne.jp/karate-word/kw-seisan"
+  - "https://www.goju.co.za/site/kata/sesan.php"
+  - "https://fightingarts.com/a-brief-overview-of-the-etymology-of-modern-goju-ryu-karate-do-kata/"
+  - "https://goshinkai.c.ooco.jp/about_gojuryu.html"
+  - "https://seikikan-karatedo.com/about-karate/kata/"
+  - "https://www.gki.org.uk/goju-ryu-kata/"
+videos:
+  - { youtube: "yeUGmBngJt0", duracao: "1:21", canal: "BIKER-KARATEKA", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Sesan completo, por Tetsuji Nakamura", en: "Sesan, full kata, by Tetsuji Nakamura" } }
+  - { youtube: "Oc_g6lnKo3I", duracao: "0:56", canal: "Olaf Steinbrecher", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Sesan completo, por Morio Higaonna", en: "Sesan, full kata, by Morio Higaonna" } }

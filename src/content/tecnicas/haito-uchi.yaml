@@ -1,0 +1,32 @@
+nome: Haito-uchi
+kanji: 背刀打ち
+traducao: { pt: "Golpe com a borda do indicador", en: "Ridge-hand strike" }
+tipo: uchi
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 3
+apelidos: ["Haito"]
+superficie: { pt: "Haito: a borda da mão do lado do indicador, com o polegar dobrado para dentro da palma", en: "Haito: the index-finger edge of the hand, with the thumb tucked into the palm" }
+wkf: false
+descricao: { pt: "O contrário do shuto: a mão aberta bate com o lado do indicador. Faz uma curva larga por fora da guarda e pega a têmpora ou o pescoço; com parceiro, pare antes de tocar. Na WKF, mão aberta no rosto é proibida.", en: "The opposite of shuto: the open hand hits with the index-finger side. It makes a wide curve around the guard to the temple or neck; with a partner, stop before contact. In WKF, open hands to the face are forbidden." }
+bases: [zenkutsu-dachi, kumite-dachi]
+transicoes:
+  - { id: haito-uchi-por-fora, de: guarda-aberta/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [apos-finta] }
+  - { id: haito-uchi-esquiva, de: ataque-em-linha/defesa, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [deai] }
+  - { id: haito-uchi-corpo, de: lateral/ataque, para: null, alvo: chudan, wkf: true }
+passos:
+  - texto: { pt: "Dobre o polegar para dentro da palma, bem guardado", en: "Tuck the thumb into the palm, well out of the way" }
+    erro: { pt: "Deixar o polegar para fora: é ele que recebe a batida", en: "Leaving the thumb out: it takes the hit" }
+  - texto: { pt: "Saia com a mão baixa e a palma para baixo, abrindo a curva por fora", en: "Start with the hand low and the palm down, opening the curve to the outside" }
+  - texto: { pt: "Gire o quadril e traga a mão como um laço, com o cotovelo um pouco dobrado", en: "Turn the hips and bring the hand in like a lasso, the elbow slightly bent" }
+    detalhe: { pt: "O braço vai solto; a mão só fica firme no impacto", en: "The arm travels loose; the hand hardens only on impact" }
+    erro: { pt: "Esticar o cotovelo: o tranco vai todo para a articulação", en: "Locking the elbow: the shock goes straight into the joint" }
+  - texto: { pt: "Bata com a base do indicador e recolha para a guarda", en: "Hit with the base of the index finger and return to guard" }
+nos_estilos:
+  kyokushin: { pt: "Entra no kihon depois dos golpes básicos. Na luta só pode ir ao corpo.", en: "It enters kihon after the basic strikes. In fighting it may go only to the body." }
+vitais: [lateral-do-pescoco, tempora, virilha]
+tradicional: { pt: "Entra por fora, de perto, no lado do pescoço ou na têmpora, ou sobe à virilha. Depois do golpe o braço já está em volta da cabeça dele: uma leitura do kata usa isso para controlar e derrubar. Pescoço pede calma: com parceiro, encoste, não bata.", en: "It comes around the outside, up close, to the side of the neck or the temple, or up to the groin. After the strike the arm is already around their head: one reading of kata uses that to control and take down. Necks call for calm: with a partner, touch, do not hit." }
+contras: [age-uke, uchi-uke, tai-sabaki, nagashi-uke]
+encadeia: [gyaku-zuki, osoto-gari, hiza-geri]
+videos:
+  - { youtube: HvVA7IrX_O0, duracao: "12:49", canal: "Professor Natal", idioma: pt, titulo: { pt: "Haito ou ura-shuto?", en: "Haito or ura-shuto?" } }
+  - { youtube: 3-pMhYGQXgk, duracao: "0:43", canal: "curranskarate", idioma: en, titulo: { pt: "Haito-uchi em menos de um minuto", en: "Haito-uchi in under a minute" } }

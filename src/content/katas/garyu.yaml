@@ -1,0 +1,23 @@
+nome: "Garyu"
+kanji: "臥竜"
+estilo: kyokushin
+significado: { pt: "Dragão deitado", en: "Reclining dragon" }
+ordem: 16
+nivel: 3
+movimentos: 30
+descricao: { pt: "Feito dentro do Kyokushin, e isso aparece nos chutes: dois circulares altos logo na abertura e, no meio, um circular emendado com um ushiro mawashi-geri, o chute circular girando de costas. Entre eles, longas filas de defesas em gancho andando.", en: "Made inside Kyokushin, and it shows in the kicks: two high roundhouse kicks right at the opening and, in the middle, a roundhouse joined to ushiro mawashi-geri, the spinning hook kick. Between them come long rows of hooking blocks on the move." }
+origem: { pt: "Criado por Masutatsu Oyama. Garyu era também o nome com que ele assinava seus textos.", en: "Created by Masutatsu Oyama. Garyu was also his pen name." }
+observe:
+  - { pt: "Na fila de ganchos, confira qual mão está embaixo: ela troca a cada passo", en: "In the row of hooks, check which hand is underneath: it changes with each step" }
+  - { pt: "No trecho agachado, não suba nem perca o equilíbrio", en: "In the crouched passage, do not rise or lose your balance" }
+bunkai: { pt: "O gancho da abertura desvia o ataque ao rosto, e a outra mão, apoiada no antebraço, já fica pronta para furar com os dedos. No trecho agachado, as duas mãos vão para a canela da perna que chuta, uma no joelho e outra no tornozelo.", en: "The hook at the opening turns aside an attack to the face, and the other hand, resting on the forearm, is already set for a finger thrust. In the crouched passage, both hands go to the shin of the kicking leg, one at the knee and one at the ankle." }
+tecnicas: [kake-uke, mawashi-geri, tobi-geri, morote-zuki, ushiro-mawashi-geri, shuto-uchi, juji-uke, shuto-uke, gyaku-zuki, nukite]
+bases: [heiko-dachi, zenkutsu-dachi, kokutsu-dachi, kosa-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/garyu.html"
+  - "https://kyokushin-shiga.org/list07/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "ZLjJoIKallI", duracao: "1:23", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Garyu completo", en: "Garyu, full kata" } }

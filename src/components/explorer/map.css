@@ -1,0 +1,86 @@
+/* The map. Ink on gi: one line color, style by kind of technique; red only where it lands. */
+
+.flow-map { border-top: 1px solid var(--line); }
+.map-head { display: grid; gap: var(--space-4) var(--space-6); align-items: end; margin-bottom: var(--space-5); }
+.map-head h2 { font-size: var(--step-4); }
+.map-intro { display: grid; gap: var(--space-3); }
+.map-lead { font-size: var(--step-1); line-height: 1.35; color: var(--muted); max-width: 40ch; }
+.map-stats { font-weight: 600; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; max-width: none; }
+.map-style { justify-self: start; display: inline-flex; align-items: center; min-height: 2.5rem; margin-block: -0.5rem; font-size: var(--step--1); text-underline-offset: 3px; }
+.map-lead--list { display: none; }
+.map-legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--step--1); color: var(--muted); }
+.map-legend li { display: inline-flex; align-items: center; gap: 0.6em; }
+.map-legend svg { width: 40px; height: 8px; overflow: visible; }
+.map-legend li:has(circle) svg { width: 10px; }
+@media (min-width: 900px) { .map-head { grid-template-columns: 1fr 1fr; } }
+
+.map-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; border-block: 1px solid var(--line); }
+.map-canvas { min-width: 1040px; }
+.map-scroll-hint { display: none; font-size: var(--step--1); margin-bottom: var(--space-2); }
+@media (max-width: 1087px) { .map-scroll-hint { display: block; } } /* 1040 + the page margins */
+
+.map-cols { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--line); }
+.map-cols li {
+  display: grid; gap: 0.2em; align-content: start; padding: var(--space-3) var(--space-2) var(--space-3) calc(100% * 4 / 207);
+  font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-0); line-height: 1; border-left: 1px solid var(--line);
+}
+.map-cols li span { font-family: var(--font-body); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); }
+.map-cols b { font-weight: 400; }
+.map-cols__end { color: var(--accent-text); }
+
+.map-svg { width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
+.map-guides line { stroke: var(--line); stroke-width: 1; opacity: 0.6; }
+.flow-map .is-off { display: none; }
+
+/* lines: the busiest paths are clear, the others wait in the back until you point at them */
+.map-edge { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-opacity: 0.85; stroke-linecap: round; transition: stroke-opacity 0.25s, stroke-width 0.25s, stroke 0.25s; }
+.map-edge.is-faint { stroke-width: 1.2; stroke-opacity: 0.32; }
+.map-edge--block { stroke-dasharray: 7 5; stroke-linecap: butt; }
+.map-edge--step { stroke-dasharray: 0.5 5; stroke-width: 1.8; }
+.map-edge--step.is-faint { stroke-width: 1.6; stroke-opacity: 0.45; }
+.map-edge--throw { stroke-dasharray: 14 4 2 4; stroke-linecap: butt; }
+.map-edge--hit { stroke: var(--red); stroke-opacity: 0.9; stroke-width: 1.7; }
+.map-edge--hit.is-faint { stroke-width: 1.3; stroke-opacity: 0.6; }
+.map-legend .map-edge { stroke-opacity: 1; stroke-width: 2; }
+.map-legend .map-edge--step { stroke-width: 2.6; }
+
+/* situations */
+.map-node a { cursor: pointer; outline: none; }
+.map-node__hit { fill: transparent; }
+.map-node__dot { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+.map-svg text, .map-svg tspan { transition-property: none; } /* reduced motion gives every element a tiny transition; text flickers with it */
+.map-node text { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.map-node__name { font-weight: 700; font-size: 13.5px; }
+.map-node a:focus-visible .map-node__hit { stroke: var(--accent-text); stroke-width: 2; }
+.map-node a:is(:hover, :focus-visible) text { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the two sides of a situation: solid has the initiative, hollow defends */
+.map-role__dot { fill: var(--text); stroke: var(--bg); stroke-width: 1.5; }
+.map-role__dot--defesa { fill: var(--bg); stroke: var(--text); }
+.map-roles a:is(:hover, :focus-visible) .map-role__dot, .map-roles a.is-focus .map-role__dot { r: 5.5px; }
+
+.map-node--end .map-node__dot { fill: var(--red); stroke: none; }
+.map-node__ring { fill: none; stroke: var(--red); stroke-width: 1.5; opacity: 0.5; }
+.map-node .map-end-label { font-family: var(--font-display); text-transform: uppercase; font-size: 21px; letter-spacing: 0.01em; fill: var(--accent-text); stroke-width: 6px; }
+
+/* tracing: the situation, its lines and its neighbours stay; the rest steps back */
+.is-tracing .map-edge { stroke-opacity: 0.07; }
+.is-tracing .map-edge.is-on { stroke-opacity: 1; stroke-width: 2.2; stroke: var(--text); }
+.is-tracing .map-edge--hit.is-on { stroke: var(--red); }
+.is-tracing .map-node:not(.is-on) { opacity: 0.3; }
+.map-node { transition: opacity 0.25s; }
+
+.map-caption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); min-height: 3.2em; max-width: 110ch; }
+
+/* phones: a list instead of the drawing */
+.map-list { display: none; }
+@media (max-width: 899.98px) {
+  .map-lead--list { display: block; }
+  .map-lead:not(.map-lead--list), .map-scroll, .map-scroll-hint, .map-legend, .map-caption { display: none !important; }
+  .map-list, .map-list ul { list-style: none; padding: 0; }
+  .map-list { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+  .map-list__cat { font-weight: 600; margin-bottom: var(--space-2); }
+  .map-list__cat span { color: var(--muted); font-size: var(--step--1); margin-right: 0.6em; }
+  .map-list ul { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .map-list .chip { min-height: 2.75rem; }
+}

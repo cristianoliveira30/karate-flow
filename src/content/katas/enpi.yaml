@@ -1,0 +1,26 @@
+nome: "Enpi"
+kanji: "燕飛"
+estilo: shotokan
+significado: { pt: "Voo da andorinha", en: "Flight of the swallow" }
+ordem: 10
+nivel: 2
+movimentos: 37
+apelidos: ["Empi", "Wanshu", "Wansu"]
+descricao: { pt: "Rápido e leve, sobe e desce como uma andorinha. Começa com um joelho no chão, usa o age-zuki, soco que sobe, para entrar na guarda, e tem mudanças bruscas de direção. O salto girando 360° perto do fim é o trecho mais conhecido.", en: "Fast and light, it rises and dips like a swallow. It starts with one knee on the floor, uses age-zuki, a rising punch, to break in, and changes direction sharply. The full spinning jump near the end is its best-known passage." }
+origem: { pt: "Kata da região de Tomari, em Okinawa, onde se chamava Wanshu. A tradição o liga a Wang Ji, enviado chinês que esteve na ilha em 1683, mas pesquisadores duvidam. Funakoshi deu o nome atual.", en: "A kata from the Tomari area of Okinawa, where it was called Wanshu. Tradition links it to Wang Ji, a Chinese envoy who was on the island in 1683, but researchers doubt it. Funakoshi gave it the present name." }
+observe:
+  - { pt: "A diferença de altura é proposital: baixo na varrida, alto no age-zuki", en: "The change in height is intended: low on the sweep, high on age-zuki" }
+  - { pt: "Rápido não é corrido: termine cada golpe antes de entrar no próximo", en: "Fast is not rushed: finish each strike before you enter the next one" }
+  - { pt: "Depois do salto a base recuada já chega firme", en: "After the jump the back stance lands already firm" }
+bunkai: { pt: "No começo, o corpo desce para receber o soco e o chute, e logo sobe entrando no adversário. Perto do fim, a palma esquerda segura o soco que vem no rosto, a mão direita entra entre as pernas dele e a volta completa é uma projeção por cima dos ombros, o kata-guruma. Essa projeção só com professor, tatame e quem já sabe cair.", en: "At the start, the body drops to receive the punch and the kick, then rises into the opponent. Near the end, the left palm catches a punch to the face, the right hand goes in between their legs, and the full turn is a throw over the shoulders, kata-guruma. Do that throw only with a teacher, on mats, with someone who already knows how to fall." }
+tecnicas: [gedan-barai, age-zuki, choku-zuki, shuto-uke, gyaku-zuki, osae-uke]
+bases: [hachiji-dachi, zenkutsu-dachi, kiba-dachi, kokutsu-dachi, kosa-dachi, fudo-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_12Enpi.php"
+  - "https://www.jkf.ne.jp/karate-word/kw-enpi"
+  - "https://andrebertel.blogspot.com/2023/10/enpi-overview.html"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-3-seisan-wanshu-chinto-jitte-jion-kata/"
+videos:
+  - { youtube: "E0U-EIZn7nU", duracao: "3:33", canal: "ShotokanTV", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Enpi devagar, padrão JKA", en: "Enpi, slow, JKA standard" } }
+  - { youtube: "k1l6TTcazSU", duracao: "20:56", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Enpi explicado passo a passo", en: "Enpi explained step by step" } }

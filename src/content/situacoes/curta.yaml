@@ -1,0 +1,6 @@
+nome: { pt: "Distância curta", en: "Close distance" }
+japones: { romaji: "Chikama", kanji: 近間 }
+categoria: distancia
+ordem: 3
+papeis: { neutro: { vantagem: 5 } }
+descricao: { pt: "Já dá para acertar sem passo. Aqui valem socos curtos, cotovelos, joelhos e chutes baixos; é a casa do Goju-ryu e do Kyokushin.", en: "You can hit without stepping. Short punches, elbows, knees and low kicks rule here; it is home for Goju-ryu and Kyokushin." }

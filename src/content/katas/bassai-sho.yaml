@@ -1,0 +1,24 @@
+nome: "Bassai Sho"
+kanji: "抜塞小"
+estilo: shotokan
+significado: { pt: "Tomar a fortaleza, versão pequena", en: "To storm the fortress, small version" }
+ordem: 17
+nivel: 3
+movimentos: 27
+apelidos: ["Passai Sho"]
+descricao: { pt: "Mais curto e mais contido que o Bassai Dai, com mãos abertas onde o outro usa punhos. Boa parte dele é lida como defesa contra o bastão: receber, agarrar e virar. Há também varridas com o pé junto da defesa e um final lento em neko-ashi-dachi, a base do gato.", en: "Shorter and more contained than Bassai Dai, with open hands where the other uses fists. Much of it is read as defense against a staff: receive, grab and turn. There are also foot sweeps together with the block and a slow ending in neko-ashi-dachi, the cat stance." }
+origem: { pt: "Deve ter sido criado por Anko Itosu como par do Passai mais antigo, o Bassai Dai. Sho quer dizer pequeno.", en: "It was probably created by Anko Itosu as a partner to the older Passai, Bassai Dai. Sho means small." }
+observe:
+  - { pt: "As duas mãos trabalham juntas, como se segurassem um bastão", en: "Both hands work together, as if holding a staff" }
+  - { pt: "A varrida com o pé e a defesa acontecem no mesmo tempo", en: "The foot sweep and the block happen at the same time" }
+  - { pt: "Os dois últimos movimentos são lentos, com o peso na perna de trás", en: "The last two moves are slow, with the weight on the back leg" }
+bunkai: { pt: "As mãos abertas recebem o bastão que vem no rosto, agarram e viram. Os mesmos gestos também servem sem bastão nenhum, para segurar e travar o braço do adversário. Na varrida, o pé tira a base dele junto com a defesa. Em dupla, trave a junta devagar e pare quando ele bater.", en: "The open hands receive a staff coming at the face, grab it and turn it. The same gestures also work with no staff at all, to hold and lock the opponent’s arm. On the sweep, the foot takes their base away together with the block. With a partner, lock the joint slowly and stop when they tap." }
+tecnicas: [haito-uchi, choku-zuki, manji-uke, shuto-uke, yoko-geri-kekomi, kakiwake-uke, ura-zuki, yori-ashi, soto-uke, ashi-barai, tettsui-uchi, oi-zuki, yoko-geri-keage, morote-zuki, gedan-barai]
+bases: [heisoku-dachi, kiba-dachi, kokutsu-dachi, zenkutsu-dachi, neko-ashi-dachi, kosa-dachi, tsuru-ashi-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_18BassaiSho.php"
+  - "https://andrebertel.blogspot.com/2021/11/bassai-sho.html"
+videos:
+  - { youtube: "dfOsazAneOM", duracao: "2:10", canal: "Shotokan Karate Page", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Bassai Sho na final do campeonato japonês da JKA", en: "Bassai Sho in the JKA All Japan final" } }
+  - { youtube: "tns3SS4GVro", duracao: "0:59", canal: "iZafod", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Bassai Sho por Ohta sensei", en: "Bassai Sho by Ohta sensei" } }

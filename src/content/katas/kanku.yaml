@@ -1,0 +1,24 @@
+nome: "Kanku"
+kanji: "観空"
+estilo: kyokushin
+significado: { pt: "Olhar para o céu", en: "To look at the sky" }
+ordem: 18
+nivel: 3
+movimentos: 60
+apelidos: ["Kanku Dai", "Kushanku"]
+descricao: { pt: "Kata longo que começa com as mãos formando uma janela acima da cabeça, por onde se olha o céu. Esse gesto é a origem do emblema do Kyokushin. Depois ele percorre bases, chutes, um salto, uma descida ao chão e a mesma sequência em quatro direções.", en: "A long kata that begins with the hands forming a window above the head, through which you look at the sky. That gesture is the source of the Kyokushin emblem. Then it runs through stances, kicks, a jump, a drop to the floor and the same sequence in four directions." }
+origem: { pt: "Vem do Kushanku, nome de um enviado chinês a Okinawa, que Gichin Funakoshi rebatizou. Oyama o trouxe do seu treino de Shotokan, onde ele se chama Kanku Dai, e mudou alguns movimentos. A contagem de 60 é a de um guia da linha Hollander.", en: "It comes from Kushanku, named after a Chinese envoy to Okinawa, which Gichin Funakoshi renamed. Oyama brought it from his Shotokan training, where it is called Kanku Dai, and changed some moves. The count of 60 comes from a guide in the Hollander line." }
+observe:
+  - { pt: "Na abertura, suba os braços devagar e só então olhe pela janela das mãos", en: "At the opening, raise the arms slowly and only then look through the window" }
+  - { pt: "Na descida ao chão, apoie as palmas e continue olhando para a frente", en: "On the drop, rest on your palms and keep looking ahead" }
+  - { pt: "A sequência das quatro direções tem que sair igual nas quatro", en: "The four-direction sequence has to look the same all four times" }
+equivalentes: [kanku-dai]
+tecnicas: [shuto-uchi, shuto-uke, uchi-uke, gyaku-zuki, oi-zuki, osae-uke, nukite, age-uke, mae-geri, yoko-geri-kekomi, uraken-uchi, hiji-ate, mikazuki-geri, gedan-barai, kake-uke]
+bases: [hachiji-dachi, kokutsu-dachi, sanchin-dachi, zenkutsu-dachi, musubi-dachi, shiko-dachi, kiba-dachi, kosa-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/kanku.html"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "T2cWI4uYl_o", duracao: "2:36", canal: "prokyokushin", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Kanku na linha Kyokushin-kan, por Kotaro Yamashita", en: "Kanku, Kyokushin-kan line, by Kotaro Yamashita" } }

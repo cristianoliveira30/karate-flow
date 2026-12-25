@@ -1,0 +1,45 @@
+nome: Mawashi-geri
+kanji: 回し蹴り
+traducao: { pt: "Chute circular", en: "Roundhouse kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: [Round kick]
+superficie: { pt: "Haisoku (peito do pé) ou chusoku (parte da frente da sola); a canela, no contato total", en: "Haisoku (instep) or chusoku (ball of the foot); the shin, in full contact" }
+descricao: { pt: "O joelho sobe pelo lado, o quadril vira e o pé chega em curva na costela ou na cabeça. Contorna a guarda que protege bem a linha reta.", en: "The knee rises at the side, the hips turn over and the foot curves into the ribs or the head. It goes around a guard that covers the straight line well." }
+bases: [kumite-dachi, zenkutsu-dachi]
+transicoes:
+  - { id: mawashi-geri-jodan, de: guarda-aberta/ataque, para: null, alvo: jodan, exige: [apos-finta] }
+  - { id: mawashi-geri-angulo, de: lateral/ataque, para: null, alvo: chudan }
+  - { id: mawashi-geri-pressao, de: media/neutro, para: pressao/ataque, alvo: chudan, exige: [quadril-girado] }
+  - { id: mawashi-geri-apos-varrida, de: desequilibrado/ataque, para: null, alvo: jodan }
+  - id: mawashi-geri-do-chao
+    de: caido/defesa
+    para: media/neutro
+    alvo: chudan
+    estilos: [shotokan]
+    passos:
+      - texto: { pt: "No chão, vire de lado para ele, com as duas mãos e o joelho de baixo apoiados", en: "On the floor, turn on your side toward them, both hands and the lower knee supporting you" }
+        detalhe: { pt: "O kata Unsu, do Shotokan, treina isso: os dois mawashi-geri dele são feitos deitado", en: "The Shotokan kata Unsu trains this: its two mawashi-geri are done lying down" }
+      - texto: { pt: "Suba o joelho de cima e chute em arco quando ele se aproximar", en: "Raise the upper knee and kick in an arc as they come close" }
+      - texto: { pt: "Use o instante em que ele recua para levantar, com a guarda pronta", en: "Use the instant they back off to stand up, guard ready" }
+        erro: { pt: "Ficar olhando o resultado do chute, ainda sentado", en: "Staying seated to watch what the kick did" }
+passos:
+  - texto: { pt: "Suba o joelho dobrado pelo lado do corpo, com o calcanhar junto da coxa", en: "Lift the bent knee at the side of the body, heel close to the thigh" }
+  - texto: { pt: "Gire o pé de apoio até o calcanhar apontar para ele e vire o quadril junto", en: "Pivot the supporting foot until the heel points at them, and turn the hips with it" }
+    erro: { pt: "Chutar com o pé de apoio parado: o quadril trava e quem paga é o joelho", en: "Kicking with the supporting foot stuck: the hips lock and the knee pays for it" }
+  - texto: { pt: "Quando o joelho apontar para o alvo, estenda a perna em curva", en: "When the knee points at the target, extend the leg in a curve" }
+    detalhe: { pt: "É o joelho que mira. A mesma subida serve para costela e cabeça, e ele não sabe qual vem", en: "The knee does the aiming. The same lift serves ribs and head, so they can’t tell which is coming" }
+  - texto: { pt: "Recolha a perna dobrada e pise com a guarda alta", en: "Pull the leg back bent and step down with the guard up" }
+    erro: { pt: "Deixar a perna cair na frente dele, de lado e sem mãos", en: "Letting the leg drop in front of them, side on and with no hands up" }
+nos_estilos:
+  shotokan: { pt: "Joelho bem alto e retorno rápido: no kumite, o chute para com controle no alvo. Acertar jodan vale 3 pontos na WKF.", en: "High knee and fast return: in kumite the kick stops on the target with control. Landing jodan is worth 3 points in WKF." }
+  kyokushin: { pt: "A perna atravessa o alvo com contato total, muitas vezes com a canela, e a cabeça é alvo liberado para chutes.", en: "The leg drives through the target with full contact, often with the shin, and the head is a legal target for kicks." }
+vitais: [coxa, costelas-flutuantes, tempora]
+tradicional: { pt: "Na cabeça ele é raro em defesa pessoal: longe do chão, você perde equilíbrio, demora mais e entrega a perna. Baixe para a coxa, ou para a costela se houver espaço. O chute alto continua no treino porque forja quadril, força e controle.", en: "To the head it is rare in self-defense: far from the ground you lose balance, take longer and give them your leg. Bring it down to the thigh, or the ribs if there is room. The high kick stays in training because it forges hips, strength and control." }
+contras: [morote-uke, soto-uke, uchi-uke, tai-sabaki]
+encadeia: [gyaku-zuki, ushiro-geri, ushiro-mawashi-geri, ura-mawashi-geri]
+videos:
+  - { youtube: PxwDBJvHBNU, duracao: "9:51", canal: "Jayme Sandall Karate Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Videoaula de mawashi-geri no Shotokan", en: "Shotokan mawashi-geri lesson" } }
+  - { youtube: 9s1SamWOqJc, duracao: "17:23", canal: "Karate Dojo waKu", idioma: en, titulo: { pt: "Tutorial completo do chute circular", en: "Full roundhouse kick tutorial" } }
+  - { youtube: BhQYNWbUdPY, duracao: "8:06", canal: "Samurai Life l Israel Leão  | Kyokushin Karate", idioma: pt, estilo: kyokushin, foco: defesa, titulo: { pt: "Como defender chutes na cabeça", en: "How to defend kicks to the head" } }

@@ -1,0 +1,42 @@
+nome: Ushiro mawashi-geri
+kanji: 後ろ回し蹴り
+traducao: { pt: "Chute circular girando de costas", en: "Spinning hook kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 3
+apelidos: [Ushiro ura mawashi-geri, Chute giratório, Spinning heel kick]
+superficie: { pt: "Kakato (calcanhar) ou a sola, quando o controle é obrigatório", en: "Kakato (heel), or the sole when control is required" }
+descricao: { pt: "Você gira de costas e o calcanhar chega à cabeça depois de quase uma volta inteira. Tem muita força, mas por um instante você não vê o adversário.", en: "You spin through your back and the heel reaches the head after almost a full turn. It carries great force, but for an instant you can’t see the opponent." }
+bases: [kumite-dachi]
+transicoes:
+  - { id: ushiro-mawashi-geri-emenda, de: ataque-neutralizado/defesa, para: null, alvo: jodan, exige: [quadril-girado] }
+  - { id: ushiro-mawashi-geri-recuo, de: pressao/ataque, para: null, alvo: jodan, exige: [ele-recua] }
+  - { id: ushiro-mawashi-geri-costas, de: costas/defesa, para: media/neutro, alvo: jodan }
+  - id: ushiro-mawashi-geri-no-vazio
+    de: media/neutro
+    para: costas/defesa
+    alvo: jodan
+    passos:
+      - texto: { pt: "Você gira sem preparar: ele vê o ombro virar e dá um passo para trás", en: "You spin with no setup: they see the shoulder turn and take a step back" }
+      - texto: { pt: "O pé passa no vazio e o giro continua, deixando você de costas", en: "The foot meets nothing and the spin carries on, leaving your back to them" }
+        detalhe: { pt: "É o risco deste chute. Prepare com soco ou mawashi-geri para ele estar parado quando o calcanhar chegar", en: "This is the risk of the kick. Set it up with a punch or mawashi-geri so they are still there when the heel arrives" }
+      - texto: { pt: "Se passou do alvo, não pare: complete a volta, saia da distância e refaça a guarda", en: "If you went past the target, don’t stop: finish the turn, get out of range and rebuild your guard" }
+        erro: { pt: "Pisar e ficar de costas procurando onde ele está", en: "Landing and staying turned away while looking for them" }
+passos:
+  - texto: { pt: "Pise com o pé da frente um pouco cruzado e vire o ombro, sem inclinar o corpo", en: "Step the front foot slightly across and turn the shoulder, without tilting the body" }
+  - texto: { pt: "Vire a cabeça primeiro e olhe para ele por cima do ombro", en: "Turn the head first and look at them over your shoulder" }
+    erro: { pt: "Chutar antes de enxergar: além de errar, você acerta quem não devia", en: "Kicking before you can see: you miss, or hit someone you shouldn’t" }
+  - texto: { pt: "Solte a perna de trás em arco, com o calcanhar na frente, passando pela altura da cabeça", en: "Release the back leg in an arc, heel leading, through head height" }
+    detalhe: { pt: "O giro é que dá a força; a perna só acompanha e estende no fim", en: "The spin makes the power; the leg just follows and extends at the end" }
+  - texto: { pt: "Dobre o joelho depois do alvo e pise de frente para ele, com a guarda alta", en: "Bend the knee after the target and land facing them, guard high" }
+    detalhe: { pt: "Treine primeiro no aparador. Com parceiro, só com controle e altura combinada", en: "Practice on a pad first. With a partner, only with control and an agreed height" }
+nos_estilos:
+  shotokan: { pt: "No kumite, aparece quase sempre emendado em um mawashi-geri que passou do alvo, e precisa parar com controle.", en: "In kumite it is mostly chained from a mawashi-geri that went past its target, and it has to stop with control." }
+  kyokushin: { pt: "É técnica de nocaute, com o calcanhar, e entra no treino regular dos graduados.", en: "It is a knockout technique, done with the heel, and part of senior students’ regular training." }
+vitais: [tempora, queixo]
+tradicional: { pt: "Dar as costas, tirar um pé do chão e chutar alto são três riscos de uma vez: em defesa pessoal, não. No dojo ele treina eixo, tempo e coragem. O calcanhar chega com força de nocaute e quase sem freio: com parceiro, devagar e com altura combinada.", en: "Turning your back, lifting a foot and kicking high are three risks at once: in self-defense, no. In the dojo it trains axis, timing and courage. The heel arrives with knockout force and almost no brake: with a partner, go slowly and at an agreed height." }
+contras: [yori-ashi, tai-sabaki, morote-uke]
+encadeia: [gyaku-zuki, mawashi-geri, ushiro-geri]
+videos:
+  - { youtube: CAdgJvEI6Ac, duracao: "5:05", canal: "Round One", idioma: pt, estilo: kyokushin, titulo: { pt: "Sensei Eduardo Tanaka mostra o chute giratório", en: "Sensei Eduardo Tanaka shows the spinning kick" } }
+  - { youtube: TsYDkU9W9BY, duracao: "8:35", canal: "John Gardiner", idioma: en, titulo: { pt: "Aprenda o chute giratório em gancho", en: "Learn the spinning hook kick" } }

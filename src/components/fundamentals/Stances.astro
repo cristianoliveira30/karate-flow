@@ -1,0 +1,59 @@
+---
+import EstiloTag from '../content/EstiloTag.astro';
+import StanceDiagram from '../content/StanceDiagram.astro';
+import SectionHead from './SectionHead.astro';
+import { fill } from '../../i18n/fill';
+import { fu, stanceGroups } from '../../i18n/fundamentals';
+import { tx, type Lang } from '../../i18n/ui';
+import { loadGraph, type Stance } from '../../lib/graph';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+const { bases, base } = await loadGraph();
+const left = bases.filter((b) => !stanceGroups.some((g) => g.ids.includes(b.id)));
+if (left.length) throw new Error(`Stances without a group in fundamentals.ts: ${left.map((b) => b.id).join(', ')}`);
+/** `peso` is the share on the left foot, which is drawn in front. */
+const weight = ({ data: { peso } }: Stance) =>
+  peso === 50 ? f('bases.even') : peso === 0 || peso === 100 ? f('bases.one') : fill(f('bases.split'), { f: peso, b: 100 - peso });
+---
+
+<section class="fu-section" id="bases" aria-labelledby="bases-title">
+  <SectionHead id="bases" n={n} title={f('bases.title')} lead={f('bases.lead')} />
+  {stanceGroups.map((g) => (
+    <>
+      <h3 class="st-g">{tx(g.title, lang)}</h3>
+      <ul class="stances" role="list" data-stagger>
+        {g.ids.map((id) => base.get(id)!).map((b) => (
+          <li class="st">
+            <div class="st-fig"><StanceDiagram base={b} /></div>
+            <div class="st-body">
+              <p class="st-k kanji" lang="ja" aria-hidden="true">{b.data.kanji}</p>
+              <h4 class="display">{b.data.nome}</h4>
+              <p class="st-t">{tx(b.data.traducao, lang)}</p>
+              <p class="st-w">{weight(b)}</p>
+              <p class="st-d muted">{tx(b.data.descricao, lang)}</p>
+              <p class="st-s"><span class="visually-hidden">{f('bases.styles')} </span>{b.data.estilos.map((e) => <EstiloTag estilo={e} />)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+  <p class="fu-note muted">{f('bases.note')}</p>
+</section>
+
+<style>
+  .st-g { font-size: var(--step-1); margin-block: var(--space-5) var(--space-3); }
+  .st h4 { font-size: var(--step-1); }
+  .stances { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: 0 var(--space-5); border-bottom: 1px solid var(--line); }
+  .st { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .st-fig { align-self: start; padding: var(--space-2); border-radius: var(--radius); background: var(--surface); }
+  .st-body { display: flex; flex-direction: column; }
+  .st-k { font-size: var(--step-0); color: var(--muted); }
+  .st-t { font-weight: 600; }
+  .st-w { font-size: var(--step--1); font-variant-numeric: tabular-nums; margin-block: var(--space-1) var(--space-2); }
+  .st-d { font-size: var(--step--1); }
+  .st-s { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: auto; padding-top: var(--space-3); }
+  @media (max-width: 480px) { .st { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-3); } }
+</style>

@@ -1,0 +1,43 @@
+nome: Tettsui-uchi
+kanji: 鉄槌打ち
+traducao: { pt: "Golpe de martelo", en: "Hammer-fist strike" }
+tipo: uchi
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Tetsui-uchi", "Kentsui-uchi", "Martelo"]
+superficie: { pt: "Tettsui: a parte carnuda do punho fechado, do lado do dedo mínimo", en: "Tettsui: the fleshy bottom of the closed fist, on the little-finger side" }
+descricao: { pt: "O punho fechado bate com o lado do dedo mínimo, como quem usa um martelo. Protege a mão, dá para bater forte sem anos de treino e por isso é ótimo na defesa pessoal.", en: "The closed fist hits with the little-finger side, like using a hammer. It protects the hand and lets you hit hard without years of training, which makes it great for self-defense." }
+bases: [zenkutsu-dachi, kiba-dachi, shiko-dachi]
+transicoes:
+  - id: tettsui-uchi-solta
+    de: agarre/defesa
+    para: guarda-aberta/ataque
+    estilos: [shotokan, goju-ryu]
+    passos:
+      - texto: { pt: "Ele segura seu punho: puxe o braço para o corpo, girando o antebraço contra o polegar dele", en: "They hold your wrist: pull the arm to your body, turning the forearm against their thumb" }
+        detalhe: { pt: "O polegar é o ponto fraco da pegada", en: "The thumb is the weak point of the grip" }
+      - texto: { pt: "Recue um pouco o pé da frente junto com a puxada", en: "Draw the front foot back a little as you pull" }
+        erro: { pt: "Puxar só com o braço, sem o corpo", en: "Pulling with the arm alone, without the body" }
+      - texto: { pt: "Suba a mão em círculo e desça o martelo sobre o braço dele", en: "Circle the hand up and drop the hammer on their arm" }
+  - { id: tettsui-uchi-no-chao, de: caido/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu] }
+  - { id: tettsui-uchi-costas, de: costas/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu] }
+  - { id: tettsui-uchi-contra, de: ataque-neutralizado/ataque, para: null, alvo: chudan, exige: [fim-do-ataque] }
+passos:
+  - texto: { pt: "Feche bem a mão e levante o punho, com o cotovelo dobrado", en: "Close the hand tight and raise the fist, elbow bent" }
+  - texto: { pt: "Desça em arco, de cima para baixo ou para o lado, com o braço solto", en: "Swing in an arc, downward or sideways, with a loose arm" }
+    erro: { pt: "Usar só o braço. Desça o quadril junto e o golpe fica muito mais pesado", en: "Using only the arm. Sink the hips with it and the strike gets much heavier" }
+  - texto: { pt: "Aperte o punho no impacto e pare com o cotovelo um pouco dobrado", en: "Squeeze the fist on impact and stop with the elbow slightly bent" }
+    detalhe: { pt: "O punho e o antebraço ficam em linha reta", en: "Fist and forearm stay in a straight line" }
+  - texto: { pt: "Volte para a guarda, de olho nele", en: "Return to guard, eyes on them" }
+nos_estilos:
+  shotokan: { pt: "É o quarto movimento do Heian Shodan: solta o punho agarrado e bate de cima para baixo.", en: "It is the fourth movement of Heian Shodan: it frees a grabbed wrist and strikes downward." }
+  goju-ryu: { pt: "No kata Saifa o martelo desce em um círculo grande, com o corpo inteiro.", en: "In the kata Saifa the hammer drops in a big circle, with the whole body." }
+  kyokushin: { pt: "Descer o martelo na cabeça ou na clavícula é treino de kihon; na luta, o alvo é o tronco.", en: "Dropping the hammer on the head or collarbone is kihon practice; in fighting, the target is the trunk." }
+vitais: [tempora, nariz, clavicula]
+tradicional: { pt: "Aguenta bater em osso sem quebrar a sua mão: clavícula, rosto, o braço que agarra. No Heian Shodan você solta o pulso preso e o martelo desce na mesma hora, com o corpo junto. Com parceiro, desça no ombro, leve, nunca na cabeça.", en: "It can hit bone without breaking your hand: collarbone, face, the arm that grabs. In Heian Shodan you free the held wrist and the hammer drops at once, the body going down with it. With a partner, come down lightly on the shoulder, never the head." }
+contras: [age-uke, juji-uke, nagashi-uke]
+encadeia: [oi-zuki, gyaku-zuki, mae-geri]
+videos:
+  - { youtube: iiayk16mSiY, duracao: "11:20", canal: "Professor Natal", idioma: pt, titulo: { pt: "Tettsui-uchi: o golpe do martelo", en: "Tettsui-uchi: the hammer strike" } }
+  - { youtube: 9pZsinmdxYg, duracao: "11:07", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Aplicações do tettsui-uchi", en: "Applications of tettsui-uchi" } }
+  - { youtube: OVWndHyvxFg, duracao: "5:50", canal: "Karate Dojo waKu", idioma: en, titulo: { pt: "O detalhe que melhora o golpe de martelo", en: "The detail that improves your hammer fist" } }

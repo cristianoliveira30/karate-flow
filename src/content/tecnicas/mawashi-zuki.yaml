@@ -1,0 +1,32 @@
+nome: Mawashi-zuki
+kanji: 回し突き
+traducao: { pt: "Soco circular", en: "Roundhouse punch" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Mawashi-tsuki"]
+superficie: { pt: "Seiken: os nós do indicador e do médio", en: "Seiken: the knuckles of the index and middle fingers" }
+descricao: { pt: "Soco em meia-lua que contorna a guarda e entra pelo lado, com a palma para baixo no fim. O cotovelo fica mais aberto que no kagi-zuki, por isso alcança um pouco mais longe.", en: "A half-circle punch that goes around the guard and comes in from the side, palm down at the end. The elbow is more open than in kagi-zuki, so it reaches a little farther." }
+bases: [zenkutsu-dachi, kumite-dachi]
+transicoes:
+  - { id: mawashi-zuki-por-fora, de: curta/neutro, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [apos-finta] }
+  - { id: mawashi-zuki-angulo, de: lateral/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu] }
+  - { id: mawashi-zuki-corpo, de: curta/neutro, para: null, alvo: chudan, exige: [quadril-girado] }
+  - { id: mawashi-zuki-abre, de: pressao/ataque, para: guarda-aberta/ataque, alvo: chudan }
+passos:
+  - texto: { pt: "Saia da guarda com o cotovelo baixo, sem armar o braço para trás", en: "Leave the guard with the elbow low, without winding the arm back" }
+    erro: { pt: "Abrir o braço como um remo: é lento, e o rosto fica à mostra", en: "Swinging the arm wide like an oar: it is slow and leaves your face open" }
+  - texto: { pt: "Desenhe a curva por fora da guarda dele, subindo o cotovelo só no fim", en: "Draw the curve outside their guard, raising the elbow only at the end" }
+  - texto: { pt: "Gire o quadril e o pé de trás e acerte com a palma para baixo", en: "Turn the hips and the back foot and hit with the palm down" }
+    detalhe: { pt: "O alvo é a têmpora ou as costelas; no treino em dupla, pare antes da têmpora", en: "The target is the temple or the ribs; with a partner, stop short of the temple" }
+  - texto: { pt: "Freie o golpe no alvo e volte para a guarda", en: "Stop the punch at the target and return to guard" }
+    erro: { pt: "Deixar o soco passar: você gira demais e dá as costas", en: "Letting the punch swing past: you over-rotate and show your back" }
+nos_estilos:
+  kyokushin: { pt: "Na luta a curva vai para as costelas, porque soco na cabeça é falta.", en: "In fighting the curve goes to the ribs, because punching the head is a foul." }
+vitais: [tempora, queixo, costelas-flutuantes]
+tradicional: { pt: "Contorna a guarda até a têmpora ou o lado da mandíbula. Sem luva, o osso da cabeça quebra a mão de quem soca: ali a palma ou o martelo são mais seguros. Têmpora de parceiro não se toca.", en: "It goes around the guard to the temple or the side of the jaw. Without gloves, the skull breaks the hand that punches it: there the palm or the hammer fist is safer. Never touch a partner’s temple." }
+contras: [age-uke, soto-uke, tai-sabaki, nagashi-uke]
+encadeia: [gyaku-zuki, shita-zuki, hiza-geri, uraken-uchi]
+videos:
+  - { youtube: kSmbQD3yM60, duracao: "7:34", canal: "Professor Natal", idioma: pt, titulo: { pt: "Mawashi-zuki: o soco circular", en: "Mawashi-zuki: the circular punch" } }
+  - { youtube: TlXaMrQFrTQ, duracao: "5:46", canal: "Oshita Karate", idioma: en, titulo: { pt: "Mawashi-zuki a partir da posição natural", en: "Mawashi-zuki from a natural position" } }

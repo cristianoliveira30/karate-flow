@@ -1,0 +1,24 @@
+nome: "Gekisai Sho"
+kanji: "撃砕小"
+estilo: kyokushin
+significado: { pt: "Atacar e destruir, versão pequena", en: "Attack and destroy, small version" }
+ordem: 13
+nivel: 2
+movimentos: 19
+apelidos: ["撃塞小"]
+descricao: { pt: "Apesar do nome, não é um Gekisai Dai encurtado: a sequência é outra. A marca dele são as três investidas em que as costas do punho e o chute lateral saem juntos, seguidos de um soco.", en: "Despite the name, it is not a shortened Gekisai Dai: the sequence is a different one. Its trademark is the three charges where the backfist and the side kick go out together, followed by a punch." }
+origem: { pt: "Vem dos Gekisai do Goju-ryu, que Chojun Miyagi criou em 1940 para ensinar iniciantes. Aqui ele aparece ligado ao Gekisai Dai Ni pela raiz, e não porque os movimentos sejam iguais.", en: "It comes from the Goju-ryu Gekisai, which Chojun Miyagi created in 1940 to teach beginners. Here it is linked to Gekisai Dai Ni because of the shared root; the moves are not the same." }
+observe:
+  - { pt: "O braço e a perna do mesmo lado não se cruzam no golpe duplo", en: "The arm and leg on the same side do not cross in the double strike" }
+  - { pt: "Recolha a perna inteira antes de pisar", en: "Pull the leg all the way back before you land" }
+equivalentes: [gekisai-dai-ni]
+tecnicas: [uchi-uke, gyaku-zuki, age-uke, gedan-barai, mae-geri, shuto-uke, yoko-geri-kekomi, uraken-uchi, morote-zuki, haito-uchi, nukite, mawashi-uke, teisho-uchi]
+bases: [kokutsu-dachi, zenkutsu-dachi, kiba-dachi, kosa-dachi, neko-ashi-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/gekisai_sho.html"
+  - "https://kyokushin-shiga.org/list06/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "vNknPmOmBJo", duracao: "1:32", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Gekisai Sho completo", en: "Gekisai Sho, full kata" } }
+  - { youtube: "8ptBvdyE34Q", duracao: "1:08", canal: "SHINKYOKUSHIN BRASIL OFICIAL", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Gekisai Sho, Shinkyokushin Brasil", en: "Gekisai Sho, Shinkyokushin Brazil" } }

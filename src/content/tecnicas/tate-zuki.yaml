@@ -1,0 +1,30 @@
+nome: Tate-zuki
+kanji: 縦突き
+traducao: { pt: "Soco com o punho em pé", en: "Vertical fist punch" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Tate-tsuki", "Tate-ken-zuki", "Soco vertical"]
+superficie: { pt: "Seiken com o polegar para cima", en: "Seiken with the thumb on top" }
+descricao: { pt: "O soco direto que para no meio do giro, com o polegar para cima. O cotovelo fica embaixo, protegendo as costelas, e o punho passa por aberturas estreitas na guarda.", en: "A straight punch that stops halfway through the turn, thumb on top. The elbow stays down, covering your ribs, and the fist slips through narrow gaps in the guard." }
+bases: [sanchin-dachi, moto-dachi, kumite-dachi]
+transicoes:
+  - { id: tate-zuki-curta, de: curta/neutro, para: null, alvo: chudan }
+  - { id: tate-zuki-pela-guarda, de: guarda-aberta/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [mao-na-guarda] }
+  - { id: tate-zuki-junto, de: ataque-em-linha/defesa, para: null, alvo: chudan, exige: [deai] }
+  - { id: tate-zuki-rajada, de: curta/neutro, para: pressao/ataque, alvo: chudan }
+  - { id: tate-zuki-emenda, de: ataque-em-linha/ataque, para: null, alvo: chudan, exige: [mao-na-guarda] }
+passos:
+  - texto: { pt: "Comece com o punho perto do corpo e o cotovelo apontando para o chão", en: "Start with the fist near your body and the elbow pointing at the floor" }
+  - texto: { pt: "Mande o punho reto pelo centro", en: "Send the fist straight down the middle" }
+    detalhe: { pt: "Gire só até o polegar ficar em cima", en: "Turn only until the thumb is on top" }
+    erro: { pt: "Bater com os nós de baixo, os mais fracos. Alinhe os dois primeiros com o antebraço", en: "Hitting with the lower knuckles, the weak ones. Line up the first two with the forearm" }
+  - texto: { pt: "Pare com o cotovelo um pouco dobrado e o ombro baixo", en: "Finish with the elbow slightly bent and the shoulder down" }
+  - texto: { pt: "Recolha pelo mesmo caminho, ou solte o próximo com a outra mão", en: "Bring it back along the same path, or release the next one with the other hand" }
+vitais: [nariz, queixo, plexo-solar]
+tradicional: { pt: "Cabe onde o soco inteiro não cabe. Contra quem segura sua roupa, vai reto por dentro dos braços dele, um atrás do outro, enquanto a outra mão controla a pegada. No rosto do parceiro, pare antes.", en: "It fits where a full punch does not. Against someone holding your clothes, it goes straight inside their arms, one after another, while the other hand controls the grip. At a partner’s face, stop short." }
+contras: [osae-uke, uchi-uke, soto-uke]
+encadeia: [hiji-ate, kagi-zuki, gyaku-zuki]
+videos:
+  - { youtube: HWskF_CAtw0, duracao: "4:31", canal: "Karate Cianci", idioma: pt, titulo: { pt: "Tate-zuki explicado", en: "Tate-zuki explained" } }
+  - { youtube: HPWAZ5h410s, duracao: "1:17", canal: "karatestarters", idioma: en, titulo: { pt: "O soco com o punho em pé, passo a passo", en: "The vertical punch, step by step" } }

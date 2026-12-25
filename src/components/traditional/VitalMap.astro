@@ -1,0 +1,175 @@
+---
+// The vital points: a chart of the body whose labels are links to the notes. Without JS every note is on the page;
+// with it (scripts/pages/traditional.ts) one note shows at a time, next to the chart.
+import { loadGraph } from '../../lib/graph';
+import { regions, tk, vitalNotes } from '../../i18n/traditional';
+import { href, tx, type Lang } from '../../i18n/ui';
+import TipoIcon from '../content/TipoIcon.astro';
+import Body from './Body.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = tk(lang);
+const g = await loadGraph();
+
+// neck first, then the head, the torso, the legs
+const order = Object.keys(regions);
+const points = g.vitais
+  .toSorted((a, b) => order.indexOf(a.data.regiao) - order.indexOf(b.data.regiao))
+  .map((v, i) => {
+    const notes = vitalNotes[v.id];
+    if (!notes) throw new Error(`src/i18n/traditional.ts: vitalNotes has no "${v.id}"`);
+    return { ...v.data, ...notes, id: v.id, n: i + 1, techs: g.tecnicas.filter((t) => t.data.vitais.some((r) => r.id === v.id)) };
+  });
+type Placed = (typeof points)[number] & { left: boolean; slot: number };
+
+const GAP = 11; // least distance between two labels, in % of the height: 44 px on the smallest phone
+/** Labels go to the nearer edge, at the height of their point when there is room. */
+function place(view: 'frente' | 'costas'): Placed[] {
+  const here = points.filter((p) => p.vista === view).toSorted((a, b) => a.y - b.y);
+  const sides: Record<'l' | 'r', typeof here> = { l: [], r: [] };
+  for (const p of here) (view === 'costas' || p.x > 50 || (p.x === 50 && sides.r.length <= sides.l.length) ? sides.r : sides.l).push(p);
+  return Object.entries(sides).flatMap(([side, list]) => {
+    const slots = list.map((p) => p.y);
+    slots.forEach((y, i) => (slots[i] = Math.max(y, i ? slots[i - 1] + GAP : 4)));
+    for (let i = slots.length - 1; i >= 0; i--) slots[i] = Math.min(slots[i], i === slots.length - 1 ? 96 : slots[i + 1] - GAP);
+    return list.map((p, i) => ({ ...p, left: side === 'l', slot: slots[i] }));
+  }).sort((a, b) => a.n - b.n);
+}
+const HALF = 170; // half width of a view, room for the labels included; the body itself takes 120 to each side
+const views = [
+  { id: 'frente' as const, label: s('vital.front'), points: place('frente') },
+  { id: 'costas' as const, label: s('vital.back'), points: place('costas') },
+];
+const at = (p: Placed) => [(p.x - 50) * 2.4, p.y * 6];
+const leader = (p: Placed) => {
+  const [x, y] = at(p), edge = p.left ? -HALF + 48 : HALF - 48;
+  return `M${edge} ${p.slot * 6}H${edge + (p.left ? 14 : -14)}L${x} ${y}`;
+};
+const first = points[0].id;
+---
+
+<div class="vm" data-vitals data-view="frente">
+  <div class="vm-chart">
+    <div class="vm-toggle" role="group" aria-label={s('vital.view')}>
+      {views.map((v, i) => <button class="chip" type="button" data-view-set={v.id} aria-pressed={i ? 'false' : 'true'}>{v.label}</button>)}
+    </div>
+    {views.map((v) => (
+      <nav class="vm-view" data-vista={v.id} aria-label={`${s('vital.chart')}: ${v.label}`}>
+        <div class="vm-fig">
+        <Body view={v.id} halfWidth={HALF}>
+          {v.points.map((p) => (
+            <g class:list={['vm-mark', { 'is-on': p.id === first }]} data-mark={p.id}>
+              <path d={leader(p)} />
+              <circle class="vm-ring" cx={at(p)[0]} cy={at(p)[1]} r="11" />
+              <circle class="vm-dot" cx={at(p)[0]} cy={at(p)[1]} r="4" />
+            </g>
+          ))}
+        </Body>
+        {v.points.map((p) => (
+          <a class:list={['vm-label', { 'vm-label--left': p.left }]} href={`#${p.id}`} data-vital={p.id} style={`top:${p.slot}%`} aria-current={p.id === first ? 'true' : undefined}>
+            <b>{p.n}</b><span>{tx(p.nome, lang)}</span>
+          </a>
+        ))}
+        </div>
+        <p class="vm-caption eyebrow" aria-hidden="true">{v.label}</p>
+      </nav>
+    ))}
+  </div>
+
+  <div class="vm-notes" aria-live="polite">
+    {points.map((p) => (
+      <article class:list={['vm-note', { 'is-on': p.id === first }]} id={p.id} data-vista={p.vista}>
+        <p class="eyebrow">{p.n}/{points.length} · {tx(regions[p.regiao], lang)}</p>
+        <h3 tabindex="-1">{tx(p.nome, lang)}</h3>
+        {p.japones && <p class="vm-jp"><span class="kanji" lang="ja">{p.japones.kanji}</span> <span lang="ja-Latn">{p.japones.romaji}</span></p>}
+        <h4>{s('vital.why')}</h4>
+        <p>{tx(p.descricao, lang)}</p>
+        <h4>{s('vital.protect')}</h4>
+        <p>{tx(p.protect, lang)}</p>
+        <h4>{s('vital.rules')}</h4>
+        <p class="muted">{tx(p.rules, lang)}</p>
+        {p.techs.length > 0 && (
+          <>
+            <h4>{s('vital.tech')}</h4>
+            <ul class="vm-techs">
+              {p.techs.map((t) => <li><a href={`${href.technique(lang, t.id)}?modo=tradicional`}><TipoIcon tipo={t.data.tipo} size={18} />{t.data.nome}</a></li>)}
+            </ul>
+          </>
+        )}
+      </article>
+    ))}
+    <div class="vm-step">
+      <button type="button" class="btn" data-vital-step="-1" aria-label={s('vital.prev')}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></button>
+      <button type="button" class="btn" data-vital-step="1">{s('vital.next')}<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .vm { display: grid; gap: var(--space-5); }
+  .vm-chart { display: grid; gap: var(--space-5); align-content: start; }
+  .vm-fig { position: relative; }
+  .vm-view { width: min(100%, 420px); margin-inline: auto; }
+  .vm-toggle, .vm-step { display: none; }
+  .vm-caption { text-align: center; margin-top: var(--space-2); max-width: none; }
+
+  .vm-mark path { fill: none; stroke: var(--muted); stroke-width: 0.9; }
+  .vm-dot { fill: var(--bg); stroke: var(--text); stroke-width: 2; }
+  .vm-ring { fill: none; stroke: none; }
+  :global(.has-js) .vm-mark.is-on path { stroke: var(--text); stroke-width: 2; }
+  :global(.has-js) .vm-mark.is-on .vm-dot { fill: var(--red); stroke: var(--red); r: 5; }
+  :global(.has-js) .vm-mark.is-on .vm-ring { stroke: var(--red); stroke-width: 2.5; }
+
+  .vm-label { position: absolute; right: 0; translate: 0 -50%; display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-size: var(--step--1); font-weight: 600; line-height: 1.15; }
+  .vm-label--left { right: auto; left: 0; flex-direction: row-reverse; text-align: right; }
+  .vm-label b { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--text); background: var(--bg); font: 400 1.05rem/1 var(--font-display); }
+  .vm-label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vm-label:hover b { background: var(--surface-2); }
+  :global(.has-js) .vm-label[aria-current] b { background: var(--text); color: var(--bg); }
+
+  .vm-notes { display: grid; gap: var(--space-5) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .vm-note { border-top: 4px solid var(--text); padding-top: var(--space-3); scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+  .vm-note h3 { font-size: var(--step-2); margin-top: var(--space-2); outline: none; }
+  .vm-note h4 { font: 700 var(--step--1)/1.4 var(--font-body); margin-top: var(--space-3); color: var(--accent-text); }
+  .vm-jp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin-top: var(--space-1); font-weight: 600; }
+  .vm-jp .kanji { white-space: nowrap; font-size: var(--step-2); line-height: 1.2; }
+  .vm-techs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+  .vm-techs a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; font-weight: 600; text-underline-offset: 3px; }
+
+  /* one note at a time */
+  :global(.has-js) .vm-notes { display: block; }
+  :global(.has-js) .vm-note:not(.is-on) { display: none; }
+  :global(.has-js) .vm-note h3 { font-size: var(--step-3); }
+  :global(.has-js) .vm-jp .kanji { font-size: var(--step-4); line-height: 1.1; }
+  :global(.has-js) .vm-step { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+  .vm-step .btn { min-height: 44px; }
+
+  @media (max-width: 1599px) {
+    :global(.has-js) .vm-toggle { display: flex; justify-content: center; gap: var(--space-2); }
+    .vm-toggle .chip { min-height: 40px; padding-inline: 1.2em; border-radius: 0; }
+    :global(.has-js) .vm[data-view='frente'] [data-vista='costas'].vm-view, :global(.has-js) .vm[data-view='costas'] [data-vista='frente'].vm-view { display: none; }
+    :global(.has-js) .vm-caption { display: none; }
+  }
+  @media (min-width: 700px) {
+    .vm-chart { grid-template-columns: 1fr 1fr; }
+    :global(.has-js) .vm { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+    :global(.has-js) .vm-chart { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 1000px) {
+    /* names next to the numbers */
+    .vm-chart { grid-template-columns: repeat(auto-fit, 300px); justify-content: center; gap: 4rem 17rem; }
+    .vm-label { right: -7.6rem; }
+    .vm-label--left { right: auto; left: -7.6rem; }
+    .vm-label span { position: static; width: 7rem; height: auto; clip-path: none; }
+    :global(.has-js) .vm { grid-template-columns: auto minmax(0, 34rem); justify-content: space-between; }
+    :global(.has-js) .vm-chart { grid-template-columns: 400px; padding-inline: 7.6rem; }
+    :global(.has-js) .vm-notes { min-height: 44rem; }
+  }
+  @media (min-width: 1600px) {
+    /* both sides of the body; only the right edge of the back has labels, so its empty left margin tucks in */
+    :global(.has-js) .vm { grid-template-columns: auto minmax(0, 1fr); }
+    :global(.has-js) .vm-chart { grid-template-columns: 380px 320px; gap: 7rem; }
+    :global(.has-js) .vm-view[data-vista='costas'] { width: 380px; margin-left: -60px; }
+  }
+</style>

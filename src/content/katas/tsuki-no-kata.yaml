@@ -1,0 +1,21 @@
+nome: "Tsuki no Kata"
+kanji: "突きの型"
+estilo: kyokushin
+significado: { pt: "Kata dos socos", en: "Punching kata" }
+ordem: 10
+nivel: 2
+movimentos: 20
+descricao: { pt: "Quase tudo aqui é soco: alto, médio, baixo, parado e avançando, em várias bases. Há um único chute. O ponto alto são três socos seguidos num só kiai, já perto do fim.", en: "Almost everything here is a punch: high, middle, low, on the spot and stepping in, from several stances. There is only one kick. The peak is three punches in a row on a single kiai, near the end." }
+origem: { pt: "Criado por Seigo Tada, fundador do Seigokan, um ramo do Goju-ryu. Como chegou ao Kyokushin não está claro: uns falam em Tadashi Nakamura, outros acham que foi o próprio Oyama, que conhecia Tada.", en: "Created by Seigo Tada, founder of Seigokan, a branch of Goju-ryu. How it reached Kyokushin is not clear: some say through Tadashi Nakamura, others think it was Oyama himself, who knew Tada." }
+observe:
+  - { pt: "A força vem do quadril, também nos socos parados", en: "The power comes from the hips, on the standing punches too" }
+  - { pt: "Nos três socos seguidos, um kiai longo cobre todos", en: "On the three punches in a row, one long kiai covers them all" }
+tecnicas: [gedan-barai, gyaku-zuki, uchi-uke, oi-zuki, mae-geri, nukite, mawashi-uke, teisho-uchi]
+bases: [kiba-dachi, sanchin-dachi, zenkutsu-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/tsuki_no_kata.html"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "8MSecDCkYGY", duracao: "1:14", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Tsuki no Kata completo", en: "Tsuki no Kata, full kata" } }

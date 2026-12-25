@@ -1,0 +1,5 @@
+nome: { pt: "Ataque neutralizado", en: "Neutralized attack" }
+categoria: abertura
+ordem: 2
+papeis: { ataque: { vantagem: 7 }, defesa: { vantagem: 3 } }
+descricao: { pt: "O ataque passou ou foi bloqueado, e quem atacou ainda está esticado. É o momento de responder, o go no sen: receber primeiro e bater em seguida, sem pausa.", en: "The attack missed or was blocked, and the attacker is still extended. This is the moment to answer, go no sen: receive first and strike right after, with no pause." }

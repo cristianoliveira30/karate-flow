@@ -1,0 +1,20 @@
+---
+// Static root: picks /pt/ or /en/ on the client (works on any static host).
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Karate Flow</title>
+    <script is:inline>
+      let saved;
+      try { saved = localStorage.getItem('lang'); } catch { /* storage blocked: go by the browser language */ }
+      const pt = (navigator.languages || [navigator.language]).some((l) => l.toLowerCase().startsWith('pt'));
+      location.replace('/' + (saved || (pt ? 'pt' : 'en')) + '/');
+    </script>
+  </head>
+  <body>
+    <a href="/en/">English</a> · <a href="/pt/">Português</a>
+  </body>
+</html>

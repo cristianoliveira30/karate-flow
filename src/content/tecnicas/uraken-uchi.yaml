@@ -1,0 +1,35 @@
+nome: Uraken-uchi
+kanji: 裏拳打ち
+traducao: { pt: "Golpe com as costas do punho", en: "Back-fist strike" }
+tipo: uchi
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Uraken"]
+superficie: { pt: "Uraken: as costas dos nós do indicador e do médio", en: "Uraken: the back of the index and middle knuckles" }
+descricao: { pt: "O cotovelo aponta para o alvo e o antebraço estala como um chicote, batendo com as costas dos nós. É rápido e difícil de ver, bom para pegar o lado do rosto ou fazer a guarda subir.", en: "The elbow points at the target and the forearm snaps like a whip, hitting with the back of the knuckles. It is fast and hard to see, good for the side of the face or for making the guard go up." }
+bases: [kiba-dachi, kumite-dachi, kosa-dachi]
+transicoes:
+  - { id: uraken-uchi-finta, de: media/neutro, para: guarda-aberta/ataque, alvo: jodan }
+  - { id: uraken-uchi-angulo, de: lateral/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu] }
+  - { id: uraken-uchi-puxando, de: agarre/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [hikite] }
+  - { id: uraken-uchi-costela, de: curta/neutro, para: null, alvo: chudan, estilos: [kyokushin] }
+passos:
+  - texto: { pt: "Levante o cotovelo na direção do alvo, com o punho perto do outro ombro", en: "Raise the elbow toward the target, fist near the opposite shoulder" }
+    detalhe: { pt: "Quem mira é o cotovelo: se ele aponta errado, o punho erra", en: "The elbow does the aiming: if it points wrong, the fist misses" }
+  - texto: { pt: "Solte o antebraço em arco, com o punho relaxado", en: "Release the forearm in an arc, with a relaxed fist" }
+    erro: { pt: "Travar o braço todo: vira um empurrão lento", en: "Stiffening the whole arm: it becomes a slow push" }
+  - texto: { pt: "Acerte com as costas dos dois primeiros nós", en: "Hit with the back of the first two knuckles" }
+    erro: { pt: "Bater com as costas da mão, onde os ossos são finos", en: "Hitting with the back of the hand, where the bones are thin" }
+  - texto: { pt: "Traga o punho de volta tão rápido quanto foi", en: "Bring the fist back as fast as it went" }
+nos_estilos:
+  shotokan: { pt: "No Heian Sandan sai de cima para baixo, em kiba-dachi; no Heian Yondan vai para o lado, junto com um yoko-geri.", en: "In Heian Sandan it drops from above, in kiba-dachi; in Heian Yondan it goes sideways, together with a yoko-geri." }
+  goju-ryu: { pt: "No Gekisai Dai Ichi vem logo depois da cotovelada: o braço já dobrado só precisa abrir.", en: "In Gekisai Dai Ichi it follows the elbow strike: the arm is already bent and only has to open." }
+  kyokushin: { pt: "O kihon tem várias direções. A que serve na luta é o hizo-uchi, no lado do tronco: hizo é o baço.", en: "Kihon has it in several directions. The one that works in fighting is hizo-uchi, to the side of the body: hizo is the spleen." }
+vitais: [nariz, tempora, costelas-flutuantes]
+tradicional: { pt: "De perto, com a outra mão segurando ou baixando o braço dele, estala no nariz ou na têmpora. Muitas vezes sai do cotovelo que acabou de bater, como no Gekisai. Abre caminho mais do que derruba: não pare nele. Com parceiro, pare antes do rosto.", en: "Up close, with the other hand holding or pressing their arm, it snaps to the nose or temple. It often comes off the elbow that has just struck, as in Gekisai. It opens the way more than it drops anyone: do not stop there. With a partner, stop short of the face." }
+contras: [age-uke, uchi-uke, nagashi-uke, soto-uke]
+encadeia: [gyaku-zuki, yoko-geri-keage, mawashi-geri]
+videos:
+  - { youtube: ZSW02cMN2Ac, duracao: "7:15", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Uraken-uchi no exame da faixa vermelha para a laranja", en: "Uraken-uchi for the red to orange belt test" } }
+  - { youtube: VtpMsA3d3Ic, duracao: "12:10", canal: "Karatê Gabriche", idioma: pt, estilo: shotokan, titulo: { pt: "O uraken na defesa pessoal e na competição", en: "Uraken in self-defense and competition" } }
+  - { youtube: sHyfuXHtpyQ, duracao: "0:56", canal: "Kyokushin Philly", idioma: en, estilo: kyokushin, titulo: { pt: "Uraken mawashi-uchi no Kyokushin", en: "Uraken mawashi-uchi in Kyokushin" } }

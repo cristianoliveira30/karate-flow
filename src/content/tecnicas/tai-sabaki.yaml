@@ -1,0 +1,55 @@
+nome: Tai-sabaki
+kanji: 体捌き
+traducao: { pt: "Esquiva com o corpo", en: "Body shifting" }
+tipo: sabaki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Esquiva", "Saída lateral"]
+descricao: { pt: "Em vez de parar o golpe, você tira o corpo da linha dele, girando ou saindo na diagonal. Se der certo, o adversário acerta o vazio e você já está ao lado, pronto para bater.", en: "Instead of stopping the strike, you take your body off its line by turning or stepping diagonally. Done right, the opponent hits air and you are already beside them, ready to strike." }
+bases: [kumite-dachi, neko-ashi-dachi, shiko-dachi]
+transicoes:
+  - { id: tai-sabaki-sai-da-linha, de: ataque-em-linha/defesa, para: lateral/ataque, exige: [deai] }
+  - id: tai-sabaki-nas-costas
+    de: ataque-em-linha/defesa
+    para: costas/ataque
+    estilos: [shotokan, goju-ryu]
+    exige: [troca-de-apoio]
+    passos:
+      - texto: { pt: "Quando ele se lançar, avance na diagonal, por fora do braço da frente", en: "When they launch, step forward on the diagonal, outside the lead arm" }
+      - texto: { pt: "Gire sobre o pé que avançou até olhar para o ombro de trás dele", en: "Pivot on that foot until you face the back of their shoulder" }
+      - texto: { pt: "Encoste a mão no ombro ou no cotovelo para ele não se virar", en: "Touch the shoulder or elbow so they can’t turn" }
+        detalhe: { pt: "Golpe nas costas ou na nuca só com controle total. No Kyokushin de competição, atacar pelas costas é falta", en: "Strikes to the back or the back of the head only with full control. In Kyokushin competition, attacking from behind is a foul" }
+  - id: tai-sabaki-de-frente-de-novo
+    de: costas/defesa
+    para: ataque-em-linha/defesa
+    passos:
+      - texto: { pt: "Dê um passo para a frente e gire sobre os dois pés", en: "Take one step forward and turn on both feet" }
+      - texto: { pt: "Vire a cabeça primeiro, com um braço protegendo o rosto", en: "Turn your head first, one arm guarding the face" }
+      - texto: { pt: "Você está de frente, mas ele já vem: defenda ou saia para o lado", en: "You are facing them, but they are already coming: block or step aside" }
+  - { id: tai-sabaki-realinha, de: lateral/defesa, para: media/neutro }
+  - id: tai-sabaki-rola-e-levanta
+    de: caido/defesa
+    para: longa/neutro
+    passos:
+      - texto: { pt: "Caiu: role para longe dele, com os braços protegendo a cabeça", en: "You are down: roll away from them, arms guarding your head" }
+      - texto: { pt: "Apoie uma mão e o pé oposto no chão e tire o quadril dali", en: "Post one hand and the opposite foot and move your hips away" }
+      - texto: { pt: "Levante para trás, olhando para ele", en: "Stand up moving backward, eyes on them" }
+        erro: { pt: "Levantar para a frente, de cabeça baixa: você sobe para dentro do golpe", en: "Getting up forward with your head down: you rise into the strike" }
+passos:
+  - texto: { pt: "Olhe o tronco inteiro dele e espere até ele se comprometer com o golpe", en: "Watch their whole torso and wait until they commit to the strike" }
+    erro: { pt: "Sair cedo demais: ele corrige a mira", en: "Moving too early: they correct their aim" }
+  - texto: { pt: "Deslize um pé para o lado ou na diagonal, sem cruzar as pernas", en: "Slide one foot sideways or diagonally, without crossing your legs" }
+  - texto: { pt: "Gire o quadril junto, deixando o golpe passar rente ao peito", en: "Turn the hips with it, letting the strike pass close to your chest" }
+    detalhe: { pt: "Uma mão acompanha o braço dele, por segurança", en: "One hand follows their arm, for safety" }
+  - texto: { pt: "Pare ao alcance do contra-ataque, com o seu centro apontado para ele", en: "Stop within reach for the counter, your center pointing at them" }
+nos_estilos:
+  shotokan: { pt: "Muito treinado no jiyu ippon kumite, a luta de um ataque combinado: sair no ângulo e voltar com gyaku-zuki antes que ele se refaça.", en: "Trained a lot in jiyu ippon kumite, sparring with one agreed attack: step out at an angle and return with gyaku-zuki before they recover." }
+  goju-ryu: { pt: "A defesa já vem com passo em curva ou a 45 graus, em shiko-dachi ou neko-ashi-dachi, e termina com a mão no braço dele.", en: "The block already comes with a curved or 45-degree step, in shiko-dachi or neko-ashi-dachi, and ends with a hand on their arm." }
+  kyokushin: { pt: "Na luta o ângulo é pequeno: um passo para o lado depois dos socos, para chutar a perna sem ficar na frente.", en: "In fighting the angle is small: a step to the side after the punches, to kick the leg without standing in front." }
+tradicional: { pt: "Contra alguém mais forte, ou mais de um, não se disputa força: sai-se da frente. Pare do lado de fora do braço dele, longe da outra mão, e dali bata, derrube ou vá embora. Ir embora também é técnica.", en: "Against someone stronger, or more than one, you do not trade strength: you get out of the way. Stop on the outside of their arm, away from the other hand, and from there strike, take them down or leave. Leaving is a technique too." }
+contras: [mawashi-geri, ushiro-mawashi-geri]
+encadeia: [gyaku-zuki, mawashi-geri, ashi-barai]
+videos:
+  - { youtube: "7wuu7ck2_NU", duracao: "16:05", canal: "Jayme Sandall Karate Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Tai-sabaki com Jayme Sandall", en: "Tai-sabaki with Jayme Sandall" } }
+  - { youtube: "-KPa53MbEco", duracao: "26:11", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Treino de tai-sabaki", en: "Tai-sabaki training" } }
+  - { youtube: "2CSRZvbkxAI", duracao: "1:59", canal: "Saikou Karate", idioma: en, titulo: { pt: "Ângulos no karatê de contato", en: "Angles in full contact karate" } }
