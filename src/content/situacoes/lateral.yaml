@@ -1,0 +1,5 @@
+nome: { pt: "Fora da linha", en: "Off the line" }
+categoria: abertura
+ordem: 3
+papeis: { ataque: { vantagem: 8 }, defesa: { vantagem: 2 } }
+descricao: { pt: "Você saiu para o lado e está no ângulo do adversário, que ainda aponta para onde você estava. Ele precisa girar antes de responder.", en: "You stepped to the side and stand at an angle to the opponent, who still points at where you were. They must turn before answering." }

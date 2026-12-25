@@ -1,0 +1,19 @@
+---
+// Single-choice style chips; the page's script reads [data-f-estilo] ("" = all).
+import EstiloTag from '../content/EstiloTag.astro';
+import { pg } from '../../i18n/pages';
+import type { Lang } from '../../i18n/ui';
+import type { Estilo } from '../../lib/graph';
+
+interface Props { lang: Lang; options: readonly Estilo[] }
+const { lang, options } = Astro.props;
+const p = pg(lang);
+---
+
+<fieldset class="f-group">
+  <legend>{p('style')}</legend>
+  <div class="f-chips">
+    <button class="chip" type="button" aria-pressed="true" data-f-estilo="">{p('style.all')}</button>
+    {options.map((e) => <button class="chip" type="button" aria-pressed="false" data-f-estilo={e}><EstiloTag estilo={e} /></button>)}
+  </div>
+</fieldset>

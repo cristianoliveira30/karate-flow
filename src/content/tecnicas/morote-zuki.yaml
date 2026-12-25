@@ -1,0 +1,33 @@
+nome: Morote-zuki
+kanji: 諸手突き
+traducao: { pt: "Soco com as duas mãos", en: "Double-fist punch" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Morote-tsuki", "Heiko-zuki (punhos paralelos)", "Awase-zuki (um punho alto e um baixo)"]
+superficie: { pt: "Seiken das duas mãos", en: "Seiken of both hands" }
+descricao: { pt: "Os dois punhos saem ao mesmo tempo. O quadril gira pouco, então cada soco é mais fraco que um gyaku-zuki, mas é difícil defender dois alvos de uma vez.", en: "Both fists leave at once. The hips barely turn, so each punch is weaker than a gyaku-zuki, but two targets are hard to defend at the same time." }
+bases: [kiba-dachi, zenkutsu-dachi, sanchin-dachi]
+transicoes:
+  - { id: morote-zuki-abertura, de: guarda-aberta/ataque, para: null, alvo: chudan }
+  - { id: morote-zuki-pressao, de: media/neutro, para: pressao/ataque, alvo: chudan }
+  - { id: morote-zuki-contra, de: ataque-neutralizado/ataque, para: null, alvo: chudan, exige: [fim-do-ataque] }
+  - { id: morote-zuki-derruba-base, de: curta/neutro, para: desequilibrado/ataque, alvo: chudan }
+passos:
+  - texto: { pt: "Traga os dois punhos para os lados do corpo, cotovelos fechados", en: "Bring both fists to your sides, elbows in" }
+  - texto: { pt: "Avance o corpo inteiro, com as costas retas", en: "Move the whole body forward, back straight" }
+    detalhe: { pt: "Sem giro de quadril, a força vem do passo e da perna de trás", en: "Without hip rotation, the power comes from the step and the back leg" }
+  - texto: { pt: "Solte os dois punhos juntos", en: "Release both fists together" }
+    erro: { pt: "Um punho chegar antes do outro: vira só um soco fraco e uma guarda aberta", en: "One fist arriving before the other: it becomes a weak punch and an open guard" }
+  - texto: { pt: "Puxe as duas mãos de volta na hora, porque o rosto ficou sem proteção", en: "Pull both hands back at once, because your face is unprotected" }
+nos_estilos:
+  shotokan: { pt: "No Tekki Shodan, um punho vai reto para o lado e o outro acompanha em gancho.", en: "In Tekki Shodan, one fist goes straight to the side while the other follows as a hook." }
+  goju-ryu: { pt: "A forma do fim do Gekisai Dai Ichi é o awase-zuki: um punho alto e outro baixo, o de baixo com a palma para cima.", en: "The form at the end of Gekisai Dai Ichi is awase-zuki: one fist high and one low, the low one palm up." }
+  kyokushin: { pt: "Os punhos saem paralelos, na mesma altura, e o golpe é treinado andando em zenkutsu-dachi.", en: "The fists go out parallel, at the same height, and it is drilled while stepping in zenkutsu-dachi." }
+vitais: [queixo, plexo-solar, costelas-flutuantes]
+tradicional: { pt: "Dois golpes de uma vez, em quem já está perto: um no rosto e outro no tronco, ou os dois nas costelas. As suas mãos saem da guarda juntas, então só depois de tirar os braços dele do caminho.", en: "Two strikes at once, at someone already close: one to the face and one to the trunk, or both to the ribs. Both your hands leave the guard together, so only once their arms are out of the way." }
+contras: [kakiwake-uke, juji-uke, tai-sabaki]
+encadeia: [mae-geri, hiza-geri, gyaku-zuki]
+videos:
+  - { youtube: Bg47C2lE3jk, duracao: "0:51", canal: "SHINKYOKUSHIN BRASIL OFICIAL", idioma: pt, estilo: kyokushin, titulo: { pt: "Morote-zuki andando em zenkutsu-dachi", en: "Morote-zuki stepping in zenkutsu-dachi" } }
+  - { youtube: Knf4sg49vwM, duracao: "3:28", canal: "Karate108", idioma: en, titulo: { pt: "Cinco aplicações do morote-zuki", en: "Five applications of morote-zuki" } }

@@ -1,0 +1,138 @@
+# Bases (dachi). Pés vistos de cima: x para a direita, y para a frente, em larguras de ombro, no centro do pé (um pé = 0,65); ang = ponta do pé, em graus no sentido horário.
+# Pé esquerdo na frente. peso = % no pé esquerdo.
+- id: heisoku-dachi
+  nome: Heisoku-dachi
+  kanji: 閉足立ち
+  traducao: { pt: "Pés juntos", en: "Feet together" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -0.12, y: 0, ang: 0 }, dir: { x: 0.12, y: 0, ang: 0 } }
+  peso: 50
+  descricao: { pt: "Pés unidos e paralelos. Aparece no começo e no fim de alguns katas.", en: "Feet together and parallel. Seen at the start and end of some kata." }
+- id: musubi-dachi
+  nome: Musubi-dachi
+  kanji: 結び立ち
+  traducao: { pt: "Calcanhares unidos", en: "Heels together" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -0.14, y: 0, ang: -30 }, dir: { x: 0.14, y: 0, ang: 30 } }
+  peso: 50
+  descricao: { pt: "Calcanhares juntos e pontas abertas. É a base da saudação (rei).", en: "Heels together, toes open. The stance used to bow (rei)." }
+- id: heiko-dachi
+  nome: Heiko-dachi
+  kanji: 平行立ち
+  traducao: { pt: "Pés paralelos", en: "Parallel stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -0.5, y: 0, ang: 0 }, dir: { x: 0.5, y: 0, ang: 0 } }
+  peso: 50
+  descricao: { pt: "Pés paralelos na largura dos ombros, corpo natural.", en: "Feet parallel at shoulder width, body relaxed." }
+- id: hachiji-dachi
+  nome: Hachiji-dachi
+  kanji: 八字立ち
+  traducao: { pt: "Base natural", en: "Natural stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -0.5, y: 0, ang: -30 }, dir: { x: 0.5, y: 0, ang: 30 } }
+  peso: 50
+  descricao: { pt: "Pés na largura dos ombros, pontas para fora. É a posição de prontidão (yoi).", en: "Feet shoulder-width apart, toes out. The ready position (yoi)." }
+- id: zenkutsu-dachi
+  nome: Zenkutsu-dachi
+  kanji: 前屈立ち
+  traducao: { pt: "Base avançada", en: "Front stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -0.5, y: 2, ang: 5 }, dir: { x: 0.5, y: 0, ang: 30 } }
+  peso: 60
+  descricao: { pt: "Longa e baixa, joelho da frente flexionado e perna de trás estendida. Põe o peso do corpo inteiro atrás do golpe. No Shotokan ela é mais longa e mais baixa.", en: "Long and low, front knee bent and back leg extended. It drives the whole body behind the strike. Shotokan makes it longer and lower." }
+- id: kokutsu-dachi
+  nome: Kokutsu-dachi
+  kanji: 後屈立ち
+  traducao: { pt: "Base recuada", en: "Back stance" }
+  estilos: [shotokan, kyokushin]
+  pes: { esq: { x: 0, y: 2, ang: 0 }, dir: { x: 0.33, y: 0, ang: 85 } }
+  peso: 30
+  descricao: { pt: "Peso na perna de trás, calcanhares na mesma linha e pés em ângulo reto. Boa para defender e deixar a perna da frente livre para chutar.", en: "Weight on the back leg, heels on one line and feet at a right angle. Good for defending while the front leg stays free to kick." }
+- id: kiba-dachi
+  nome: Kiba-dachi
+  kanji: 騎馬立ち
+  traducao: { pt: "Base do cavaleiro", en: "Horse stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -1, y: 0, ang: 0 }, dir: { x: 1, y: 0, ang: 0 } }
+  peso: 50
+  descricao: { pt: "Pés paralelos e bem afastados, joelhos empurrando para fora. Forte para os lados; é a base inteira do Tekki.", en: "Feet parallel and wide apart, knees pushing out. Strong sideways; the whole Tekki kata lives in it." }
+- id: shiko-dachi
+  nome: Shiko-dachi
+  kanji: 四股立ち
+  traducao: { pt: "Base do sumô", en: "Sumo stance" }
+  estilos: [goju-ryu, kyokushin]
+  pes: { esq: { x: -1, y: 0, ang: -45 }, dir: { x: 1, y: 0, ang: 45 } }
+  peso: 50
+  descricao: { pt: "Como o kiba-dachi, mas com as pontas abertas a 45 graus e o quadril bem baixo. Muito usada no Goju-ryu.", en: "Like kiba-dachi, but with toes turned out 45 degrees and very low hips. Used a lot in Goju-ryu." }
+- id: sanchin-dachi
+  nome: Sanchin-dachi
+  kanji: 三戦立ち
+  traducao: { pt: "Base das três batalhas", en: "Three battles stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -0.5, y: 0.65, ang: 25 }, dir: { x: 0.5, y: 0, ang: -5 } }
+  peso: 50
+  descricao: { pt: "Curta: o calcanhar da frente fica na linha dos dedos de trás, o pé da frente aponta para dentro e as coxas fecham. Enraíza o corpo na distância curta; o coração do Goju-ryu.", en: "Short: the front heel sits level with the back toes, the front foot points inward and the thighs squeeze. It roots the body at close range; the heart of Goju-ryu." }
+- id: neko-ashi-dachi
+  nome: Neko-ashi-dachi
+  kanji: 猫足立ち
+  traducao: { pt: "Base do gato", en: "Cat stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: 0, y: 0.75, ang: 0, ponta: true }, dir: { x: 0.19, y: 0, ang: 35 } }
+  peso: 10
+  descricao: { pt: "Quase todo o peso atrás e só a ponta do pé da frente no chão, como um gato pronto para saltar. Libera o chute da frente.", en: "Almost all the weight on the back leg, only the ball of the front foot touching, like a cat about to spring. It frees the front kick." }
+- id: moto-dachi
+  nome: Moto-dachi
+  kanji: 基立ち
+  traducao: { pt: "Base curta de luta", en: "Short forward stance" }
+  estilos: [goju-ryu, kyokushin]
+  pes: { esq: { x: -0.5, y: 1, ang: 0 }, dir: { x: 0.5, y: 0, ang: 25 } }
+  peso: 50
+  descricao: { pt: "Versão curta e alta do zenkutsu, com os dois joelhos soltos. Boa para se mover.", en: "A short, high version of zenkutsu with both knees soft. Good for moving." }
+- id: fudo-dachi
+  nome: Fudo-dachi
+  kanji: 不動立ち
+  traducao: { pt: "Base enraizada", en: "Rooted stance" }
+  estilos: [shotokan]
+  pes: { esq: { x: -0.55, y: 1.7, ang: 35 }, dir: { x: 0.55, y: 0, ang: 60 } }
+  peso: 50
+  descricao: { pt: "Também chamada de sochin-dachi: comprida como o zenkutsu e com os joelhos abertos como o kiba. Aparece no kata Sochin.", en: "Also called sochin-dachi: long like zenkutsu with the knees pushed out like kiba. Seen in the kata Sochin." }
+- id: kosa-dachi
+  nome: Kosa-dachi
+  kanji: 交差立ち
+  traducao: { pt: "Pés cruzados", en: "Crossed stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -0.1, y: 0.5, ang: 20 }, dir: { x: 0.05, y: 0, ang: 30, ponta: true } }
+  peso: 90
+  descricao: { pt: "Uma perna cruza atrás da outra, com o peso na da frente. Base de passagem, para saltos e giros.", en: "One leg crosses behind the other with the weight in front. A transitional stance for jumps and turns." }
+- id: tsuru-ashi-dachi
+  nome: Tsuru-ashi-dachi
+  kanji: 鶴足立ち
+  traducao: { pt: "Base do grou", en: "Crane stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: 0.05, y: 0.15, ang: 0, ponta: true }, dir: { x: 0.1, y: 0, ang: 0 } }
+  peso: 0
+  descricao: { pt: "Em um pé só, o outro recolhido junto ao joelho. Pede equilíbrio, prepara chutes e aparece em katas como Gankaku.", en: "On one leg, the other foot tucked by the knee. It demands balance, prepares kicks and appears in kata such as Gankaku." }
+- id: kumite-dachi
+  nome: Kumite-dachi
+  kanji: 組手立ち
+  traducao: { pt: "Base de luta", en: "Fighting stance" }
+  estilos: [shotokan, goju-ryu, kyokushin]
+  pes: { esq: { x: -0.35, y: 1.3, ang: 10 }, dir: { x: 0.35, y: 0, ang: 45 } }
+  peso: 50
+  descricao: { pt: "Joelhos soltos, calcanhar de trás leve e guarda armada. Pronta para entrar e sair.", en: "Loose knees, light back heel and guard up. Ready to move in and out." }
+- id: hangetsu-dachi
+  nome: Hangetsu-dachi
+  kanji: 半月立ち
+  traducao: { pt: "Base da meia-lua", en: "Half-moon stance" }
+  estilos: [shotokan]
+  pes: { esq: { x: -0.5, y: 1.6, ang: 25 }, dir: { x: 0.5, y: 0, ang: -5 } }
+  peso: 60
+  descricao: { pt: "Como uma sanchin-dachi mais comprida: joelhos puxados para dentro e o pé que avança desenhando uma meia-lua. É a base do kata Hangetsu.", en: "Like a longer sanchin-dachi: knees pulled inward and the stepping foot drawing a half moon. It is the stance of the kata Hangetsu." }
+- id: renoji-dachi
+  nome: Renoji-dachi
+  kanji: レの字立ち
+  traducao: { pt: "Base em L", en: "L stance" }
+  estilos: [shotokan, goju-ryu]
+  pes: { esq: { x: 0, y: 0.9, ang: 0 }, dir: { x: 0.25, y: 0, ang: 50 } }
+  peso: 50
+  descricao: { pt: "Curta e alta, com os calcanhares na mesma linha e o pé de trás virado para fora, como a letra レ.", en: "Short and upright, heels on one line and the back foot turned out, like the letter レ." }

@@ -1,0 +1,24 @@
+nome: "Shisochin"
+kanji: "四向戦"
+estilo: goju-ryu
+significado: { pt: "Batalha em quatro direções", en: "Battle in four directions" }
+ordem: 6
+nivel: 2
+descricao: { pt: "Kata de mãos abertas: pontas dos dedos, palmas e ganchos. O nome aparece no chão, porque a mesma batida de palma sai para as quatro direções. O quadril gira e corta seco para dar força às mãos soltas.", en: "An open-hand kata: fingertips, palms and hooks. The name shows on the floor, because the same palm strike goes out in four directions. The hips turn and snap to give power to loose hands." }
+origem: { pt: "A linha da IOGKF diz que Kanryo Higaonna o trouxe da China, mas o Toon-ryu, da mesma raiz, não o tem. Só o Goju-ryu ensina este kata. Conta-se que era o preferido de Chojun Miyagi quando ele ficou mais velho.", en: "The IOGKF line says Kanryo Higaonna brought it from China, but Toon-ryu, from the same root, does not have it. Only Goju-ryu teaches this kata. It is said to have been Chojun Miyagi’s favorite when he grew older." }
+observe:
+  - { pt: "Nas quatro palmas, fique baixo durante as viradas", en: "Through the four palm strikes, stay low on the turns" }
+  - { pt: "A mão em lança volta na hora para a guarda", en: "The spear hand springs straight back to guard" }
+  - { pt: "Há controle do cotovelo do adversário: com parceiro, faça devagar e pare quando ele bater", en: "There is control of the opponent’s elbow: with a partner, go slowly and stop when they tap" }
+bunkai: { pt: "As palmas empurram o adversário para longe, e a mão em lança e as chaves de braço resolvem de perto. Num dos trechos você controla o cotovelo dele e fura as costelas com a ponta dos dedos. Em dupla, chave devagar e dedos sem contato.", en: "The palms push the opponent away, and the spear hand and the armlocks do the work up close. In one passage you control their elbow and spear the ribs with your fingertips. With a partner, lock slowly and use no contact with the fingers." }
+tecnicas: [nukite, gedan-barai, kake-uke, hiji-ate, teisho-uchi, mae-geri]
+bases: [sanchin-dachi, zenkutsu-dachi, heisoku-dachi, neko-ashi-dachi, musubi-dachi]
+fontes:
+  - "https://www.kenkon.org/download/The_katas_of_Goju_Ryu_def1.pdf"
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://www.goju.co.za/site/kata/shisochin.php"
+  - "https://seikikan-karatedo.com/about-karate/kata/"
+  - "https://goshinkai.c.ooco.jp/about_gojuryu.html"
+  - "https://www.odks.jp/karate/model.html"
+videos:
+  - { youtube: "Odnn-_GtTCY", duracao: "1:20", canal: "IOGKF International", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Shisochin completo, por Tetsuji Nakamura", en: "Shisochin, full kata, by Tetsuji Nakamura" } }

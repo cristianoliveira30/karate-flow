@@ -1,0 +1,16 @@
+---
+// A karate style: its kanji mark + name. Styles are told apart by the character, never by color.
+import { estiloInfo } from '../../i18n/terms';
+import type { Estilo } from '../../lib/graph';
+
+interface Props { estilo: Estilo; /** only the mark; the name stays for screen readers */ markOnly?: boolean }
+const { estilo, markOnly = false } = Astro.props;
+const s = estiloInfo[estilo];
+---
+
+<span class="estilo" data-estilo={estilo} title={markOnly ? s.nome : undefined}><span class="estilo-mark kanji" lang="ja" aria-hidden="true">{s.mark}</span><span class={markOnly ? 'visually-hidden' : undefined}>{s.nome}</span></span>
+
+<style>
+  .estilo { display: inline-flex; align-items: center; gap: 0.45em; font-size: var(--step--1); font-weight: 600; white-space: nowrap; }
+  .estilo-mark { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border: 1px solid var(--line); border-radius: 3px; font-size: 0.95em; line-height: 1; }
+</style>

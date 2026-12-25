@@ -1,0 +1,33 @@
+nome: Tobi-geri
+kanji: 飛び蹴り
+traducao: { pt: "Chute voador", en: "Jumping kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 3
+apelidos: [Mae-tobi-geri, Nidan-geri, Yoko-tobi-geri]
+superficie: { pt: "Chusoku (parte da frente da sola) no chute frontal; sokuto (borda do pé) no lateral", en: "Chusoku (ball of the foot) for the front kick; sokuto (edge of the foot) for the side kick" }
+descricao: { pt: "Família de chutes dados no ar. O mais comum é o frontal: um joelho puxa o salto e a outra perna chuta, cobrindo distância e chegando à cabeça sem exigir tanta flexibilidade.", en: "A family of kicks thrown in the air. The most common is the front kick: one knee pulls the jump and the other leg kicks, covering distance and reaching the head without needing as much flexibility." }
+bases: [zenkutsu-dachi, kumite-dachi]
+transicoes:
+  - { id: tobi-geri-de-longe, de: longa/neutro, para: null, alvo: chudan, exige: [apos-finta] }
+  - { id: tobi-geri-invade, de: longa/neutro, para: pressao/ataque, alvo: chudan }
+  - { id: tobi-geri-jodan, de: media/neutro, para: null, alvo: jodan, exige: [apos-finta] }
+  - { id: tobi-geri-perseguicao, de: pressao/ataque, para: null, alvo: jodan, exige: [ele-recua] }
+passos:
+  - texto: { pt: "Dê um passo curto e empurre o chão com o pé da frente", en: "Take a short step and push off the floor with the front foot" }
+    erro: { pt: "Agachar muito antes de pular: ele lê e sai", en: "Crouching deep before the jump: they read it and move" }
+  - texto: { pt: "Jogue o joelho de trás para cima, como se fosse chutar com ele", en: "Throw the back knee up as if to kick with it" }
+    detalhe: { pt: "Esse joelho dá a altura e também é a finta: a guarda dele desce para esperar o primeiro chute", en: "This knee gives the height and is also the feint: their guard drops to meet the first kick" }
+  - texto: { pt: "No ponto mais alto do salto, troque as pernas e estenda o outro chute", en: "At the top of the jump, switch legs and extend the other kick" }
+    erro: { pt: "Chutar já caindo: o golpe chega fraco e baixo", en: "Kicking on the way down: the kick arrives weak and low" }
+  - texto: { pt: "Recolha a perna ainda no ar e caia com os joelhos dobrados e a guarda alta", en: "Pull the leg back while still in the air and land with bent knees and a high guard" }
+    detalhe: { pt: "No ar não dá para mudar de ideia nem defender. Com parceiro, combine o alvo e a distância", en: "In the air you can’t change your mind or defend. With a partner, agree on target and distance" }
+nos_estilos:
+  shotokan: { pt: "No kata Kanku Dai é o nidan-geri: dois chutes frontais no mesmo salto, o primeiro mais baixo e o segundo alto.", en: "In the kata Kanku Dai it is nidan-geri: two front kicks in the same jump, the first lower and the second high." }
+  kyokushin: { pt: "Além do frontal, treinam-se os saltos com chute lateral, circular e giratório, e um acerto na cabeça pode acabar a luta.", en: "Besides the front kick, jumps with side, roundhouse and spinning kicks are trained, and one to the head can end the fight." }
+tradicional: { pt: "Em defesa pessoal, não salte: no ar você não muda de direção, não defende e não escolhe onde cai. O kata guarda o salto como prova de força e decisão. Há professores, como Iain Abernethy, que leem o nidan-geri do Kanku Dai como dois chutes baixos, sem sair do chão.", en: "In self-defense, don’t jump: in the air you can’t change direction, can’t defend and can’t choose where you land. Kata keeps the jump as a test of power and commitment. Some teachers, such as Iain Abernethy, read the nidan-geri of Kanku Dai as two low kicks, without leaving the floor." }
+contras: [tai-sabaki, yori-ashi, nagashi-uke, juji-uke]
+encadeia: [oi-zuki, gyaku-zuki, uraken-uchi]
+videos:
+  - { youtube: odPB4CKcRis, duracao: "9:05", canal: "Jayme Sandall Karate Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Mae-tobi-geri, o chute do Karate Kid", en: "Mae-tobi-geri, the Karate Kid kick" } }
+  - { youtube: haZYWX-ZeFo, duracao: "3:17", canal: "Zen-Shin Martial Arts Birmingham", idioma: en, estilo: shotokan, titulo: { pt: "Como fazer o chute frontal com salto", en: "How to do a jumping front kick" } }

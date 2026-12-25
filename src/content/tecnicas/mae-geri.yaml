@@ -1,0 +1,44 @@
+nome: Mae-geri
+kanji: 前蹴り
+traducao: { pt: "Chute frontal", en: "Front kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: [Mae-geri keage, Mae-geri kekomi]
+superficie: { pt: "Chusoku (ou koshi): a parte da frente da sola, com os dedos puxados para cima", en: "Chusoku (or koshi): the ball of the foot, with the toes pulled back" }
+descricao: { pt: "Chute reto para a frente: o joelho sobe apontando o alvo e a perna estende. É o primeiro chute que se aprende e serve tanto para entrar quanto para parar quem avança.", en: "A kick straight ahead: the knee rises to point at the target and the leg extends. It is the first kick you learn, and it works both to enter and to stop someone coming in." }
+bases: [zenkutsu-dachi, kumite-dachi, neko-ashi-dachi]
+transicoes:
+  - { id: mae-geri-entrada, de: media/neutro, para: null, alvo: chudan, exige: [joelho-alto] }
+  - { id: mae-geri-abre-guarda, de: media/neutro, para: guarda-aberta/ataque, alvo: chudan }
+  - { id: mae-geri-perseguicao, de: pressao/ataque, para: null, alvo: chudan, exige: [ele-recua] }
+  - { id: mae-geri-freio, de: pressao/defesa, para: media/neutro, alvo: chudan, exige: [joelho-alto] }
+  - id: mae-geri-soltar
+    de: agarre/defesa
+    para: curta/neutro
+    alvo: gedan
+    passos:
+      - texto: { pt: "Ele segurou seu braço: não puxe de volta, firme a base e mantenha a outra mão alta", en: "They have grabbed your arm: don’t pull back, settle your stance and keep the other hand high" }
+      - texto: { pt: "Suba o joelho e solte um chute curto e baixo, na canela ou na virilha", en: "Lift the knee and snap a short, low kick to the shin or the groin" }
+        detalhe: { pt: "É defesa pessoal: na competição, WKF e Kyokushin proíbem chute na virilha. No treino, pare antes de encostar", en: "This is self-defense: in competition, WKF and Kyokushin forbid kicks to the groin. In training, stop short of contact" }
+      - texto: { pt: "Quando a mão dele afrouxar, arranque o braço pelo lado do polegar e recupere a guarda", en: "When their grip loosens, rip your arm out on the thumb side and recover your guard" }
+passos:
+  - texto: { pt: "Suba o joelho de trás dobrado, apontando para o alvo, com o calcanhar perto da coxa", en: "Lift the back knee, bent and pointing at the target, heel close to the thigh" }
+    erro: { pt: "Balançar a perna esticada desde o chão: o chute sobe raspando e ele vê de longe", en: "Swinging a straight leg from the floor: the kick scrapes upward and they see it coming" }
+  - texto: { pt: "Empurre o quadril para a frente e estenda a perna, batendo com a parte da frente da sola", en: "Push the hips forward and extend the leg, hitting with the ball of the foot" }
+    detalhe: { pt: "Puxe os dedos para cima: chutar com a ponta deles é jeito certo de quebrar um", en: "Pull the toes back: kicking with the tips is a sure way to break one" }
+  - texto: { pt: "Mantenha o pé de apoio inteiro no chão, o joelho de apoio dobrado e as mãos na guarda", en: "Keep the supporting foot flat, the supporting knee bent and the hands in guard" }
+    erro: { pt: "Inclinar o tronco para trás e baixar as mãos: o chute perde peso e o rosto fica livre", en: "Leaning back and dropping the hands: the kick loses weight and the face is left open" }
+  - texto: { pt: "Recolha o pé antes de pisar e só então avance ou volte para a base", en: "Pull the foot back before stepping down, and only then move in or return to stance" }
+nos_estilos:
+  shotokan: { pt: "Sai da base longa (zenkutsu-dachi) com a perna de trás, em duas formas: keage, que estala e volta, e kekomi, que empurra com o peso do quadril.", en: "It leaves the long zenkutsu-dachi with the back leg, in two forms: keage, which snaps and returns, and kekomi, which thrusts with the weight of the hips." }
+  goju-ryu: { pt: "Costuma ser mais curto e baixo, com as mãos controlando o braço dele antes de o pé subir.", en: "It tends to be shorter and lower, with the hands controlling their arm before the foot rises." }
+  kyokushin: { pt: "Bate com contato total no abdômen e serve de freio contra quem avança socando. Na virilha é falta.", en: "It hits the abdomen with full contact and works as a brake on someone walking in with punches. To the groin it is a foul." }
+vitais: [virilha, plexo-solar, canela]
+tradicional: { pt: "Fora do esporte ele desce: canela ou virilha (kin-geri), no máximo a barriga, muitas vezes com uma mão segurando o braço dele. Na virilha dói muito, mas nem sempre para alguém: chute e continue atento. No treino, pare antes de encostar.", en: "Outside sport it goes down: shin or groin (kin-geri), belly at most, often with one hand holding their arm. To the groin it hurts badly but doesn’t always stop someone: kick and stay alert. In training, stop short of contact." }
+contras: [gedan-barai, tai-sabaki, nagashi-uke, juji-uke]
+encadeia: [gyaku-zuki, oi-zuki, mawashi-geri, kizami-zuki]
+videos:
+  - { youtube: csMjXmNluAQ, duracao: "9:01", canal: "Jayme Sandall Karate Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Videoaula de mae-geri no Shotokan", en: "Shotokan mae-geri lesson" } }
+  - { youtube: 0KcjUUnD7Fg, duracao: "4:57", canal: "kuro-obi world", idioma: en, estilo: shotokan, titulo: { pt: "Tatsuya Naka: acertar o mae-geri de qualquer distância", en: "Tatsuya Naka: landing mae-geri from any distance" } }
+  - { youtube: Wr4r_SBh-YA, duracao: "14:12", canal: "Goju Ryu Karate Centre", idioma: en, estilo: goju-ryu, titulo: { pt: "Melhore o chute frontal e o circular no Goju-ryu", en: "Improve your Goju-ryu front kick and roundhouse kick" } }

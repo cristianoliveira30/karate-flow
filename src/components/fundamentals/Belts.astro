@@ -1,0 +1,62 @@
+---
+import { estiloInfo } from '../../i18n/terms';
+import { beltTables, brazilBelts, colourName, fu } from '../../i18n/fundamentals';
+import { tx, type Lang } from '../../i18n/ui';
+import BeltBar from './BeltBar.astro';
+import SectionHead from './SectionHead.astro';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+---
+
+<section class="fu-section" id="faixas" aria-labelledby="faixas-title">
+  <SectionHead id="faixas" n={n} title={f('faixas.title')} lead={f('faixas.lead')} />
+
+  <div class="belts" data-stagger>
+    {beltTables.map((b) => (
+      <div class="belts-col">
+        <h3 id={`faixas-${b.estilo}`}>{estiloInfo[b.estilo].nome}</h3>
+        <p class="belts-org">{b.org}</p>
+        <p class="belts-sub muted">{tx(b.sub, lang)}</p>
+        <table aria-labelledby={`faixas-${b.estilo}`}>
+          <thead><tr><th scope="col">{f('faixas.grade')}</th><th scope="col">{f('faixas.belt')}</th></tr></thead>
+          <tbody>
+            {b.grades.map((g) => (
+              <tr>
+                <th scope="row">{tx(g.grade, lang)}</th>
+                <td><BeltBar colour={g.colour} tips={g.tips} />{tx(g.name ?? colourName[g.colour], lang)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </div>
+
+  <h3 class="fu-sub">{f('faixas.br')}</h3>
+  <p class="fu-hint muted">{f('faixas.brBody')}</p>
+  <ol class="belts-br" role="list">
+    {brazilBelts.map((c) => <li><BeltBar colour={c} />{tx(colourName[c], lang)}</li>)}
+  </ol>
+  <p class="fu-note muted">{f('faixas.legend')}</p>
+</section>
+
+<style>
+  .belts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+  .belts-col { border-top: 2px solid var(--text); padding-top: var(--space-3); display: flex; flex-direction: column; }
+  .belts-org { font-weight: 600; margin-top: var(--space-1); }
+  .belts-sub { font-size: var(--step--1); margin-bottom: var(--space-3); min-height: 4.8em; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  th, td { text-align: left; vertical-align: middle; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  thead th { color: var(--muted); font-weight: 600; }
+  tbody th { width: 38%; padding-right: var(--space-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+  td :global(.belt) { max-width: 9rem; margin-bottom: var(--space-1); }
+  .belts-br { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: var(--space-3); font-size: var(--step--1); }
+  .belts-br :global(.belt) { margin-bottom: var(--space-1); }
+  @media (max-width: 860px) {
+    .belts { grid-template-columns: minmax(0, 1fr); }
+    .belts-sub { min-height: 0; }
+    td :global(.belt) { max-width: 14rem; }
+  }
+</style>

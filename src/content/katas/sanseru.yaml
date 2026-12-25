@@ -1,0 +1,26 @@
+nome: "Sanseru"
+kanji: "三十六手"
+estilo: goju-ryu
+significado: { pt: "Trinta e seis (mãos)", en: "Thirty-six (hands)" }
+ordem: 7
+nivel: 3
+apelidos: ["Sanseiru", "Sanseiryu"]
+descricao: { pt: "Kata de entrar no adversário. Abre com três socos em sanchin-dachi e logo encurta a distância: agarra o joelho para derrubar, emenda dois chutes, cotovelo e soco baixo, e pisa de lado no joelho.", en: "A kata about closing in on the opponent. It opens with three punches in sanchin-dachi and then cuts the distance: grab the knee to take them down, two kicks in a row, elbow and low punch, and a side stamp to the knee." }
+origem: { pt: "A linhagem é discutida. A linha da IOGKF conta que Kanryo Higaonna o aprendeu com Ryu Ryu Ko, em Fuzhou. Outras fontes dizem que, dos alunos de Higaonna, só Juhatsu Kyoda recebeu o kata, e que Miyagi o aprendeu por outro caminho.", en: "The lineage is disputed. The IOGKF line says Kanryo Higaonna learned it from Ryu Ryu Ko in Fuzhou. Other sources say that, among Higaonna’s students, only Juhatsu Kyoda was taught it, and that Miyagi learned it another way." }
+observe:
+  - { pt: "O soco sai rápido e a defesa volta na mesma hora", en: "The punch goes out fast and the block comes straight back" }
+  - { pt: "Na pegada baixa, dobre o corpo com as costas retas", en: "In the low grab, bend with a straight back" }
+  - { pt: "Kansetsu-geri ataca a articulação do joelho: com parceiro, nunca aplique força", en: "Kansetsu-geri attacks the knee joint: with a partner, never put force into it" }
+bunkai: { pt: "Uma mão segura atrás do joelho do adversário e a outra empurra logo acima: a perna dele trava e ele cai. O chute de lado vai na articulação do joelho. São as partes mais perigosas do kata: treine devagar, sem força, com professor e com quem já sabe cair.", en: "One hand grabs behind the opponent’s knee and the other pushes just above it: the leg locks and they fall. The side stamp goes to the knee joint. These are the most dangerous parts of the kata: train slowly, without force, with a teacher and with someone who already knows how to fall." }
+tecnicas: [uchi-uke, gyaku-zuki, kake-uke, mae-geri, hiji-ate, kansetsu-geri, age-uke, morote-zuki, juji-uke]
+bases: [sanchin-dachi, zenkutsu-dachi, shiko-dachi]
+fontes:
+  - "https://www.kenkon.org/download/The_katas_of_Goju_Ryu_def1.pdf"
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://www.goju.co.za/site/kata/sanseru.php"
+  - "https://seikikan-karatedo.com/about-karate/kata/"
+  - "https://goshinkai.c.ooco.jp/about_gojuryu.html"
+  - "https://www.odks.jp/karate/model.html"
+videos:
+  - { youtube: "wDnr9PihosM", duracao: "1:12", canal: "IOGKF Newcastle", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Sanseru completo, linha IOGKF", en: "Sanseru, full kata, IOGKF line" } }
+  - { youtube: "98xbarXyfMU", duracao: "8:07", canal: "Karatê para quem quer aprender!", idioma: pt, estilo: goju-ryu, titulo: { pt: "Sanseru, em português", en: "Sanseru, in Portuguese" } }

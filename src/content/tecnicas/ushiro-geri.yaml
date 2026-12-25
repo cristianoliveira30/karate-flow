@@ -1,0 +1,36 @@
+nome: Ushiro-geri
+kanji: 後ろ蹴り
+traducao: { pt: "Chute para trás", en: "Back kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: [Chute de costas, Spinning back kick]
+superficie: { pt: "Kakato: o calcanhar", en: "Kakato: the heel" }
+descricao: { pt: "Chute reto com o calcanhar para quem está atrás, ou depois de um meio giro. É um dos chutes mais fortes do karatê e pega de frente quem entra correndo.", en: "A straight kick with the heel at someone behind you, or after a half turn. It is one of karate’s strongest and meets a rushing attacker head on." }
+bases: [zenkutsu-dachi, kumite-dachi]
+transicoes:
+  - { id: ushiro-geri-costas, de: costas/defesa, para: null, alvo: chudan }
+  - { id: ushiro-geri-contra, de: pressao/defesa, para: null, alvo: chudan, exige: [deai] }
+  - { id: ushiro-geri-emenda, de: ataque-neutralizado/defesa, para: null, alvo: chudan, exige: [quadril-girado] }
+  - { id: ushiro-geri-entrada, de: media/neutro, para: pressao/ataque, alvo: chudan, exige: [apos-finta] }
+  - { id: ushiro-geri-angulo, de: lateral/defesa, para: media/neutro, alvo: chudan }
+passos:
+  - texto: { pt: "Cruze um pouco o pé da frente e vire de costas, com os joelhos juntos e dobrados", en: "Step the front foot slightly across and turn your back, knees close together and bent" }
+    detalhe: { pt: "Se ele já está atrás de você, pule o giro: só olhe e chute", en: "If they are already behind you, skip the turn: just look and kick" }
+  - texto: { pt: "Olhe por cima do ombro do mesmo lado da perna que vai chutar", en: "Look over the shoulder on the same side as the kicking leg" }
+    erro: { pt: "Chutar no escuro: o alvo saiu e você ficou de costas", en: "Kicking blind: the target has moved and your back is turned" }
+  - texto: { pt: "Encolha o joelho e empurre o calcanhar para trás em linha reta, com os dedos apontando para o chão", en: "Fold the knee and drive the heel straight back, toes pointing at the floor" }
+    detalhe: { pt: "O joelho passa raspando na perna de apoio: isso mantém o chute reto", en: "The knee brushes past the supporting leg: that keeps the kick straight" }
+    erro: { pt: "Girar demais: o chute vira um arco e passa ao lado dele", en: "Over-rotating: the kick becomes an arc and slides past them" }
+  - texto: { pt: "Recolha a perna e complete a volta para ficar de frente, com a guarda alta", en: "Pull the leg back and finish the turn to face them, guard high" }
+nos_estilos:
+  shotokan: { pt: "No kumite, precisa voltar a olhar o adversário na hora: ficar de costas depois do golpe tira o ponto na WKF.", en: "In kumite you must face the opponent again at once: turning your back after the technique loses the point in WKF." }
+  kyokushin: { pt: "É muito usado como contra-ataque no abdômen de quem avança socando, com contato total.", en: "It is widely used as a counter to the abdomen of someone walking in with punches, with full contact." }
+vitais: [plexo-solar, virilha]
+tradicional: { pt: "O uso mais simples não tem giro: alguém agarra você por trás e o calcanhar volta em linha reta, baixo, na virilha ou na barriga. Girar de costas para quem está na sua frente é risco: só com ele parado ou entrando. No treino, olhe antes e pare o calcanhar antes do corpo.", en: "The simplest use has no spin: someone grabs you from behind and the heel goes straight back, low, to the groin or belly. Turning your back on someone in front of you is a risk: only when they are standing still or rushing in. In training, look first and stop the heel before the body." }
+contras: [tai-sabaki, yori-ashi, nagashi-uke]
+encadeia: [uraken-uchi, gyaku-zuki, ushiro-mawashi-geri]
+videos:
+  - { youtube: rgtRI6ZDXHw, duracao: "11:23", canal: "Jayme Sandall Karate Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Ushiro-geri passo a passo", en: "Ushiro-geri step by step" } }
+  - { youtube: q5R7ZIypUd8, duracao: "9:42", canal: "Seamus O'Dowd", idioma: en, estilo: shotokan, titulo: { pt: "Pontos principais do chute para trás", en: "Key points of the back kick" } }
+  - { youtube: JcEJXgudhmE, duracao: "1:31", canal: "Kyokushin Philly", idioma: en, estilo: kyokushin, titulo: { pt: "Kyokushin 101: ushiro-geri", en: "Kyokushin 101: ushiro-geri" } }

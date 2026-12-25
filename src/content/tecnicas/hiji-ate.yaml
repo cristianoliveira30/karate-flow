@@ -1,0 +1,48 @@
+nome: Hiji-ate
+kanji: 肘当て
+traducao: { pt: "Cotovelada", en: "Elbow strike" }
+tipo: uchi
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Empi-uchi", "Enpi-uchi", "Hiji-uchi"]
+superficie: { pt: "Empi: a ponta do cotovelo ou o antebraço logo ao lado dela", en: "Empi: the point of the elbow or the forearm right beside it" }
+wkf: false
+descricao: { pt: "Golpe com o cotovelo, para quando os dois estão colados. Vai para a frente, para cima, em círculo, para baixo ou para trás. É proibido nas regras da WKF; no Kyokushin vale no corpo, mas é falta na cabeça e também de cima para baixo no ombro ou na clavícula.", en: "A strike with the elbow, for when you are chest to chest. It goes forward, up, around, down or backward. WKF rules forbid it; in Kyokushin it is legal to the body, but a foul to the head and also downward onto the shoulder or collarbone." }
+bases: [kiba-dachi, zenkutsu-dachi, shiko-dachi]
+transicoes:
+  - { id: hiji-ate-circular, de: curta/neutro, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [quadril-girado] }
+  - { id: hiji-ate-corpo, de: curta/neutro, para: null, alvo: chudan }
+  - { id: hiji-ate-puxando, de: agarre/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu], exige: [hikite] }
+  - { id: hiji-ate-kakie, de: kakie/neutro, para: null, alvo: jodan, estilos: [goju-ryu], exige: [antebraco-colado] }
+  - id: hiji-ate-para-tras
+    de: costas/defesa
+    para: curta/neutro
+    alvo: chudan
+    estilos: [shotokan, goju-ryu]
+    passos:
+      - texto: { pt: "Ele chegou pelas suas costas: abaixe o quadril e firme os pés", en: "They came from behind: drop your hips and plant your feet" }
+      - texto: { pt: "Olhe por cima do ombro para achar o alvo", en: "Look over your shoulder to find the target" }
+        erro: { pt: "Bater às cegas", en: "Striking blind" }
+      - texto: { pt: "Puxe o punho para o quadril e leve o cotovelo com força à barriga dele", en: "Pull the fist to your hip and drive the elbow into their stomach" }
+        detalhe: { pt: "É o mesmo movimento do hikite, a mão que puxa", en: "It is the same movement as hikite, the pulling hand" }
+      - texto: { pt: "Aproveite o susto para virar de frente", en: "Use the shock to turn and face them" }
+passos:
+  - texto: { pt: "Dobre bem o braço, com o punho perto do ombro", en: "Bend the arm fully, fist near your shoulder" }
+    detalhe: { pt: "Quanto mais fechado o braço, mais dura a ponta do cotovelo", en: "The tighter the arm, the harder the point of the elbow" }
+  - texto: { pt: "Entre com o corpo até quase encostar o ombro nele", en: "Move your body in until your shoulder almost touches them" }
+    erro: { pt: "Tentar alcançar de longe: o cotovelo só funciona colado", en: "Reaching from far away: the elbow only works up close" }
+  - texto: { pt: "Gire o quadril e leve o cotovelo pelo caminho mais curto até o alvo", en: "Turn the hips and take the elbow to the target by the shortest path" }
+  - texto: { pt: "Com a outra mão, segure ou cubra o braço dele", en: "With the other hand, hold or cover their arm" }
+    detalhe: { pt: "Com parceiro, pare antes do rosto: a cotovelada corta e nocauteia fácil", en: "With a partner, stop short of the face: elbows cut and knock out easily" }
+nos_estilos:
+  shotokan: { pt: "No Heian Yondan e no Tekki Shodan, uma mão puxa o alvo e o cotovelo bate nela.", en: "In Heian Yondan and Tekki Shodan, one hand pulls the target in and the elbow strikes into it." }
+  goju-ryu: { pt: "No Gekisai Dai Ichi sobe para o queixo logo depois do mae-geri e emenda no uraken.", en: "In Gekisai Dai Ichi it rises to the chin right after a mae-geri and flows into uraken." }
+  kyokushin: { pt: "Vale no kumite se for no corpo, em geral no peito e nas costelas, quando os dois estão colados.", en: "It is legal in kumite when it goes to the body, usually the chest and ribs, when both are close." }
+vitais: [queixo, tempora, plexo-solar, costelas-flutuantes]
+tradicional: { pt: "É a arma de quem está agarrado e não tem espaço para socar. Uma mão puxa a cabeça ou o braço dele, e o cotovelo vai ao encontro do puxão, como no Tekki Shodan e no Heian Yondan. Corta, quebra e nocauteia: no treino, pare antes do rosto e encoste no tronco.", en: "It is the weapon for when you are grabbed and have no room to punch. One hand pulls their head or arm in, and the elbow meets the pull, as in Tekki Shodan and Heian Yondan. It cuts, breaks and knocks out: in training, stop short of the face and only touch the body." }
+contras: [osae-uke, nagashi-uke, tai-sabaki, juji-uke]
+encadeia: [uraken-uchi, hiza-geri, osoto-gari, tettsui-uchi]
+videos:
+  - { youtube: AXiFvY9hcjE, duracao: "13:25", canal: "Professor Natal", idioma: pt, titulo: { pt: "Empi-uchi: as direções da cotovelada", en: "Empi-uchi: the directions of the elbow strike" } }
+  - { youtube: WmvmpNwPfk0, duracao: "2:51", canal: "Jesse Enkamp", idioma: en, titulo: { pt: "As três cotoveladas mais tradicionais", en: "The three most traditional elbow strikes" } }
+  - { youtube: iBGjA0CEyuU, duracao: "23:13", canal: "Cameron Quinn Budo Training", idioma: en, estilo: kyokushin, titulo: { pt: "Hiji-ate no kihon do Kyokushin", en: "Hiji-ate in Kyokushin kihon" } }

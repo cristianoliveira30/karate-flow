@@ -1,0 +1,25 @@
+nome: "Pinan Sono Yon"
+kanji: "平安その四"
+estilo: kyokushin
+significado: { pt: "Paz e segurança, número quatro", en: "Peaceful and safe, number four" }
+ordem: 9
+nivel: 2
+movimentos: 20
+descricao: { pt: "Vive do contraste. As mãos se abrem devagar para separar a guarda do adversário e logo explode um chute com dois socos. No fim, as mãos seguram a cabeça dele e o joelho sobe. Vários trechos reaparecem no Kanku.", en: "It lives on contrast. The hands open slowly to split the opponent’s guard, and then a kick and two punches explode. Near the end, the hands hold their head and the knee comes up. Several passages come back in Kanku." }
+origem: { pt: "Um dos cinco Pinan que Anko Itosu levou para as escolas de Okinawa por volta de 1904. Corresponde ao Heian Yondan do Shotokan.", en: "One of the five Pinan that Anko Itosu took into Okinawan schools around 1904. It matches Shotokan’s Heian Yondan." }
+observe:
+  - { pt: "O chute lateral e as costas do punho chegam juntos", en: "The side kick and the backfist land together" }
+  - { pt: "O cotovelo bate na palma da outra mão quando o quadril vira", en: "The elbow hits the other palm as the hips turn" }
+  - { pt: "Joelhada segurando a cabeça: com parceiro, só marque a posição", en: "Knee strike while holding the head: with a partner, only mark the position" }
+equivalentes: [heian-yondan]
+tecnicas: [shuto-uke, juji-uke, morote-uke, yoko-geri-kekomi, uraken-uchi, hiji-ate, shuto-uchi, mae-geri, kakiwake-uke, gyaku-zuki, oi-zuki, hiza-geri]
+bases: [kokutsu-dachi, zenkutsu-dachi, tsuru-ashi-dachi, kosa-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/pinan.html"
+  - "https://kyokushin-shiga.org/list02/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/"
+videos:
+  - { youtube: "WrFtKCmgdwU", duracao: "1:08", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Pinan Sono Yon completo", en: "Pinan Sono Yon, full kata" } }
+  - { youtube: "6QeCke4rhyE", duracao: "4:48", canal: "Zen Budo Mizukagami Dojo", idioma: en, estilo: kyokushin, titulo: { pt: "Pinan Sono Yon explicado, em inglês", en: "Pinan Sono Yon explained" } }

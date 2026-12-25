@@ -1,0 +1,34 @@
+---
+import StateLink from '../content/StateLink.astro';
+import type { Principle } from '../../i18n/fundamentals';
+import { fu } from '../../i18n/fundamentals';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { loadGraph } from '../../lib/graph';
+
+interface Props { p: Principle; lang: Lang; h: 'h3' | 'h4' }
+const { p, lang, h: H } = Astro.props;
+const { tecnica } = await loadGraph();
+---
+
+<li class="principle">
+  <p class="principle-k kanji" lang="ja" aria-hidden="true">{p.kanji}</p>
+  <H class="display">{p.name}</H>
+  <p class="principle-g">{tx(p.gloss, lang)}</p>
+  <p class="muted" data-so={p.trad && 'competitivo'}>{tx(p.text, lang)}</p>
+  {p.trad && <p class="muted" data-so="tradicional">{tx(p.trad, lang)}</p>}
+  <p class="train">{fu(lang)('coracao.train')}</p>
+  <div class="train-links">
+    {p.techs?.map((id) => <a class="chip" href={href.technique(lang, id)}>{tecnica.get(id)!.data.nome}</a>)}
+    {p.states?.map((s) => <StateLink state={s} lang={lang} />)}
+  </div>
+</li>
+
+<style>
+  .principle { display: flex; flex-direction: column; border-top: 2px solid var(--text); padding-top: var(--space-3); }
+  .principle-k { font-size: var(--step-3); line-height: 1.1; margin-bottom: var(--space-3); }
+  .principle .display { font-size: var(--step-2); }
+  .principle-g { font-weight: 600; margin-bottom: var(--space-2); }
+  .train { margin-top: auto; padding-top: var(--space-3); font-size: var(--step--1); color: var(--muted); }
+  .train-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+  .train-links :global(a) { min-height: 2.5rem; }
+</style>

@@ -1,0 +1,24 @@
+nome: "Tekki Nidan"
+kanji: "鉄騎二段"
+estilo: shotokan
+significado: { pt: "Cavaleiro de ferro, segundo nível", en: "Iron horseman, second level" }
+ordem: 15
+nivel: 3
+movimentos: 24
+apelidos: ["Naihanchi Nidan", "Naifanchi Nidan"]
+descricao: { pt: "O mais curto dos Tekki, outra vez numa linha lateral em kiba-dachi. O assunto aqui é agarrar: a mão se abre devagar, prende o braço do adversário e puxa para o kagi-zuki, o soco em gancho. No começo os dois antebraços sobem juntos na altura do peito.", en: "The shortest of the Tekki, again on a sideways line in kiba-dachi. The subject here is grabbing: the hand opens slowly, holds the opponent’s arm and pulls it into kagi-zuki, the hook punch. At the start both forearms rise together to chest height." }
+origem: { pt: "Vem do Naihanchi de Okinawa, rebatizado por Funakoshi. A origem é incerta; Choki Motobu dizia que veio da China. Uma versão diz que Anko Itosu criou o segundo e o terceiro; outra, que os três eram um kata só.", en: "It comes from the Okinawan Naihanchi, renamed by Funakoshi. The origin is uncertain; Choki Motobu said it came from China. One account says Anko Itosu created the second and third; another, that the three were once a single kata." }
+observe:
+  - { pt: "O agarrão é lento e o soco em gancho que vem depois é rápido", en: "The grab is slow and the hook punch that follows is fast" }
+  - { pt: "A mão de apoio reforça a defesa e não fica só encostada", en: "The supporting hand reinforces the block instead of just resting there" }
+  - { pt: "O quadril não sobe quando os pés se cruzam", en: "The hips do not rise when the feet cross" }
+bunkai: { pt: "Tudo acontece colado no adversário, que costuma estar na sua frente ou agarrando você de lado. Você prende o braço dele, puxa e bate com o cotovelo ou com o soco em gancho. Os mesmos gestos servem para travar a junta: em dupla, devagar, e pare quando ele bater.", en: "Everything happens right up against the opponent, who is usually in front of you or grabbing you from the side. You trap their arm, pull and hit with the elbow or the hook punch. The same gestures can lock the joint: with a partner, go slowly and stop when they tap." }
+tecnicas: [uchi-uke, fumikomi, hiji-ate, kagi-zuki, nagashi-uke, ura-zuki]
+bases: [kiba-dachi, kosa-dachi, heisoku-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_07Tnidan.php"
+  - "https://andrebertel.blogspot.com/2025/11/tekki-naihanchi-naihanchin-and.html"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/"
+videos:
+  - { youtube: "5Sxht3VCA2E", duracao: "1:51", canal: "ShotokanTV", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Tekki Nidan devagar, padrão JKA", en: "Tekki Nidan, slow, JKA standard" } }

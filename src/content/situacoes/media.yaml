@@ -1,0 +1,6 @@
+nome: { pt: "Distância de um passo", en: "One-step distance" }
+japones: { romaji: "Issoku itto no ma", kanji: 一足一刀の間 }
+categoria: distancia
+ordem: 2
+papeis: { neutro: { vantagem: 5 } }
+descricao: { pt: "Um único passo separa você do alvo, e separa o adversário de você. É a distância clássica do karatê: quem hesita aqui chega atrasado.", en: "A single step separates you from the target, and them from you. It is karate’s classic distance: whoever hesitates here arrives late." }

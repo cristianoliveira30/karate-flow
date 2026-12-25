@@ -1,0 +1,46 @@
+nome: Heian Shodan
+kanji: 平安初段
+estilo: shotokan
+significado: { pt: "Paz e tranquilidade, primeiro nível", en: "Peace and tranquility, first level" }
+ordem: 2
+nivel: 1
+movimentos: 21
+apelidos: ["Pinan Nidan"]
+descricao: { pt: "O primeiro dos cinco Heian: varrida baixa, soco em avanço e defesa alta em linha reta, sobre um I desenhado no chão. Ensina a virar o corpo inteiro antes de bater. No fim aparecem as quatro primeiras defesas com a mão em faca, já com o peso na perna de trás.", en: "The first of the five Heian: low block, stepping punch and rising block in straight lines, on an I drawn on the floor. It teaches you to turn the whole body before striking. The end brings the first four knife-hand blocks, with the weight on the back leg." }
+origem: { pt: "Vem dos Pinan, série que Anko Itosu levou às escolas de Okinawa no começo dos anos 1900. Se ele os montou a partir do Kusanku ou de um kata mais antigo, o Channan, ainda se discute. Gichin Funakoshi deu o nome japonês e trocou a ordem dos dois primeiros: o Heian Shodan é o antigo Pinan Nidan. No Kyokushin os números seguem os do Shotokan, e ele é o Pinan Sono Ichi.", en: "It comes from the Pinan, a series Anko Itosu brought to Okinawan schools in the early 1900s. Whether he built them from Kusanku or from an older kata, Channan, is still debated. Gichin Funakoshi gave it the Japanese name and swapped the first two: Heian Shodan is the old Pinan Nidan. Kyokushin follows the Shotokan numbers, so there it is Pinan Sono Ichi." }
+observe:
+  - { pt: "Nas viradas, o quadril gira antes do braço", en: "On the turns, the hips move before the arm" }
+  - { pt: "No movimento 4 o pé da frente recua um pouco: é a hora de soltar o punho agarrado", en: "On move 4 the front foot comes back a little: this is where you free the grabbed wrist" }
+  - { pt: "Na troca para kokutsu-dachi (18 a 21), o joelho da frente quase não segura peso", en: "On the change to kokutsu-dachi (18 to 21), the front knee carries very little weight" }
+bunkai: { pt: "No movimento 4, alguém segurou seu punho. O pé e o braço recuam juntos, o martelo da mão quebra a pegada e controla o braço dele, e o soco do movimento 5 entra enquanto a distância se fecha. É uma leitura possível; outros professores ensinam outras.", en: "On move 4 someone has grabbed your wrist. The foot and the arm draw back together, the hammer fist breaks the grip and controls their arm, and the punch of move 5 goes in as the distance closes. This is one reading; other teachers show others." }
+equivalentes: [pinan-sono-ichi]
+tecnicas: [gedan-barai, oi-zuki, tettsui-uchi, age-uke, shuto-uke]
+bases: [zenkutsu-dachi, renoji-dachi, kokutsu-dachi]
+# pos = middle of the two feet (the standing foot when on one leg), in steps; one long stance = one step
+sequencia:
+  - { n: 1, dir: o, pos: [-0.3, 0], base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Vire 90° à esquerda e varra para baixo", en: "Turn 90° left and sweep down" } }
+  - { n: 2, dir: o, pos: [-1.3, 0], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 3, dir: l, giro: 180, pos: [-0.3, -0.25], base: zenkutsu-dachi, lado: dir, tecnica: gedan-barai, nome: "Migi gedan-barai", texto: { pt: "Gire 180° pela direita e varra para baixo", en: "Turn 180° over your right side and sweep down" } }
+  - { n: 4, dir: l, pos: [-0.58, -0.06], base: renoji-dachi, lado: dir, nome: "Migi hiki-ashi", texto: { pt: "Recolha o pé da frente para uma base curta, puxando o braço junto, como quem solta o punho agarrado", en: "Draw the front foot back into a short stance, pulling the arm with it, as if freeing a grabbed wrist" } }
+  - { n: 4, dir: l, pos: [-0.3, -0.25], base: zenkutsu-dachi, lado: dir, tecnica: tettsui-uchi, nome: "Migi tate tettsui-uchi", texto: { pt: "Avance de novo o mesmo pé e desça o martelo da mão direita", en: "Step in again with the same foot and bring the right hammer fist down" } }
+  - { n: 5, dir: l, pos: [0.7, -0.25], base: zenkutsu-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 6, dir: n, pos: [-0.1, 0.2], base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Vire 90° à esquerda, de volta para a frente, e varra para baixo", en: "Turn 90° left, back to the front, and sweep down" } }
+  - { n: 7, dir: n, pos: [-0.1, 1.2], base: zenkutsu-dachi, lado: dir, tecnica: age-uke, nome: "Migi jodan age-uke", texto: { pt: "Avance com a defesa alta", en: "Step forward with a rising block" } }
+  - { n: 8, dir: n, pos: [-0.1, 2.2], base: zenkutsu-dachi, lado: esq, tecnica: age-uke, nome: "Hidari jodan age-uke", texto: { pt: "Avance com a defesa alta", en: "Step forward with a rising block" } }
+  - { n: 9, dir: n, pos: [-0.1, 3.2], base: zenkutsu-dachi, lado: dir, tecnica: age-uke, nome: "Migi jodan age-uke", texto: { pt: "Avance com a defesa alta e solte o kiai", en: "Step forward with a rising block and kiai" }, kiai: true }
+  - { n: 10, dir: l, giro: -270, pos: [0.55, 3.85], base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Gire 270° pela esquerda e varra para baixo", en: "Turn 270° over your left side and sweep down" } }
+  - { n: 11, dir: l, pos: [1.55, 3.85], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 12, dir: o, giro: 180, pos: [0.5, 4.1], base: zenkutsu-dachi, lado: dir, tecnica: gedan-barai, nome: "Migi gedan-barai", texto: { pt: "Gire 180° pela direita e varra para baixo", en: "Turn 180° over your right side and sweep down" } }
+  - { n: 13, dir: o, pos: [-0.5, 4.1], base: zenkutsu-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 14, dir: s, pos: [0.1, 3.7], base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Vire 90° à esquerda, de costas para a frente inicial, e varra para baixo", en: "Turn 90° left, with your back to the starting front, and sweep down" } }
+  - { n: 15, dir: s, pos: [0.1, 2.7], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 16, dir: s, pos: [0.1, 1.7], base: zenkutsu-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari chudan oi-zuki", texto: { pt: "Avance e soque no tronco", en: "Step in and punch to the torso" } }
+  - { n: 17, dir: s, pos: [0.1, 0.7], base: zenkutsu-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi chudan oi-zuki", texto: { pt: "Avance, soque no tronco e solte o kiai", en: "Step in, punch to the torso and kiai" }, kiai: true }
+  - { n: 18, dir: o, giro: -270, pos: [-0.45, 0], base: kokutsu-dachi, lado: esq, tecnica: shuto-uke, nome: "Hidari chudan shuto-uke", texto: { pt: "Gire 270° pela esquerda e defenda com a mão em faca, peso na perna de trás", en: "Turn 270° over your left side and block with the knife hand, weight on the back leg" } }
+  - { n: 19, dir: no, pos: [-1.2, 0.3], base: kokutsu-dachi, lado: dir, tecnica: shuto-uke, nome: "Migi chudan shuto-uke", texto: { pt: "Avance em diagonal, 45° à direita, com a mão em faca", en: "Step diagonally, 45° to the right, with the knife hand" } }
+  - { n: 20, dir: l, pos: [-0.45, 0], base: kokutsu-dachi, lado: dir, tecnica: shuto-uke, nome: "Migi chudan shuto-uke", texto: { pt: "Gire 135° pela direita, para o outro lado, com a mão em faca", en: "Turn 135° over your right side, to the other side, with the knife hand" } }
+  - { n: 21, dir: ne, pos: [0.3, 0.3], base: kokutsu-dachi, lado: esq, tecnica: shuto-uke, nome: "Hidari chudan shuto-uke", texto: { pt: "Avance em diagonal, 45° à esquerda; depois recolha o pé esquerdo e volte ao yoi", en: "Step diagonally, 45° to the left; then draw the left foot back to yoi" } }
+fontes: ["https://www.themartialway.com.au/heian-shodan/", "http://shotokankaratecsl.com/Kata%2001-%20Heian%20Shodan.html", "https://andrebertel.blogspot.com/2022/02/heian-shodan.html", "https://www.youtube.com/watch?v=d64N600oGoM", "https://www.youtube.com/watch?v=MzW1FRhbeiQ", "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/", "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"]
+videos:
+  - { youtube: "Xdx1igUvmlU", duracao: "1:59", canal: "ShotokanTV", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Heian Shodan devagar, padrão JKA", en: "Heian Shodan, slow, JKA standard" } }
+  - { youtube: "2mNYSwQtF_M", duracao: "4:39", canal: "KARATÊ DIGITAL", idioma: pt, estilo: shotokan, titulo: { pt: "Heian Shodan explicado passo a passo", en: "Heian Shodan explained step by step" } }

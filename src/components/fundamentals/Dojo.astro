@@ -1,0 +1,69 @@
+---
+import { classSteps, dojoKun, fu, gi, reiho } from '../../i18n/fundamentals';
+import { tx, type Lang } from '../../i18n/ui';
+import SectionHead from './SectionHead.astro';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+---
+
+<section class="fu-section" id="dojo" aria-labelledby="dojo-title">
+  <SectionHead id="dojo" n={n} title={f('dojo.title')} lead={f('dojo.lead')} />
+
+  <h3 class="dj-h">{f('dojo.reiho')}</h3>
+  <dl class="dj-grid" data-stagger>
+    {reiho.map((r) => <div><dt>{tx(r.title, lang)}</dt><dd class="muted">{tx(r.text, lang)}</dd></div>)}
+  </dl>
+
+  <h3 class="fu-sub">{f('dojo.kun')}</h3>
+  <p class="fu-hint muted">{f('dojo.kunLead')}</p>
+  <ol class="kun" role="list" data-stagger>
+    {dojoKun.map((k) => (
+      <li>
+        <p class="kun-jp kanji" lang="ja">一 {k.jp}</p>
+        <div>
+          <p class="kun-ro" lang="ja-Latn">Hitotsu, {k.romaji}</p>
+          <p class="kun-tr">{tx(k.text, lang)}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <h4 class="dj-h4">{f('dojo.kunKyokushin')}</h4>
+  <p class="muted">{f('dojo.kunKyokushinBody')}</p>
+
+  <h3 class="fu-sub">{f('dojo.gi')}</h3>
+  <ul class="gi">{gi.map((x) => <li>{tx(x, lang)}</li>)}</ul>
+
+  <h3 class="fu-sub">{f('dojo.class')}</h3>
+  <p class="fu-hint muted">{f('dojo.classLead')}</p>
+  <ol class="cls" role="list" data-stagger>
+    {classSteps.map((s, i) => (
+      <li>
+        <span class="cls-n" aria-hidden="true">{i + 1}</span>
+        <h4 class="display">{tx(s.title, lang)}</h4>
+        <p class="muted">{tx(s.text, lang)}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .dj-h { font-size: var(--step-2); margin-bottom: var(--space-4); }
+  .dj-h4 { font-weight: 700; margin-block: var(--space-4) var(--space-1); }
+  .dj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4); }
+  .dj-grid > div { border-top: 1px solid var(--line); padding-top: var(--space-3); }
+  .dj-grid dt { font-weight: 650; margin-bottom: var(--space-1); }
+  .dj-grid dd { margin: 0; }
+  .kun { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
+  .kun li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2) var(--space-5); align-items: center; padding-block: var(--space-3); border-top: 1px solid var(--line); }
+  .kun-jp { font-size: var(--step-1); line-height: 1.4; }
+  .kun-ro { font-size: var(--step--1); color: var(--muted); }
+  .kun-tr { font-weight: 600; }
+  .gi { padding-left: 1.2em; display: grid; gap: var(--space-2); margin-top: var(--space-4); max-width: 65ch; }
+  .cls { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
+  .cls li { border-top: 2px solid var(--text); padding-top: var(--space-3); }
+  .cls-n { font-family: var(--font-display); font-size: var(--step-2); line-height: 1; color: var(--muted); }
+  .cls h4 { font-size: var(--step-1); margin-block: var(--space-1) var(--space-2); }
+  @media (max-width: 760px) { .kun li { grid-template-columns: minmax(0, 1fr); } }
+</style>

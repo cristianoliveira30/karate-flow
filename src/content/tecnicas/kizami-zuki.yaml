@@ -1,0 +1,42 @@
+nome: Kizami-zuki
+kanji: 刻み突き
+traducao: { pt: "Soco com a mão da frente", en: "Jab" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Kizami-tsuki", "Jab do karatê"]
+superficie: { pt: "Seiken: os nós do indicador e do médio", en: "Seiken: the knuckles of the index and middle fingers" }
+descricao: { pt: "Soco com a mão que já está na frente, a mais perto do alvo. É um dos mais rápidos do karatê: serve para marcar primeiro, medir a distância ou abrir caminho para o gyaku-zuki.", en: "A punch with the hand that is already in front, the one closest to the target. It is one of karate’s fastest: use it to land first, to measure distance or to open the way for gyaku-zuki." }
+bases: [kumite-dachi, zenkutsu-dachi, moto-dachi]
+transicoes:
+  - { id: kizami-zuki-entrada, de: media/neutro, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [pe-da-frente-livre] }
+  - { id: kizami-zuki-antecipa, de: ataque-em-linha/defesa, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [deai] }
+  - { id: kizami-zuki-linha, de: media/neutro, para: ataque-em-linha/ataque, alvo: jodan, estilos: [shotokan, goju-ryu] }
+  - id: kizami-zuki-finta
+    de: media/neutro
+    para: guarda-aberta/ataque
+    alvo: jodan
+    passos:
+      - texto: { pt: "Solte a mão da frente em direção ao rosto, rápido e sem jogar o peso", en: "Send the front hand toward the face, fast and without throwing your weight" }
+      - texto: { pt: "Veja a guarda dele subir", en: "Watch their guard go up" }
+        erro: { pt: "Fazer uma finta sem vontade: se não parece um soco, ele não reage", en: "Feinting lazily: if it does not look like a punch, they do not react" }
+      - texto: { pt: "Ataque a barriga ou as costelas antes que a mão desça", en: "Attack the stomach or the ribs before the hand comes down" }
+        detalhe: { pt: "No Kyokushin a finta no rosto é permitida, mas encostar é falta", en: "In Kyokushin a feint to the face is allowed, but touching is a foul" }
+passos:
+  - texto: { pt: "Em guarda, relaxe o ombro e a mão da frente", en: "In guard, relax the front shoulder and hand" }
+    erro: { pt: "Puxar a mão antes de socar: entrega o golpe", en: "Pulling the hand back before punching: it gives you away" }
+  - texto: { pt: "Empurre com a perna de trás e deslize o pé da frente", en: "Push with the back leg and slide the front foot forward" }
+    detalhe: { pt: "A mão sai um instante antes do pé, para ele não ler o movimento do corpo", en: "The hand leaves an instant before the foot, so they cannot read your body" }
+  - texto: { pt: "Estenda o braço e vire o ombro da frente para o alvo, com a outra mão protegendo", en: "Extend the arm and turn the front shoulder to the target, the other hand protecting you" }
+  - texto: { pt: "Volte para a guarda na hora, ou emende o gyaku-zuki", en: "Return to guard at once, or follow with gyaku-zuki" }
+    erro: { pt: "Deixar o braço esticado: ele agarra, varre ou contra-ataca", en: "Leaving the arm out: they grab it, sweep you or counter" }
+nos_estilos:
+  shotokan: { pt: "Ataque de um golpe só, com o corpo todo projetado e um deslize longo.", en: "A one-shot attack, the whole body launched forward with a long slide." }
+  kyokushin: { pt: "No knockdown a mão da frente bate no peito e no ombro; no rosto, só como finta.", en: "In knockdown the front hand hits the chest and shoulder; at the face it is only a feint." }
+vitais: [nariz, queixo]
+tradicional: { pt: "Bate primeiro, no nariz ou no queixo, no instante em que ele avança. Sozinho, raramente para alguém: o golpe pesado vem logo atrás. No rosto do parceiro, pare antes de tocar.", en: "It hits first, on the nose or chin, the instant they step in. Alone it seldom stops anyone: the heavy strike comes right behind it. At a partner’s face, stop before contact." }
+contras: [nagashi-uke, age-uke, tai-sabaki, osae-uke]
+encadeia: [gyaku-zuki, mawashi-geri, ashi-barai]
+videos:
+  - { youtube: J0OiCTJULUo, duracao: "11:10", canal: "Karatê Gabriche", idioma: pt, titulo: { pt: "Kizami-zuki na prática: distância e tempo", en: "Kizami-zuki in practice: distance and timing" } }
+  - { youtube: tvutu7Sfmcs, duracao: "13:25", canal: "Karate Dojo waKu", idioma: en, titulo: { pt: "Cinco dicas para o kizami-zuki", en: "Five tips for kizami-zuki" } }

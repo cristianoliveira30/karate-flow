@@ -1,0 +1,38 @@
+nome: Kakiwake-uke
+kanji: 掻き分け受け
+traducao: { pt: "Defesa que separa", en: "Wedge block" }
+tipo: uke
+estilos: [shotokan, kyokushin]
+nivel: 2
+apelidos: ["Kakewake-uke", "Defesa em cunha"]
+superficie: { pt: "Os dois antebraços", en: "Both forearms" }
+descricao: { pt: "Os braços entram juntos pelo meio e se abrem, como quem afasta uma cortina. Serve para separar as mãos de quem agarra a gola ou empurra com as duas mãos.", en: "The arms enter together through the middle and spread, like someone parting a curtain. It separates the hands of a person grabbing your collar or pushing with both hands." }
+bases: [kokutsu-dachi, zenkutsu-dachi]
+transicoes:
+  - id: kakiwake-uke-solta-a-gola
+    de: agarre/defesa
+    para: guarda-aberta/ataque
+    passos:
+      - texto: { pt: "Ele segura sua gola com as duas mãos: abaixe o queixo e firme a base", en: "They hold your collar with both hands: tuck your chin and set your stance" }
+      - texto: { pt: "Suba os antebraços cruzados por dentro dos braços dele", en: "Drive the crossed forearms up inside their arms" }
+      - texto: { pt: "Abra para os lados e para baixo, girando os punhos, e contra-ataque pelo centro", en: "Spread them out and down, rotating the wrists, and counter through the center" }
+        detalhe: { pt: "No treino, a pegada é só na gola. Mãos no pescoço, apenas com professor por perto e sem apertar", en: "In training, hold only the collar. Hands on the neck only with a teacher present, and without squeezing" }
+  - { id: kakiwake-uke-abre-a-guarda, de: curta/neutro, para: guarda-aberta/ataque, exige: [mao-na-guarda] }
+  - { id: kakiwake-uke-contra-empurrao, de: pressao/defesa, para: guarda-aberta/ataque, exige: [deai] }
+passos:
+  - texto: { pt: "Cruze os antebraços na frente do peito, com os cotovelos para baixo", en: "Cross your forearms in front of the chest, elbows down" }
+  - texto: { pt: "Entre pelo espaço entre os braços dele", en: "Enter the space between their arms" }
+    erro: { pt: "Tentar abrir por fora: você briga contra os dois braços ao mesmo tempo", en: "Trying from the outside: you fight both arms at once" }
+  - texto: { pt: "Gire os antebraços e abra só até a largura dos ombros", en: "Rotate the forearms and open only to shoulder width" }
+    detalhe: { pt: "A força vem do quadril que desce, não de empurrar com os ombros", en: "The power comes from the hips sinking, not from pushing with the shoulders" }
+    erro: { pt: "Abrir demais: agora quem está com o centro livre é você", en: "Opening too wide: now you are the one with an open center" }
+  - texto: { pt: "Ataque pelo meio antes que as mãos dele voltem", en: "Attack through the middle before their hands come back" }
+nos_estilos:
+  shotokan: { pt: "No Heian Yondan é lento, na altura do peito, em kokutsu-dachi, e o chute frontal vem logo depois.", en: "In Heian Yondan it is slow, at chest height, in kokutsu-dachi, and the front kick follows right away." }
+  kyokushin: { pt: "No Pinan Sono Yon os punhos cruzados se abrem para baixo, em zenkutsu-dachi, também devagar.", en: "In Pinan Sono Yon the crossed fists part downward, in zenkutsu-dachi, also slowly." }
+tradicional: { pt: "É a resposta às duas mãos na gola ou no pescoço. Abrir os braços dele é só a metade: o chute sai na mesma hora, como no kata, ou o joelho, se ele estiver perto demais. Mãos apertando o pescoço podem fazer desmaiar em segundos, então não espere. No treino, ninguém aperta.", en: "It is the answer to two hands on the collar or neck. Opening their arms is only half of it: the kick goes at once, as in the kata, or the knee if they are too close. Hands squeezing the neck can put a person out in seconds, so do not wait. In training, nobody squeezes." }
+contras: [hiza-geri, mae-geri]
+encadeia: [mae-geri, hiza-geri, morote-zuki]
+videos:
+  - { youtube: "ZQrQJSX7Ul4", duracao: "1:58", canal: "AULAS DE KARATE", idioma: pt, estilo: shotokan, titulo: { pt: "Aplicação do kakiwake-uke", en: "Applying kakiwake-uke" } }
+  - { youtube: "njImxB20Q1k", duracao: "0:33", canal: "AULAS DE KARATE", idioma: pt, estilo: shotokan, titulo: { pt: "Kakiwake-uke na altura do peito", en: "Kakiwake-uke at chest height" } }

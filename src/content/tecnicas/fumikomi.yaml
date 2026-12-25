@@ -1,0 +1,51 @@
+nome: Fumikomi
+kanji: 踏み込み
+traducao: { pt: "Pisão", en: "Stomp kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: [Fumikomi-geri, Stomping kick]
+superficie: { pt: "Kakato (calcanhar) ou sokuto (borda de fora do pé)", en: "Kakato (heel) or sokuto (outer edge of the foot)" }
+wkf: false
+descricao: { pt: "O joelho sobe e o pé desce com o peso do corpo, no pé ou na perna dele. Serve para soltar um agarre e prender o adversário no chão enquanto a mão trabalha.", en: "The knee rises and the foot comes down with your body weight on their foot or leg. It breaks a grab and pins the opponent to the floor while the hands work." }
+bases: [kiba-dachi, shiko-dachi]
+transicoes:
+  - id: fumikomi-costas
+    de: costas/defesa
+    para: desequilibrado/ataque
+    alvo: gedan
+    passos:
+      - texto: { pt: "Ele abraçou você por trás: dobre os joelhos e abaixe o peso", en: "They have hugged you from behind: bend your knees and drop your weight" }
+      - texto: { pt: "Suba o joelho e desça o calcanhar no peito do pé dele, raspando a canela no caminho", en: "Lift the knee and drive the heel onto their instep, scraping the shin on the way" }
+        detalhe: { pt: "O peito do pé tem ossos finos: no treino, pise ao lado do pé do parceiro", en: "The instep has thin bones: in training, stomp beside your partner’s foot" }
+      - texto: { pt: "Quando o abraço afrouxar, gire de frente e saia ou continue com o cotovelo", en: "When the hug loosens, turn to face them and leave, or continue with the elbow" }
+  - { id: fumikomi-soltar, de: agarre/defesa, para: guarda-aberta/ataque, alvo: gedan }
+  - { id: fumikomi-prende-pe, de: agarre/ataque, para: desequilibrado/ataque, alvo: gedan, estilos: [shotokan, goju-ryu], exige: [hikite] }
+  - id: fumikomi-final
+    de: caido/ataque
+    para: null
+    alvo: chudan
+    estilos: [shotokan, goju-ryu]
+    passos:
+      - texto: { pt: "Ele caiu: fique ao lado do tronco, longe das pernas dele", en: "They are down: stand beside the torso, clear of their legs" }
+      - texto: { pt: "Suba o joelho e olhe o alvo, com a guarda pronta", en: "Lift the knee and look at the target, guard ready" }
+      - texto: { pt: "Desça o pé e pare a um palmo do corpo", en: "Bring the foot down and stop a hand’s width from the body" }
+        detalhe: { pt: "É treino de kata e defesa pessoal, sempre sem contato. Chutar quem está caído é proibido na WKF e no Kyokushin", en: "This is kata and self-defense practice, always without contact. Kicking a downed opponent is forbidden in WKF and Kyokushin" }
+passos:
+  - texto: { pt: "Suba o joelho bem alto na frente do corpo, com o pé dobrado", en: "Lift the knee high in front of the body, foot flexed" }
+    erro: { pt: "Bater o pé no chão sem subir o joelho: faz barulho e não faz efeito", en: "Slapping the floor without lifting the knee: noise and no effect" }
+  - texto: { pt: "Desça o calcanhar em linha reta sobre o pé ou a canela dele", en: "Drive the heel straight down onto their foot or shin" }
+    detalhe: { pt: "O joelho é articulação: não pise nele no treino, nem devagar", en: "The knee is a joint: don’t stomp on it in training, not even slowly" }
+  - texto: { pt: "Assente o peso junto com o pé e caia já na base, com os joelhos dobrados", en: "Let your weight settle with the foot and land in stance, knees bent" }
+    detalhe: { pt: "É o peso do corpo que machuca, não a força da perna", en: "It is body weight that does the damage, not leg strength" }
+  - texto: { pt: "Use a mão ou o cotovelo no mesmo tempo, enquanto o pé dele está preso", en: "Use the hand or elbow in the same beat, while their foot is pinned" }
+nos_estilos:
+  shotokan: { pt: "É marca de Heian Sandan: três pisadas seguidas, cada uma caindo em kiba-dachi com o cotovelo.", en: "It is a landmark of Heian Sandan: three stomps in a row, each landing in kiba-dachi with the elbow." }
+vitais: [peito-do-pe, canela, coxa]
+tradicional: { pt: "Mira o que está perto e ele não vê: o peito do pé, a canela, a coxa. Não se pisa em quem está no chão e parou de atacar: isso já não é defesa. No treino, o pé desce ao lado do parceiro.", en: "It aims at what is close and unseen: the instep, the shin, the thigh. Don’t stomp on someone who is down and has stopped attacking: that is no longer defense. In training, the foot lands beside your partner." }
+contras: [tai-sabaki, yori-ashi]
+encadeia: [hiji-ate, uraken-uchi, tettsui-uchi, ashi-barai]
+videos:
+  - { youtube: hL2Zj3YhRk8, duracao: "1:44", canal: "Artes Marciais em Foco", idioma: pt, titulo: { pt: "O que é o fumikomi-geri", en: "What fumikomi-geri is" } }
+  - { youtube: FJvd_xZ9mdY, duracao: "6:31", canal: "Coisas de Karateca", idioma: pt, titulo: { pt: "Por que fumikomi e kansetsu-geri não são a mesma coisa", en: "Why fumikomi and kansetsu-geri are not the same" } }
+  - { youtube: maO7FrMRkts, duracao: "9:11", canal: "Jundokan -Lakeshore Karate", idioma: en, estilo: goju-ryu, titulo: { pt: "Kansetsu-geri e fumikomi-geri no Goju-ryu", en: "Kansetsu-geri and fumikomi-geri in Goju-ryu" } }

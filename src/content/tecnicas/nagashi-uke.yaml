@@ -1,0 +1,46 @@
+nome: Nagashi-uke
+kanji: 流し受け
+traducao: { pt: "Defesa que deixa passar", en: "Flowing block" }
+tipo: uke
+estilos: [shotokan, goju-ryu]
+nivel: 2
+apelidos: ["Te nagashi-uke", "Defesa fluida"]
+superficie: { pt: "Palma da mão ou antebraço", en: "Palm of the hand or forearm" }
+descricao: { pt: "Nagashi vem de fazer fluir: a mão acompanha o soco e o desvia só o bastante para passar ao lado da cabeça. O corpo gira junto e já entra com o contra-ataque.", en: "Nagashi comes from letting something flow: the hand rides the punch and diverts it just enough to slip past the head. The body turns with it and is already moving in to counter." }
+bases: [kumite-dachi, zenkutsu-dachi, kiba-dachi]
+transicoes:
+  - { id: nagashi-uke-entrando, de: ataque-em-linha/defesa, para: lateral/ataque, exige: [deai] }
+  - id: nagashi-uke-ultima-hora
+    de: guarda-aberta/defesa
+    para: ataque-neutralizado/ataque
+    exige: [fim-do-ataque]
+    passos:
+      - texto: { pt: "Sua mão da frente saiu do lugar e o soco vem: use a de trás, que está perto do rosto", en: "Your front hand is out of place and the punch is coming: use the rear one, close to your face" }
+      - texto: { pt: "Varra o punho dele com a palma, da sua bochecha para o ombro oposto", en: "Sweep their fist with the palm, from your cheek toward the opposite shoulder" }
+      - texto: { pt: "Gire a cabeça e o ombro para fora da linha ao mesmo tempo", en: "Turn head and shoulder off the line at the same time" }
+        erro: { pt: "Confiar só na mão: se ela falhar, o rosto continua no caminho", en: "Trusting only the hand: if it misses, your face is still in the way" }
+  - { id: nagashi-uke-contra-o-contra, de: ataque-neutralizado/defesa, para: curta/neutro }
+  - id: nagashi-uke-de-lado
+    de: lateral/defesa
+    para: media/neutro
+    passos:
+      - texto: { pt: "Ele está no seu ângulo: vire primeiro o rosto para enxergar o golpe", en: "They are at your angle: turn your face first so you can see the strike" }
+      - texto: { pt: "Passe a palma junto ao ombro e leve o soco para trás de você", en: "Pass your palm by the shoulder and carry the punch behind you" }
+      - texto: { pt: "Gire os pés até ficar de frente e refaça a guarda", en: "Turn your feet until you face them and rebuild your guard" }
+passos:
+  - texto: { pt: "Mantenha a mão perto do rosto ou do ombro, aberta e solta", en: "Keep the hand near your face or shoulder, open and loose" }
+  - texto: { pt: "Encoste na lateral do punho ou do antebraço dele quando o soco estiver quase chegando", en: "Touch the side of their wrist or forearm when the punch has almost arrived" }
+    erro: { pt: "Ir buscar o soco lá na frente: a guarda abre e a finta funciona", en: "Reaching far out for the punch: your guard opens and a feint works" }
+  - texto: { pt: "Guie o golpe para trás, ao lado da sua orelha, enquanto o corpo gira", en: "Guide the strike past your ear while the body turns" }
+    detalhe: { pt: "Não bata no braço dele. Quanto menos força, mais ele avança no vazio", en: "Don’t hit the arm. The less force you use, the further they fall into empty space" }
+  - texto: { pt: "Bata com a outra mão no mesmo tempo da defesa", en: "Strike with the other hand in the same beat as the block" }
+nos_estilos:
+  shotokan: { pt: "Aparece alto no Tekki Shodan, junto do rosto. No kumite, é a mão de trás que limpa o jab enquanto a da frente soca.", en: "It appears high in Tekki Shodan, by the face. In kumite the rear hand clears the jab while the front hand punches." }
+  goju-ryu: { pt: "Não costuma estar nas listas básicas com esse nome. A ideia é a mesma: deixar o golpe passar, com o antebraço conduzindo para o lado da cabeça.", en: "It is not usually on the basic lists under this name. The idea is the same: let the strike pass, with the forearm leading it to the side of the head." }
+tradicional: { pt: "A palma tira o golpe do rosto e não descola do braço, enquanto a outra mão já bate. Defender e atacar são um tempo só. De perto, ela também limpa o braço que ficou entre você e o alvo. Tire a cabeça da linha junto: um golpe de verdade não para antes.", en: "The palm takes the strike off your face and stays on the arm, while the other hand is already hitting. Defending and attacking are a single beat. Up close, it also clears the arm left between you and the target. Move your head off the line too: a real strike does not stop short." }
+contras: [mawashi-geri, uraken-uchi]
+encadeia: [kizami-zuki, gyaku-zuki, uraken-uchi]
+videos:
+  - { youtube: "3EICm98v46Q", duracao: "5:53", canal: "Professor Natal", idioma: pt, titulo: { pt: "Nagashi-uke e haishu-uchi: defesa e contra-ataque", en: "Nagashi-uke and haishu-uchi: block and counter" } }
+  - { youtube: "abruMHDmx8M", duracao: "4:41", canal: "Avi Rokah", idioma: en, titulo: { pt: "Nagashi-uke: acompanhar o ataque para contra-atacar", en: "Nagashi-uke: riding the attack to counter" } }
+  - { youtube: "mBWtUsGdAuc", duracao: "6:23", canal: "Karatê Gabriche", idioma: pt, titulo: { pt: "Nagashi-uke baixo (gedan)", en: "Low nagashi-uke (gedan)" } }

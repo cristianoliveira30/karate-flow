@@ -1,0 +1,39 @@
+nome: Age-uke
+kanji: 揚げ受け
+traducao: { pt: "Defesa ascendente", en: "Rising block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Jodan-uke", "Jodan age-uke", "Defesa alta"]
+superficie: { pt: "Antebraço, perto do punho", en: "Forearm, close to the wrist" }
+descricao: { pt: "O antebraço sobe na diagonal e desvia para cima um ataque ao rosto. Bem feito, ele também levanta o braço do adversário e deixa as costelas dele abertas.", en: "The forearm rises at an angle and sends an attack to the face upward. Done well, it also lifts the opponent’s arm and leaves their ribs open." }
+bases: [zenkutsu-dachi, sanchin-dachi, kumite-dachi]
+transicoes:
+  - { id: age-uke-desvia, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque }
+  - id: age-uke-entrando
+    de: ataque-em-linha/defesa
+    para: guarda-aberta/ataque
+    exige: [deai]
+    passos:
+      - texto: { pt: "Assim que o soco sai, avance em vez de recuar", en: "As soon as the punch starts, step in instead of back" }
+      - texto: { pt: "Encontre o braço dele ainda dobrado e suba o antebraço por baixo", en: "Meet the arm while it is still bent and drive your forearm up from below" }
+        erro: { pt: "Entrar com o braço baixo: o soco chega antes da defesa", en: "Stepping in with the arm low: the punch arrives before the block" }
+      - texto: { pt: "Com o braço dele no alto, contra-ataque o tronco com a outra mão", en: "With their arm up high, counter to the torso with your other hand" }
+  - { id: age-uke-sob-pressao, de: pressao/defesa, para: ataque-neutralizado/ataque, exige: [fim-do-ataque] }
+passos:
+  - texto: { pt: "Leve o braço que defende para cima pelo centro do corpo, passando por fora do outro braço", en: "Bring the blocking arm up through the center of the body, passing outside the other arm" }
+  - texto: { pt: "Suba até o antebraço ficar um punho acima da testa e à frente dela", en: "Rise until the forearm is one fist above the forehead and in front of it" }
+    detalhe: { pt: "O cotovelo fica mais baixo que o punho: o golpe escorrega como água em um telhado", en: "The elbow stays lower than the fist: the strike slides off like water on a roof" }
+    erro: { pt: "Parar com o braço na frente dos olhos: você não vê o próximo ataque", en: "Stopping with the arm in front of your eyes: you can’t see the next attack" }
+  - texto: { pt: "Gire o antebraço no contato e puxe a outra mão para o lado do corpo", en: "Rotate the forearm on contact and pull the other hand back to your side" }
+  - texto: { pt: "Contra-ataque logo, enquanto o braço dele ainda está no alto", en: "Counter at once, while their arm is still up" }
+nos_estilos:
+  shotokan: { pt: "Em zenkutsu-dachi, com o quadril de lado (hanmi). São três seguidos no Heian Shodan, o primeiro dos Heian.", en: "In zenkutsu-dachi, with the hips turned to the side (hanmi). There are three in a row in Heian Shodan, the first of the Heian." }
+  goju-ryu: { pt: "Muitas escolas dizem só jodan-uke. É feito na base curta sanchin, com o passo em curva, como na abertura do Gekisai.", en: "Many schools simply say jodan-uke. It is done in the short sanchin stance with a curved step, as in the opening of Gekisai." }
+  kyokushin: { pt: "O programa chama de jodan-uke. É treinado no kihon e nos katas; na luta do estilo o soco no rosto é falta, então ele serve mais para a defesa pessoal.", en: "The syllabus calls it jodan-uke. It is drilled in kihon and kata; in the style’s fighting a punch to the face is a foul, so its main use is self-defense." }
+tradicional: { pt: "Motobu Choki ensinava que a mão que recebe precisa virar ataque na hora. De perto, uma mão puxa o braço dele e o antebraço que sobe bate embaixo do queixo. Com parceiro, suba devagar e pare antes do pescoço e do rosto.", en: "Motobu Choki taught that the hand that receives must turn into an attack at once. Up close, one hand pulls their arm and the rising forearm strikes under the chin. With a partner, rise slowly and stop short of the neck and face." }
+contras: [mae-geri, gyaku-zuki]
+encadeia: [gyaku-zuki, mae-geri]
+videos:
+  - { youtube: "58DHzmZh1Lk", duracao: "11:10", canal: "Yoshizo Machida", idioma: pt, estilo: shotokan, titulo: { pt: "Age-uke explicado por Yoshizo Machida", en: "Age-uke explained by Yoshizo Machida" } }
+  - { youtube: "2Ps9nZsrGYw", duracao: "3:18", canal: "Fiore Tartaglia", idioma: en, estilo: shotokan, titulo: { pt: "Como fazer o age-uke", en: "How to do age-uke" } }

@@ -1,0 +1,25 @@
+nome: "Seienchin"
+kanji: "征遠鎮"
+estilo: kyokushin
+significado: { pt: "Dominar o que está longe", en: "Subdue the distant" }
+ordem: 15
+nivel: 3
+movimentos: 30
+apelidos: ["Seiunchin", "制引戦"]
+descricao: { pt: "Um kata de pernas, sem chutes. A mesma sequência lenta abre três diagonais: baixar os braços, recolher, enganchar, puxar e furar com os dedos. No fim, os cotovelos sobem em base de gato, como quem se solta de um abraço por trás.", en: "A kata for the legs, with no kicks. The same slow sequence opens three diagonals: lower the arms, scoop, hook, pull and spear with the fingers. Near the end the elbows rise in cat stance, like breaking free from a bear hug." }
+origem: { pt: "Veio do Goju-ryu, que Oyama treinou com Nei-Chu So. A escrita antiga, 制引戦, fala em controlar e puxar. De quem Chojun Miyagi o aprendeu ainda se discute. Em algumas organizações, como a IFK, o final ganhou um chute com salto. A contagem de 30 vem de um guia da linha Hollander.", en: "It came from Goju-ryu, which Oyama trained with Nei-Chu So. The older spelling, 制引戦, speaks of controlling and pulling. Who taught it to Chojun Miyagi is still debated. In some organizations, such as the IFK, the ending gained a jumping kick. The count of 30 comes from a guide in the Hollander line." }
+observe:
+  - { pt: "Fique baixo: a altura da cabeça quase não muda", en: "Stay low: the height of the head hardly changes" }
+  - { pt: "Nos trechos lentos, o ar sai junto com o movimento", en: "In the slow passages, the breath goes out with the movement" }
+bunkai: { pt: "Segundo a IFK, a abertura responde a quem aperta a sua garganta com os dedos. No meio há uma projeção por cima dos ombros, o kata-guruma, feita em kiba-dachi, e há uma cotovelada na boca do estômago de quem tenta abraçar você. Garganta e projeção, só com professor e sem força.", en: "According to the IFK, the opening answers someone squeezing your throat with their fingers. In the middle there is a throw over the shoulders, kata-guruma, done in kiba-dachi, and there is an elbow to the pit of the stomach of someone trying to wrap you up. Throat grabs and throws only with a teacher and without force." }
+equivalentes: [seiyunchin]
+tecnicas: [gedan-barai, kake-uke, nukite, hiji-ate, uchi-uke, age-uke, soto-uke, uraken-uchi, age-zuki]
+bases: [kiba-dachi, zenkutsu-dachi, kokutsu-dachi, sanchin-dachi, neko-ashi-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/seienchin.html"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+  - "https://seikikan-karatedo.com/about-karate/kata/"
+videos:
+  - { youtube: "LsXnViP9xWs", duracao: "2:00", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Seienchin completo", en: "Seienchin, full kata" } }

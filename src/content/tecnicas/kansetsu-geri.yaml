@@ -1,0 +1,35 @@
+nome: Kansetsu-geri
+kanji: 関節蹴り
+traducao: { pt: "Chute na articulação", en: "Joint kick" }
+tipo: keri
+estilos: [goju-ryu, kyokushin]
+nivel: 3
+apelidos: [Kansetsu yoko-geri, Gedan sokuto-geri]
+superficie: { pt: "Sokuto: a borda de fora do pé", en: "Sokuto: the outer edge of the foot" }
+wkf: false
+descricao: { pt: "Chute lateral baixo contra o joelho, para derrubar a base de quem ataca. ATENÇÃO: pode romper ligamentos e é proibido em competição; treine só no ar ou no aparador, nunca no joelho do parceiro.", en: "A low side kick against the knee, to take the base from an attacker. WARNING: it can tear ligaments and is forbidden in competition; train it only in the air or on a pad, never on a partner’s knee." }
+bases: [sanchin-dachi, neko-ashi-dachi, tsuru-ashi-dachi]
+transicoes:
+  - { id: kansetsu-geri-contra, de: ataque-neutralizado/ataque, para: desequilibrado/ataque, alvo: gedan, exige: [fim-do-ataque, joelho-alto] }
+  - { id: kansetsu-geri-soltar, de: agarre/defesa, para: desequilibrado/ataque, alvo: gedan, exige: [joelho-alto] }
+  - { id: kansetsu-geri-freio, de: pressao/defesa, para: media/neutro, alvo: gedan, exige: [joelho-alto] }
+  - { id: kansetsu-geri-kakie, de: kakie/neutro, para: desequilibrado/ataque, alvo: gedan, estilos: [goju-ryu], exige: [antebraco-colado] }
+passos:
+  - texto: { pt: "Controle o braço ou o espaço dele primeiro: quem chuta baixo fica com o rosto perto", en: "Control their arm or the space first: a low kick leaves your face close" }
+  - texto: { pt: "Suba o joelho na frente do corpo e vire a borda do pé para fora", en: "Lift the knee in front of the body and turn the edge of the foot outward" }
+    detalhe: { pt: "Joelho alto dá peso à descida e esconde o alvo", en: "A high knee adds weight to the drop and hides the target" }
+  - texto: { pt: "Empurre para baixo e para a frente em diagonal, com a borda do pé, parando antes do alvo", en: "Thrust down and forward on a diagonal with the edge of the foot, stopping short of the target" }
+    detalhe: { pt: "Com parceiro, marque a distância a um palmo do joelho e pare ali. Contato, só no aparador", en: "With a partner, mark the distance a hand’s width from the knee and stop there. Contact is for pads only" }
+    erro: { pt: "Treinar com velocidade perto da perna de alguém: basta um passo dele para virar lesão", en: "Training at speed near someone’s leg: one step from them is enough to cause an injury" }
+  - texto: { pt: "Recolha o joelho e pise em base firme, com as mãos ainda controlando", en: "Pull the knee back and step into a firm stance, hands still in control" }
+    erro: { pt: "Deixar o peso cair junto com o pé e perder a base", en: "Letting your weight fall with the foot and losing your stance" }
+nos_estilos:
+  goju-ryu: { pt: "É um chute de kata: Sanseru é conhecido por ele, e Seisan e Kururunfa também o têm. Fica para kata, bunkai (aplicação) e defesa pessoal.", en: "It is a kata kick: Sanseru is known for it, and Seisan and Kururunfa have it too. It stays in kata, bunkai (application) and self-defense." }
+  kyokushin: { pt: "Faz parte do kihon, chutado no ar. Na luta é falta: chute na articulação do joelho é proibido, de frente ou de lado.", en: "It is part of kihon, kicked in the air. In a fight it is a foul: kicks to the knee joint are banned, from the front or the side." }
+vitais: [joelho]
+tradicional: { pt: "Chute de perto e baixo, em geral com o braço dele já preso, para tirar a base de quem ataca. A lesão pode ser para sempre: só se justifica diante de um perigo grave. No treino, pare antes, porque joelho de parceiro não se testa.", en: "A kick from close in and low, usually with their arm already held, to take the base from an attacker. The injury can be permanent: only serious danger justifies it. In training, stop short, because you don’t test a partner’s knee." }
+contras: [sune-uke, tai-sabaki, yori-ashi]
+encadeia: [hiji-ate, gyaku-zuki, shuto-uchi]
+videos:
+  - { youtube: J8u-5QCbv_Y, duracao: "11:48", canal: "Professor Natal", idioma: pt, titulo: { pt: "Aula de kansetsu yoko-geri", en: "Kansetsu yoko-geri lesson" } }
+  - { youtube: g-CdA_IFeQ8, duracao: "7:03", canal: "Goju Ninja", idioma: en, estilo: goju-ryu, titulo: { pt: "O kansetsu-geri no karatê tradicional", en: "Kansetsu-geri in traditional karate" } }

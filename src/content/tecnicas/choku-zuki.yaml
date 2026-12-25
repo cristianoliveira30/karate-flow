@@ -1,0 +1,35 @@
+nome: Choku-zuki
+kanji: 直突き
+traducao: { pt: "Soco direto", en: "Straight punch" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Soco parado", "Seiken-tsuki", "Seiken chudan-tsuki"]
+superficie: { pt: "Seiken: os nós do indicador e do médio", en: "Seiken: the knuckles of the index and middle fingers" }
+descricao: { pt: "O primeiro soco que se aprende: em linha reta, sem dar passo, com a outra mão voltando para o corpo. Tudo o que você acertar aqui (punho, cotovelo, ombro) vai aparecer nos outros socos.", en: "The first punch you learn: a straight line, no step, the other hand coming back to the body. Everything you get right here (fist, elbow, shoulder) shows up in the other punches." }
+bases: [hachiji-dachi, heiko-dachi, sanchin-dachi, kiba-dachi]
+transicoes:
+  - { id: choku-zuki-curta, de: curta/neutro, para: null, alvo: chudan, exige: [mao-na-guarda] }
+  - { id: choku-zuki-pressao, de: curta/neutro, para: pressao/ataque, alvo: chudan }
+  - { id: choku-zuki-sequencia, de: pressao/ataque, para: null, alvo: chudan }
+  - { id: choku-zuki-no-chao, de: caido/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu] }
+passos:
+  - texto: { pt: "Fique de frente, ombros baixos, um punho ao lado do corpo com a palma para cima", en: "Face forward, shoulders low, one fist at your side with the palm up" }
+  - texto: { pt: "Feche bem a mão: dedos enrolados, polegar por cima, punho alinhado com o antebraço", en: "Close the hand well: fingers rolled in, thumb on top, wrist in line with the forearm" }
+    erro: { pt: "Dobrar o punho no impacto. É assim que se machuca a mão", en: "Bending the wrist on impact. That is how hands get hurt" }
+  - texto: { pt: "Estenda o braço com o cotovelo raspando no corpo", en: "Extend the arm with the elbow brushing your side" }
+    detalhe: { pt: "O cotovelo fica atrás do punho o caminho todo e a mão só gira no fim", en: "The elbow stays behind the fist all the way and the hand turns only at the end" }
+    erro: { pt: "Abrir o cotovelo para fora: o soco faz curva e perde força", en: "Letting the elbow flare out: the punch curves and loses power" }
+  - texto: { pt: "Puxe a outra mão (hikite) no mesmo tempo e trave o corpo por um instante", en: "Pull the other hand back (hikite) in the same beat and lock the body for an instant" }
+nos_estilos:
+  shotokan: { pt: "Treinado em hachiji-dachi, com o hikite na altura do quadril.", en: "Practiced in hachiji-dachi, with the pulling hand at hip height." }
+  goju-ryu: { pt: "Muito treinado em sanchin-dachi, com o hikite mais alto, junto às costelas, e o corpo enraizado.", en: "Often practiced in sanchin-dachi, with the pulling hand higher, by the ribs, and the body rooted." }
+  kyokushin: { pt: "É o seiken-tsuki do kihon: o hikite volta alto, ao lado do peito.", en: "It is the seiken-tsuki of kihon: the pulling hand comes back high, beside the chest." }
+vitais: [queixo, plexo-solar, costelas-flutuantes]
+tradicional: { pt: "O mesmo soco, com contato: repetido na makiwara, o poste de bater, até o punho, o pulso e a base aguentarem o choque. A mão que volta não volta vazia: segura o braço dele e puxa. Com parceiro, pare antes do queixo.", en: "The same punch, with contact: repeated on the makiwara, the striking post, until fist, wrist and stance can take the shock. The returning hand does not come back empty: it holds their arm and pulls. With a partner, stop short of the chin." }
+contras: [soto-uke, uchi-uke, osae-uke, gedan-barai]
+encadeia: [gyaku-zuki, hiji-ate, mae-geri]
+videos:
+  - { youtube: z32RHFW7yTo, duracao: "5:07", canal: "Helio Arakaki Karate Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Soco e puxada (tsuki e hikite): erros comuns", en: "Punch and pulling hand (tsuki and hikite): common mistakes" } }
+  - { youtube: l9T5Y9ecYXQ, duracao: "11:46", canal: "John Gardiner", idioma: en, estilo: shotokan, titulo: { pt: "Como melhorar o soco direto", en: "Improve your straight punch" } }
+  - { youtube: 84dqzlnFlNY, duracao: "6:51", canal: "Pierre Kauê", idioma: pt, titulo: { pt: "Choku-zuki: base, alinhamento e quadril", en: "Choku-zuki: stance, alignment and hips" } }

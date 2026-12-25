@@ -1,0 +1,5 @@
+nome: { pt: "Ataque em linha", en: "Attack on the line" }
+categoria: iniciativa
+ordem: 1
+papeis: { ataque: { vantagem: 6 }, defesa: { vantagem: 4 } }
+descricao: { pt: "Um dos dois já entrou, em linha reta. Quem ataca quer acertar ou emendar outro golpe; quem defende tem uma fração de segundo para bloquear, sair da linha ou bater junto.", en: "One side has already entered, straight down the line. The attacker wants to land or chain another strike; the defender has a split second to block, leave the line or hit at the same time." }

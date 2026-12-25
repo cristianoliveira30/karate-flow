@@ -1,0 +1,43 @@
+nome: Ashi-barai
+kanji: 足払い
+traducao: { pt: "Rasteira", en: "Foot sweep" }
+tipo: nage
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: [De-ashi-barai, Banda]
+superficie: { pt: "Teisoku: a sola do pé, em concha", en: "Teisoku: the sole of the foot, cupped" }
+descricao: { pt: "A sola do pé varre o pé dele rente ao chão, no instante em que o peso está chegando ou saindo. Não é chute: é tirar o apoio e bater antes de ele se achar.", en: "The sole of the foot sweeps theirs along the floor, at the instant the weight is arriving or leaving. It isn’t a kick: you take the support away and strike before they find it again." }
+bases: [kumite-dachi, zenkutsu-dachi]
+transicoes:
+  - { id: ashi-barai-pe-da-frente, de: media/neutro, para: desequilibrado/ataque, exige: [troca-de-apoio] }
+  - { id: ashi-barai-deai, de: ataque-em-linha/defesa, para: desequilibrado/ataque, exige: [deai, troca-de-apoio] }
+  - { id: ashi-barai-puxando, de: agarre/ataque, para: caido/ataque, estilos: [shotokan, goju-ryu], exige: [hikite, troca-de-apoio] }
+  - { id: ashi-barai-perseguicao, de: pressao/ataque, para: caido/ataque, exige: [ele-recua, troca-de-apoio] }
+  - id: ashi-barai-do-chao
+    de: caido/defesa
+    para: desequilibrado/ataque
+    estilos: [shotokan, goju-ryu]
+    passos:
+      - texto: { pt: "No chão, de lado, espere ele dar um passo na sua direção", en: "On the floor, on your side, wait for them to step toward you" }
+      - texto: { pt: "Enganche um pé atrás do calcanhar dele e empurre a canela com a outra sola", en: "Hook one foot behind their heel and push the shin with the other sole" }
+        detalhe: { pt: "Empurre a canela, abaixo do joelho. No joelho, o mesmo movimento vira lesão", en: "Push the shin, below the knee. On the knee, the same movement becomes an injury" }
+      - texto: { pt: "Quando ele perder o apoio, levante com a guarda alta", en: "When they lose their footing, stand up with a high guard" }
+passos:
+  - texto: { pt: "Observe o pé da frente dele e espere o passo", en: "Watch their front foot and wait for the step" }
+    detalhe: { pt: "O momento é quando o pé está quase pousando: pé plantado não sai do lugar", en: "The moment is when the foot is about to land: a planted foot won’t move" }
+  - texto: { pt: "Vire a sola para dentro e varra rente ao chão, na altura do tornozelo", en: "Turn the sole inward and sweep along the floor at ankle height" }
+    erro: { pt: "Chutar a canela ou o joelho: dói, não derruba e pode lesionar", en: "Kicking the shin or knee: it hurts, doesn’t take them down and can injure" }
+  - texto: { pt: "Leve o pé dele na direção em que já ia, com o quadril empurrando", en: "Carry their foot in the direction it was already going, hips driving" }
+    detalhe: { pt: "Um toque ou puxão no braço, na direção contrária, faz metade do trabalho", en: "A touch or pull on the arm, the opposite way, does half the work" }
+  - texto: { pt: "Pise na hora e solte o soco enquanto ele procura o chão", en: "Step down at once and punch while they look for the floor" }
+    erro: { pt: "Varrer e parar para ver se caiu", en: "Sweeping and stopping to see if they fell" }
+nos_estilos:
+  shotokan: { pt: "Vem quase sempre colado ao gyaku-zuki. A varredura não pontua, mas na WKF um golpe de mão em quem caiu vale 3 pontos.", en: "It almost always comes glued to gyaku-zuki. The sweep doesn’t score, but in WKF a hand technique on a downed opponent is worth 3 points." }
+  kyokushin: { pt: "Sem segurar: só a perna trabalha. Derrubar e marcar na hora um soco para baixo vale waza-ari.", en: "No holding: only the leg works. A takedown followed at once by a focused downward punch scores waza-ari." }
+tradicional: { pt: "A mão que puxou não larga, e o golpe acompanha a queda. Na rua o chão é duro, e uma cabeça que bate nele pode matar: caiu, vá embora. No treino, segure o braço do parceiro até ele estar no tatame.", en: "The hand that pulled keeps its grip, and the strike follows them down. On the street the ground is hard, and a head hitting it can kill: once they are down, leave. In training, hold your partner’s arm until they are on the mat." }
+contras: [yori-ashi, tsugi-ashi, sune-uke]
+encadeia: [gyaku-zuki, mawashi-geri, osoto-gari, tettsui-uchi]
+videos:
+  - { youtube: K7Pi5Z7b47U, duracao: "10:59", canal: "Karatê Õkami", idioma: pt, titulo: { pt: "Ashi-barai com precisão: variações", en: "Precise ashi-barai: variations" } }
+  - { youtube: Q1mkKjYt_j4, duracao: "7:50", canal: "Stafford Shotokan Karate", idioma: en, estilo: shotokan, titulo: { pt: "Introdução às varreduras: tipos, segurança e tempo", en: "Introduction to sweeps: types, safety and timing" } }
+  - { youtube: P6cC2liWuQE, duracao: "5:41", canal: "Jayme Sandall Karate Shotokan", idioma: pt, estilo: shotokan, foco: defesa, titulo: { pt: "Como evitar o ashi-barai", en: "How to avoid ashi-barai" } }

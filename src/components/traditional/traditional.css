@@ -1,0 +1,182 @@
+/* /tradicional/: hard edges, huge type, no fades. Bands change colour with a straight cut. */
+.tk { --lh: 1.04; --hero: 17svh; --ink: var(--bg); --paper: var(--text); --silence: clamp(6rem, 15vw, 13rem); overflow-x: clip; }
+/* capitals with a til or an accent need air above them */
+:lang(pt) .tk { --lh: 1.2; --hero: 14svh; }
+/* the room turned inside out: a section (or cell) whose child reads dark on light */
+.tk-bone { background: var(--paper); }
+.tk-bone > * {
+  --bg: var(--paper); --text: var(--ink); --accent-text: var(--ink);
+  --muted: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 35%, var(--paper));
+  --surface-2: color-mix(in srgb, var(--ink) 14%, var(--paper));
+  color: var(--text);
+}
+.tk h3, .tk h4 { text-wrap: balance; }
+.tk .btn { border-radius: 0; border-width: 2px; border-color: var(--text); min-height: 48px; }
+.tk .btn--primary { border-color: var(--red-strong); }
+.tk-lead { font-size: var(--step-1); line-height: 1.45; max-width: 40ch; }
+.tk-wide { width: min(100% - 2 * var(--space-4), 1480px); margin-inline: auto; }
+
+/* ---- hero ---- */
+.tk-hero { position: relative; min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; overflow: clip; }
+.tk-hero > .container { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-4); }
+.tk-hero h1 { font-size: clamp(3.4rem, min(17.5vw, var(--hero)), 14rem); line-height: var(--lh); margin-block: var(--space-2) var(--space-3); }
+.tk-hero h1 span { display: block; }
+.tk-hero-kanji { position: absolute; right: -0.12em; top: -0.03em; font-size: clamp(15rem, min(56vw, 108svh), 70rem); line-height: 1; color: var(--red); }
+.tk-hero-text { display: grid; gap: var(--space-4); }
+.tk-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); max-width: none; }
+.tk-ctas .btn:not(.btn--primary) { background: var(--bg); }
+.tk-index { position: relative; border-top: 2px solid var(--text); background: var(--bg); }
+.tk-index ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; gap: 0 var(--space-3); }
+.tk-index a { display: flex; align-items: center; gap: 0.55em; min-height: 60px; text-decoration: none; font-size: var(--step--1); font-weight: 600; line-height: 1.2; }
+.tk-index a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tk-index .kanji { font-size: 1.35em; }
+@media (max-width: 900px) {
+  .tk-index ol { grid-template-columns: 1fr 1fr; padding-block: var(--space-2); }
+  .tk-index a { min-height: 44px; }
+  .tk-hero-kanji { font-size: min(46vw, 24rem); right: -0.32em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* one line, one line, one line. Silence. The strike. */
+  .tk-hero h1 span, .tk-hero-kanji, .tk-hero-text { animation: tk-cut 1ms 0.25s both; }
+  .tk-hero h1 span:nth-child(2) { animation-delay: 0.55s; }
+  .tk-hero h1 span:nth-child(3) { animation-delay: 0.85s; }
+  .tk-hero-kanji { animation-delay: 1.65s; }
+  .tk-hero-text { animation-delay: 1.65s; }
+  .tk-hero > .container { animation: tk-thud 0.18s 1.65s linear; }
+}
+@keyframes tk-cut { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes tk-thud { 25% { transform: translateY(9px); } 60% { transform: translateY(-4px); } }
+
+/* ---- scene: four frames, four cuts ---- */
+.tk-stage p { max-width: none; min-height: 62svh; display: grid; align-items: center; padding: var(--space-5) var(--space-4); font: 400 clamp(3.2rem, min(13.5vw, 25svh), 15rem)/1.06 var(--font-display); text-transform: uppercase; text-wrap: balance; line-height: var(--lh); }
+.tk-stage p > span { width: min(100%, 1480px); margin-inline: auto; }
+.tk-stage p:nth-child(1) { background: var(--red); color: var(--belt-black); }
+[data-theme='light'] .tk-stage p:nth-child(1) { color: var(--text); }
+.tk-stage p:nth-child(2) { background: var(--bg); }
+.tk-stage p:nth-child(3) { background: var(--paper); color: var(--ink); }
+.tk-stage p:nth-child(4) { background: var(--surface-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .has-js .tk-scene { height: 380svh; }
+  .has-js .tk-stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); }
+  .has-js .tk-stage p { position: absolute; inset: 0; opacity: 0; }
+  .has-js .tk-stage p.is-on { opacity: 1; }
+}
+
+/* ---- sections ---- */
+.tk-part { position: relative; padding-block: var(--silence); overflow: clip; isolation: isolate; }
+.tk-head { margin-bottom: var(--space-6); }
+.tk-h { position: relative; font-size: clamp(3rem, 9.5vw, 9.5rem); line-height: var(--lh); max-width: 11ch; margin-bottom: var(--space-5); }
+.tk-h > .kanji { display: block; font-size: 0.32em; line-height: 1.3; margin-bottom: 0.3em; }
+.tk-kanji { position: absolute; right: -0.08em; top: 0.12em; font-size: clamp(9rem, 27vw, 27rem); line-height: 1; writing-mode: vertical-rl; color: var(--surface-2); white-space: nowrap; z-index: -1; }
+.tk-kanji--one { font-size: clamp(11rem, 36vw, 36rem); top: 0; }
+.is-waiting { visibility: hidden; }
+.tk-shout { font-size: clamp(2.9rem, 9vw, 9rem); line-height: var(--lh); }
+
+/* ---- 1. sport / traditional ---- */
+.tk-part--compare { padding-bottom: 0; }
+.tk-row > h3 { font-size: var(--step-3); padding-block: var(--space-5) var(--space-3); }
+.tk-split { display: grid; background: var(--surface); }
+.tk-split p:last-child { margin-top: var(--space-2); }
+.tk-sport { padding: var(--space-4); color: var(--muted); }
+.tk-trad { padding: var(--space-5) var(--space-4); height: 100%; }
+.tk-trad > p:last-child { font-size: var(--step-1); font-weight: 600; line-height: 1.35; max-width: 34ch; }
+@media (min-width: 720px) {
+  .tk-split { grid-template-columns: 1fr 1fr; }
+  .tk-sport { padding-block: var(--space-5); padding-left: max(var(--space-4), calc((100vw - var(--container)) / 2)); padding-right: var(--space-5); }
+  .tk-trad { padding-left: var(--space-5); }
+  .tk-trad > p:last-child { font-size: clamp(1.25rem, 2.1vw, 2rem); }
+}
+.tk-note { padding-block: var(--space-6); max-width: none; }
+.tk-note > span { display: block; max-width: 65ch; }
+
+/* ---- 2. ikken hissatsu ---- */
+.tk-ikken { position: relative; }
+.tk-word { max-width: none; font-size: var(--step-1); }
+.tk-word strong { display: block; font: 400 var(--step-3)/1.1 var(--font-display); text-transform: uppercase; }
+.tk-text { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+.tk-part--ikken .tk-text p { max-width: 54ch; }
+.tk-part--ikken .tk-kanji { color: var(--text); font-size: min(12vw, 3.5rem); }
+@media (min-width: 720px) {
+  .tk-part--ikken .tk-kanji { right: auto; left: 0; top: 0; font-size: clamp(9.5rem, 17vw, 14.5rem); }
+  .tk-ikken { padding-left: clamp(13rem, 24vw, 21rem); min-height: clamp(38rem, 68vw, 58rem); }
+}
+.tk-sente { margin-top: var(--silence); }
+.tk-sente > h3 { font-size: var(--step-3); }
+.tk-sente > h3 .kanji { display: block; font-size: clamp(2rem, 9.2vw, 7.4rem); line-height: 1.2; margin-bottom: 0.15em; }
+.tk-romaji { color: var(--muted); }
+.tk-sente ul { list-style: none; padding: 0; margin-block: var(--space-6); display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.tk-sente li { border-top: 4px solid var(--text); padding-top: var(--space-3); display: grid; gap: var(--space-3); align-content: start; }
+.tk blockquote { font: 400 var(--step-2)/1.15 var(--font-display); text-transform: uppercase; }
+.tk-who { font-size: var(--step--1); color: var(--muted); }
+.tk-who b { color: var(--text); font-size: var(--step-0); }
+
+/* ---- 4, 5. rows ---- */
+.tk-300 { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); align-items: end; }
+.tk-number { max-width: none; font: 400 clamp(8rem, 36vw, 27rem)/0.95 var(--font-display); display: grid; }
+.tk-number span { font-size: var(--step-2); line-height: 1.2; text-transform: uppercase; }
+@media (min-width: 900px) { .tk-300 { grid-template-columns: auto 1fr; gap: var(--space-6); } }
+.tk-rows { list-style: none; padding: 0; }
+.tk-rows > li { border-top: 2px solid var(--text); padding-block: var(--space-4) var(--space-5); display: grid; gap: var(--space-3); }
+.tk-rows h3 { font-size: var(--step-2); }
+.tk-rows h3 a { display: inline-block; padding-block: 0.15em; text-underline-offset: 0.15em; text-decoration-thickness: 2px; }
+.tk-rows h3 .kanji { display: block; font-size: 1.5em; line-height: 1.25; }
+.tk-care { font-size: var(--step--1); color: var(--muted); }
+.tk-care b { display: block; color: var(--text); }
+@media (min-width: 800px) {
+  .tk-rows > li { grid-template-columns: 1fr 1.5fr 1.1fr; gap: var(--space-5); padding-block: var(--space-5) var(--space-6); }
+  .tk-rows--two > li { grid-template-columns: 1fr 2fr; }
+}
+.tk-full { margin-top: var(--silence); }
+.tk-full > .tk-lead { margin-block: var(--space-4) var(--space-6); max-width: 46ch; }
+.tk-full ul { list-style: none; padding: 0; display: grid; gap: 2px; background: var(--text); border: 2px solid var(--text); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.tk-full li { background: var(--bg); padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; }
+.tk-full h4 { font: 400 var(--step-2)/1.1 var(--font-display); text-transform: uppercase; }
+.tk-full h4 .kanji { display: block; font-size: 1.8em; line-height: 1.25; }
+
+/* ---- 6. discipline ---- */
+.tk-rei { list-style: none; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.tk-rei h3 { font-size: var(--step-1); }
+.tk-rei h3 .kanji { display: block; font-size: 2.6em; line-height: 1.2; }
+.tk-rei p { margin-top: var(--space-2); }
+.tk-kun { margin-top: var(--silence); display: grid; gap: var(--space-5); justify-items: start; }
+.tk-kun h3 { font: 600 var(--step-0)/1.4 var(--font-body); text-transform: none; letter-spacing: 0; }
+.tk-kun ol { list-style: none; padding: 0; width: 100%; }
+.tk-kun li { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-top: 2px solid var(--text); }
+.tk-kun li .kanji { font-size: clamp(1.5rem, 5.6vw, 4.2rem); line-height: 1.25; }
+.tk-limit > .container { display: grid; gap: var(--space-5); }
+.tk-limit h4 { font: 400 var(--step-2)/1.1 var(--font-display); text-transform: uppercase; margin-top: var(--space-6); }
+.tk-limit ul { list-style: none; padding: 0; margin-block: var(--space-3) var(--space-4); }
+.tk-limit li { border-top: 1px solid var(--line); padding-block: var(--space-3); font-weight: 600; }
+.tk-limit .tk-lead { max-width: 48ch; }
+@media (min-width: 1000px) { .tk-limit > .container { grid-template-columns: 1fr 1.15fr; } .tk-limit .tk-shout { font-size: clamp(4rem, 7vw, 6.5rem); } }
+
+/* ---- 7. self-defense ---- */
+.tk-part--self { padding-bottom: var(--space-7); }
+.tk-steps { list-style: none; padding: 0; }
+.tk-steps li { border-top: 2px solid var(--text); padding-block: var(--space-5); background: var(--bg); }
+.tk-steps li:last-child { border-bottom: 2px solid var(--text); }
+.tk-steps .container { display: grid; gap: var(--space-3); align-items: end; }
+@media (min-width: 900px) { .tk-steps .container { grid-template-columns: 2fr 1fr; gap: var(--space-5); } }
+.tk-law { margin-top: var(--space-7); display: grid; gap: var(--space-4); }
+.tk-law > div { display: grid; gap: var(--space-3); }
+.tk-law blockquote { max-width: 30ch; }
+@media (min-width: 900px) { .tk-law { grid-template-columns: 1fr 2.4fr; } }
+
+/* ---- end and sources ---- */
+.tk-end ul { list-style: none; padding: 0; margin-top: var(--space-6); display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.tk-end li { border-top: 4px solid var(--text); padding-top: var(--space-3); }
+.tk-end li h3 { font-size: calc(var(--step-3) * 0.85); }
+.tk-end li h3 a { display: block; padding-block: 0.15em; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.tk-end li h3 a:hover { text-decoration-thickness: 6px; }
+.tk-end li p { margin-top: var(--space-2); }
+.tk-katas { line-height: 2.2; }
+.tk-katas a { padding-block: 0.5rem; }
+.tk-sources { padding-top: var(--space-7); }
+.tk-sources h2 { font-size: var(--step-2); }
+.tk-sources > div { margin-top: var(--space-5); display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.tk-sources ul { list-style: none; padding: 0; font-size: var(--step--1); }
+.tk-sources li { padding-block: 0.6rem; overflow-wrap: anywhere; }
+.tk-sources a { padding-block: 0.75rem; }
+.tk-sources h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
+.tk-text .kanji { white-space: nowrap; font-size: 1.1em; }

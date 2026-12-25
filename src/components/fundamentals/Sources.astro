@@ -1,0 +1,39 @@
+---
+import { fu, sources } from '../../i18n/fundamentals';
+import { tx, type Lang } from '../../i18n/ui';
+import { repoUrl } from '../../config';
+import SectionHead from './SectionHead.astro';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+---
+
+<section class="fu-section" id="fontes" aria-labelledby="fontes-title">
+  <SectionHead id="fontes" n={n} title={f('fontes.title')} lead={f('fontes.lead')} />
+  <div class="src">
+    {sources.map((g) => (
+      <div>
+        <h3>{tx(g.topic, lang)}</h3>
+        <ul role="list">
+          {g.items.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener"><span class={/\p{Script=Han}/u.test(s.name) ? 'kanji' : undefined} lang={/\p{Script=Han}/u.test(s.name) ? 'ja' : undefined}>{s.name}</span></a>
+              <span class="muted">{tx(s.note, lang)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  {repoUrl && <p class="src-report"><a class="btn" href={`${repoUrl}/issues/new`} target="_blank" rel="noopener">{f('fontes.report')}</a></p>}
+</section>
+
+<style>
+  .src { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+  .src ul { list-style: none; padding: 0; margin-top: var(--space-2); font-size: var(--step--1); }
+  .src li { border-top: 1px solid var(--line); padding-block: var(--space-1) var(--space-2); display: flex; flex-direction: column; }
+  .src a { min-height: 2.5rem; display: inline-flex; align-items: center; font-weight: 600; }
+  .src-report { margin-top: var(--space-5); }
+  @media (max-width: 760px) { .src { grid-template-columns: minmax(0, 1fr); } }
+</style>

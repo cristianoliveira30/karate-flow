@@ -1,0 +1,34 @@
+nome: Yama-zuki
+kanji: 山突き
+traducao: { pt: "Soco em montanha", en: "Mountain punch" }
+tipo: tsuki
+estilos: [shotokan, kyokushin]
+nivel: 3
+apelidos: ["Yama-tsuki", "Soco em U"]
+superficie: { pt: "Seiken das duas mãos: a de cima com a palma para baixo, a de baixo com a palma para cima", en: "Seiken of both hands: the upper one palm down, the lower one palm up" }
+descricao: { pt: "Dois socos ao mesmo tempo, um no rosto e outro no tronco, com o corpo inclinado para a frente. O nome vem do desenho do kanji de montanha (山), formado pelos braços e pela cabeça.", en: "Two punches at once, one to the face and one to the body, with the trunk leaning in. The name comes from the shape of the kanji for mountain (山), drawn by the arms and the head." }
+bases: [zenkutsu-dachi]
+transicoes:
+  - { id: yama-zuki-junto, de: ataque-em-linha/defesa, para: null, alvo: chudan, exige: [deai] }
+  - { id: yama-zuki-contra, de: ataque-neutralizado/ataque, para: null, alvo: jodan, estilos: [shotokan], exige: [fim-do-ataque] }
+  - { id: yama-zuki-ocupa, de: media/neutro, para: guarda-aberta/ataque, alvo: jodan }
+passos:
+  - texto: { pt: "Junte os dois punhos em um lado do quadril e olhe para o alvo", en: "Stack both fists at one hip and look at the target" }
+  - texto: { pt: "Entre em zenkutsu-dachi e solte os dois punhos juntos, um por cima e outro por baixo", en: "Step into zenkutsu-dachi and release both fists together, one over and one under" }
+    detalhe: { pt: "Os dois punhos param na mesma linha vertical", en: "Both fists stop on the same vertical line" }
+    erro: { pt: "Deixar o punho de baixo para trás: era ele que ia pegar as costelas", en: "Leaving the lower fist behind: it was the one going for the ribs" }
+  - texto: { pt: "Incline o tronco um pouco e esconda a cabeça atrás do braço de cima", en: "Lean the trunk slightly and hide your head behind the upper arm" }
+    detalhe: { pt: "Assim o braço de cima bate e desvia o soco dele ao mesmo tempo", en: "That way the upper arm strikes and deflects their punch at the same time" }
+    erro: { pt: "Dobrar o corpo e olhar para o chão", en: "Folding over and looking at the floor" }
+  - texto: { pt: "Volte com o corpo reto antes de recolher as mãos", en: "Bring the body upright before you pull the hands back" }
+nos_estilos:
+  shotokan: { pt: "Aparece três vezes no Bassai Dai e também no Wankan.", en: "It appears three times in Bassai Dai and also in Wankan." }
+  kyokushin: { pt: "Só aparece nos grupos que mantêm o kata Bassai Dai. Na luta, o punho de cima não pode tocar o rosto.", en: "It appears only in the groups that keep the kata Bassai Dai. In fighting, the upper fist may not touch the face." }
+vitais: [queixo, plexo-solar, virilha]
+tradicional: { pt: "O braço de cima cobre a sua cabeça e bate no rosto; o de baixo vai ao plexo ou à virilha. É entrar junto com o ataque, sem recuar. Você paga com a guarda aberta: treine a entrada muitas vezes antes de confiar nela.", en: "The upper arm covers your head and strikes the face; the lower one goes to the solar plexus or groin. It means going in with the attack, not backing away. The price is an open guard: drill the entry many times before you trust it." }
+contras: [kakiwake-uke, tai-sabaki, manji-uke]
+encadeia: [hiza-geri, ashi-barai, gyaku-zuki]
+videos:
+  - { youtube: rXAoGxVKlFM, duracao: "8:37", canal: "Karate-do Taishijuku 大志塾", idioma: ja, estilo: shotokan, titulo: { pt: "Como usar o yama-zuki, com Naka Tatsuya", en: "How to use yama-zuki, with Naka Tatsuya" } }
+  - { youtube: yfFYgKj1YPQ, duracao: "4:23", canal: "Fiore Tartaglia", idioma: en, estilo: shotokan, titulo: { pt: "Yama-zuki passo a passo", en: "Yama-zuki step by step" } }
+  - { youtube: CgY9E_pEhgI, duracao: "0:14", canal: "Studio Marcial", idioma: sem-fala, titulo: { pt: "Yama-zuki em velocidade normal e em câmera lenta", en: "Yama-zuki at normal speed and in slow motion" } }

@@ -1,0 +1,39 @@
+nome: Kakie
+kanji: カキエ
+traducao: { pt: "Mãos que empurram", en: "Pushing hands" }
+tipo: kumi
+estilos: [goju-ryu]
+nivel: 2
+apelidos: ["Kaki-e"]
+descricao: { pt: "Dois parceiros encostam os punhos e empurram e puxam sem parar, sem perder o contato. O objetivo é sentir a força do outro e responder pelo tato, não medir quem é mais forte.", en: "Two partners touch wrists and push and pull without stopping, never losing contact. The goal is to feel the other’s force and answer by touch, not to find out who is stronger." }
+bases: [sanchin-dachi, neko-ashi-dachi]
+transicoes:
+  - { id: kakie-cola, de: curta/neutro, para: kakie/neutro, exige: [antebraco-colado] }
+  - { id: kakie-recebe-o-soco, de: ataque-em-linha/defesa, para: kakie/neutro, exige: [antebraco-colado] }
+  - id: kakie-vira-controle
+    de: kakie/neutro
+    para: agarre/ataque
+    passos:
+      - texto: { pt: "Espere o empurrão dele e ceda, trazendo o braço para o seu lado", en: "Wait for their push and yield, bringing the arm to your side" }
+      - texto: { pt: "No fim do empurrão, vire a palma e enganche o punho", en: "At the end of the push, turn your palm and hook the wrist" }
+      - texto: { pt: "Controle o cotovelo com a outra mão e bata, com controle", en: "Control the elbow with your other hand and strike, with control" }
+        detalhe: { pt: "Chaves no cotovelo ou no punho: aplique devagar e solte assim que o parceiro pedir", en: "Locks on the elbow or wrist: apply slowly and release as soon as your partner taps" }
+  - { id: kakie-tira-o-equilibrio, de: kakie/neutro, para: desequilibrado/ataque }
+  - { id: kakie-gruda-para-nao-cair, de: desequilibrado/defesa, para: kakie/neutro, exige: [antebraco-colado] }
+passos:
+  - texto: { pt: "Fiquem frente a frente, com a mesma perna na frente, e encostem os punhos", en: "Face each other with the same leg forward and touch wrists" }
+  - texto: { pt: "Empurre para o peito dele com o corpo todo, a partir do chão", en: "Push toward their chest with the whole body, from the floor up" }
+    erro: { pt: "Empurrar só com o ombro: você se cansa e se entrega", en: "Pushing only with the shoulder: you tire and give yourself away" }
+  - texto: { pt: "Quando ele empurrar, ceda com o quadril e desvie o braço para o lado, sem soltar", en: "When they push, yield with the hips and lead the arm aside without letting go" }
+    detalhe: { pt: "O contato é pesado e não descola. Os professores de Okinawa chamam isso de muchimi", en: "The contact is heavy and sticky. Okinawan teachers call this muchimi" }
+  - texto: { pt: "Mantenha o ritmo e a respiração, e troque de lado", en: "Keep the rhythm and the breath, and change sides" }
+    erro: { pt: "Transformar em queda de braço: ninguém aprende a sentir nada", en: "Turning it into arm wrestling: nobody learns to feel anything" }
+nos_estilos:
+  goju-ryu: { pt: "É o treino de contato do estilo, parecido com o tuishou chinês. Vai da forma fixa, só empurrar e ceder, até a livre, com golpes, chaves e desequilíbrios. O nome costuma ser escrito em katakana; também aparece com kanji, 掛け手.", en: "The style’s contact drill, similar to Chinese tuishou. It goes from the fixed form, just pushing and yielding, to the free one, with strikes, locks and off-balancing. The name is usually written in katakana; it also appears in kanji, 掛け手." }
+tradicional: { pt: "Morio Higaonna diz que a luta começa com um soco ou um chute, mas sempre termina de perto. O kakie prepara para esse fim: sentir a força, soltar-se, puxar, bater curto, aplicar a chave. Chave se aplica devagar, e se solta quando o parceiro bate.", en: "Morio Higaonna says a fight starts with a kick or a punch, but always finishes in close. Kakie prepares you for that ending: feel the force, break free, pull, strike short, apply the lock. Locks go on slowly, and come off when your partner taps." }
+contras: [osae-uke, hiza-geri]
+encadeia: [kake-uke, osae-uke, hiji-ate]
+videos:
+  - { youtube: "6L6lPaHaAc4", duracao: "4:05", canal: "Levan Rogava", idioma: en, estilo: goju-ryu, titulo: { pt: "Variações de kakie com Tetsuji Nakamura", en: "Kakie variations with Tetsuji Nakamura" } }
+  - { youtube: "y0vaV9E25XU", duracao: "12:16", canal: "Goju Ryu Karate Centre", idioma: en, estilo: goju-ryu, titulo: { pt: "Exercício contínuo a partir do kakie", en: "Flow drill using kakie" } }
+  - { youtube: "g0_93GHk4U8", duracao: "30:58", canal: "Goju Spencer", idioma: en, estilo: goju-ryu, titulo: { pt: "Kakie, o empurra-mãos de Okinawa", en: "Kakie, the push hands of Okinawan karate" } }

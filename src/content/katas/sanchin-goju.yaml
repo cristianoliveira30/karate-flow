@@ -1,0 +1,24 @@
+nome: "Sanchin"
+kanji: "三戦"
+estilo: goju-ryu
+significado: { pt: "Três batalhas", en: "Three battles" }
+ordem: 3
+nivel: 1
+descricao: { pt: "O kata de base do Goju-ryu. São poucos passos em base sanchin, com socos lentos, o corpo todo contraído e a respiração marcando cada movimento. A forma é simples e o trabalho é interno.", en: "The foundation kata of Goju-ryu. It is a few steps in sanchin stance, with slow punches, the whole body tensed and the breath setting each movement. The shape is simple and the work is internal." }
+origem: { pt: "Muitos professores leem as três batalhas como corpo, mente e espírito. Kanryo Higaonna trouxe o Sanchin de Fuzhou, na China, e o ensinou em Naha. O dele é mais longo e tem giros; Chojun Miyagi fez uma versão mais curta, sem giros, que vai para a frente e volta de costas. Conta-se que os alunos antigos treinavam só este kata por três a cinco anos.", en: "Many teachers read the three battles as body, mind and spirit. Kanryo Higaonna brought Sanchin from Fuzhou, China, and taught it in Naha. His is longer and has turns; Chojun Miyagi made a shorter version, with no turns, that goes forward and walks back. It is said that students in the old days trained only this kata for three to five years." }
+observe:
+  - { pt: "Ombros baixos e cotovelos perto do corpo, também durante o soco", en: "Shoulders down and elbows close to the body, during the punch too" }
+  - { pt: "O pé anda em meia-lua rente ao chão, e a altura do quadril não muda", en: "The foot travels in a half moon close to the floor, and the hip height does not change" }
+  - { pt: "Não prenda o ar: solte devagar até o fim de cada técnica. Se sentir tontura, pare", en: "Do not hold your breath: let it out slowly to the end of each technique. If you feel dizzy, stop" }
+bunkai: { pt: "A própria base é a aplicação. Os joelhos para dentro protegem as pernas de rasteiras e as coxas prendem o chute baixo. O soco sai do chão: a perna empurra, o quadril vira e o corpo inteiro chega no punho.", en: "The stance itself is the application. The knees drawn inward protect the legs from sweeps and the thighs trap a low kick. The punch starts from the floor: the leg pushes, the hips turn and the whole body arrives at the fist." }
+equivalentes: [sanchin-kyokushin]
+tecnicas: [uchi-uke, gyaku-zuki, mawashi-uke, teisho-uchi]
+bases: [sanchin-dachi]
+fontes:
+  - "https://www.kenkon.org/download/The_katas_of_Goju_Ryu_def1.pdf"
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://www.goju.co.za/site/kata/sanchin.php"
+  - "https://fightingarts.com/a-brief-overview-of-the-etymology-of-modern-goju-ryu-karate-do-kata/"
+  - "https://www.gki.org.uk/goju-ryu-kata/"
+videos:
+  - { youtube: "PPAEMOnhEJY", duracao: "1:55", canal: "BIKER-KARATEKA", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Sanchin completo, por Morio Higaonna", en: "Sanchin, full kata, by Morio Higaonna" } }

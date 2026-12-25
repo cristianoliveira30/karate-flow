@@ -1,0 +1,26 @@
+nome: "Gankaku"
+kanji: "岩鶴"
+estilo: shotokan
+significado: { pt: "Grou sobre a rocha", en: "Crane on a rock" }
+ordem: 14
+nivel: 3
+movimentos: 42
+apelidos: ["Chinto"]
+descricao: { pt: "A imagem dele é a tsuru-ashi-dachi, a base do grou: um pé só, corpo parado, antes do chute lateral com as costas do punho. Anda numa única linha, para a frente e para trás, com giros sobre um pé. Tem ainda um chute duplo no ar logo no começo.", en: "Its image is tsuru-ashi-dachi, the crane stance: on one leg, body still, before the side kick with the back fist. It moves on a single line, forward and back, with spins on one foot. It also has a double kick in the air early on." }
+origem: { pt: "Em Okinawa se chama Chinto. A lenda conta que Sokon Matsumura o aprendeu com um náufrago chinês de mesmo nome, mas não há prova. Funakoshi deu o nome atual.", en: "In Okinawa it is called Chinto. Legend says Sokon Matsumura learned it from a shipwrecked Chinese man of that name, but there is no proof. Funakoshi gave it the present name." }
+observe:
+  - { pt: "Na base do grou, o quadril desce e o joelho de apoio fica dobrado", en: "In the crane stance, the hips sink and the supporting knee stays bent" }
+  - { pt: "Os giros são para a frente e não saem da linha", en: "The spins go forward and do not leave the line" }
+  - { pt: "A pausa em um pé só é parte do ritmo: não tenha pressa de chutar", en: "The pause on one leg is part of the rhythm: do not rush the kick" }
+bunkai: { pt: "O chute lateral com as costas do punho acerta quem está ao seu lado, sem que você precise virar o corpo para ele. Perto do fim, no movimento 40, há uma chave no braço do adversário. Em dupla, faça a chave devagar e pare quando ele bater.", en: "The side kick with the back fist hits someone standing beside you, without turning your body to face them. Near the end, on move 40, there is a lock on the opponent’s arm. With a partner, put the lock on slowly and stop when they tap." }
+tecnicas: [choku-zuki, gyaku-zuki, gedan-barai, juji-uke, tobi-geri, shuto-uke, kakiwake-uke, manji-uke, hiji-ate, uraken-uchi, yoko-geri-keage, oi-zuki]
+bases: [kokutsu-dachi, kiba-dachi, zenkutsu-dachi, hachiji-dachi, kosa-dachi, tsuru-ashi-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_15Gankaku.php"
+  - "https://andrebertel.blogspot.com/2021/11/gankaku.html"
+  - "https://www.jkf.ne.jp/karate-word/kw-chinto"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-3-seisan-wanshu-chinto-jitte-jion-kata/"
+videos:
+  - { youtube: "UBb3NSNvHR4", duracao: "2:37", canal: "BERTRAND JAILLET KARATE-DO JKA", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Gankaku por Kaishi Hakizume, campeão mundial da JKA", en: "Gankaku by Kaishi Hakizume, JKA world champion" } }
+  - { youtube: "roSD99ESChc", duracao: "1:15", canal: "iZafod", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Gankaku por Ohta sensei", en: "Gankaku by Ohta sensei" } }

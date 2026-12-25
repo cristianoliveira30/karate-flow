@@ -1,0 +1,23 @@
+nome: "Jitte"
+kanji: "十手"
+estilo: shotokan
+significado: { pt: "Dez mãos", en: "Ten hands" }
+ordem: 12
+nivel: 3
+movimentos: 24
+apelidos: ["Jutte"]
+descricao: { pt: "Kata curto e pesado, sem nenhum chute. Muitos movimentos são lidos como defesa contra o bo, o bastão longo: desviar, agarrar e devolver. Tem três pisadas com os braços erguidos em forma de montanha e fecha com quatro defesas altas.", en: "A short, heavy kata without a single kick. Many moves are read as defense against the bo, the long staff: deflect, grab and push back. It has three stamps with the arms raised like a mountain and closes with four rising blocks." }
+origem: { pt: "Da região de Tomari, em Okinawa. Num artigo de 1914, Funakoshi contou que um náufrago o ensinou ali. Pode ter nascido de um kata de bastão, mas isso não foi provado.", en: "From the Tomari area of Okinawa. In a 1914 article, Funakoshi told of a castaway who taught it there. It may have grown out of a staff kata, but this has not been proved." }
+observe:
+  - { pt: "Imagine o bastão: as mãos se fecham em volta de algo que tem peso", en: "Picture the staff: the hands close around something that has weight" }
+  - { pt: "As defesas com a palma usam o quadril, não só o braço", en: "The palm-heel blocks use the hips, not only the arm" }
+  - { pt: "Mesmo nos movimentos lentos a base segue firme no chão", en: "Even on the slow moves the stance stays rooted" }
+bunkai: { pt: "A palma desvia o bastão, a mão fecha em volta dele e a força para empurrar de volta vem do quadril. As mesmas mãos abertas também servem contra um adversário sem nada na mão. Para treinar com bastão de verdade, só com professor.", en: "The palm turns the staff aside, the hand closes around it and the power to push back comes from the hips. The same open hands also work against an opponent with nothing in their hands. Train with a real staff only with a teacher." }
+tecnicas: [osae-uke, fumikomi, kakiwake-uke, uchi-uke, age-uke, juji-uke, yori-ashi, teisho-uchi, manji-uke]
+bases: [heisoku-dachi, zenkutsu-dachi, kiba-dachi, hachiji-dachi, kokutsu-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_14Jitte.php"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-3-seisan-wanshu-chinto-jitte-jion-kata/"
+videos:
+  - { youtube: "wKnkpN7jtPk", duracao: "3:15", canal: "ShotokanTV", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Jitte devagar, padrão JKA", en: "Jitte, slow, JKA standard" } }

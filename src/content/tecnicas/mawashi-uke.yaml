@@ -1,0 +1,42 @@
+nome: Mawashi-uke
+kanji: 回し受け
+traducao: { pt: "Defesa circular", en: "Circular block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Tora-guchi", "Shuto mawashi-uke"]
+superficie: { pt: "Antebraços e mãos abertas; as palmas empurram no final", en: "Forearms and open hands; the palms push at the end" }
+descricao: { pt: "As duas mãos desenham um círculo: uma desvia, a outra toma o controle do braço, e as palmas terminam apontadas para o adversário. Defesa, puxada e empurrão em um só movimento.", en: "Both hands draw a circle: one deflects, the other takes control of the arm, and the palms end up aimed at the opponent. Block, pull and push in one movement." }
+bases: [sanchin-dachi, neko-ashi-dachi, kokutsu-dachi]
+transicoes:
+  - { id: mawashi-uke-neutraliza, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque }
+  - { id: mawashi-uke-prende, de: ataque-em-linha/defesa, para: agarre/ataque, estilos: [goju-ryu], exige: [antebraco-colado] }
+  - id: mawashi-uke-vira-a-pegada
+    de: agarre/defesa
+    para: desequilibrado/ataque
+    estilos: [goju-ryu]
+    passos:
+      - texto: { pt: "Se ele segurar seu punho, não puxe: comece o círculo com essa mão", en: "If they hold your wrist, don’t pull: start the circle with that hand" }
+      - texto: { pt: "Passe a mão por cima do braço dele e enganche o punho", en: "Bring the hand over their arm and hook the wrist" }
+      - texto: { pt: "Puxe com uma mão e empurre o corpo dele com a outra palma", en: "Pull with one hand and push their body with the other palm" }
+        detalhe: { pt: "Com um parceiro, empurre o ombro ou o peito, nunca o pescoço ou o rosto", en: "With a partner, push the shoulder or chest, never the neck or face" }
+  - { id: mawashi-uke-do-kakie, de: kakie/neutro, para: desequilibrado/ataque, estilos: [goju-ryu], exige: [antebraco-colado] }
+passos:
+  - texto: { pt: "Cruze as mãos na frente do corpo, uma por cima, outra por baixo", en: "Cross the hands in front of the body, one over, one under" }
+  - texto: { pt: "Abra o círculo: a mão de cima desvia para fora, a de baixo sobe pelo centro", en: "Open the circle: the upper hand deflects outward, the lower one rises through the center" }
+    detalhe: { pt: "Os cotovelos ficam perto do corpo; quem faz o círculo grande é o quadril, não o ombro", en: "The elbows stay close to the body; the hips drive the circle, not the shoulders" }
+    erro: { pt: "Fazer um círculo enorme e bonito: contra um soco de verdade não dá tempo", en: "Making a huge, pretty circle: against a real punch there is no time" }
+  - texto: { pt: "Recolha as mãos junto às costelas, trazendo o braço dele", en: "Draw the hands back to the ribs, bringing their arm along" }
+  - texto: { pt: "Avance as duas palmas, uma alta e outra baixa", en: "Drive both palms forward, one high and one low" }
+nos_estilos:
+  shotokan: { pt: "É raro: fica para os katas avançados, como o Unsu.", en: "Rare: it is left for advanced kata such as Unsu." }
+  goju-ryu: { pt: "É a assinatura do estilo e fecha o Sanchin. A forma em neko-ashi-dachi que encerra o Gekisai Dai Ni é chamada também de tora-guchi, boca do tigre. Há escolas que separam as duas técnicas.", en: "The signature of the style, and it closes Sanchin. The version in neko-ashi-dachi that ends Gekisai Dai Ni is also called tora-guchi, tiger’s mouth. Some schools treat them as two techniques." }
+  kyokushin: { pt: "Entra na faixa azul no programa da IKO, com a variação shuto mawashi-uke em kokutsu-dachi. No torneio, empurrar com as palmas é falta.", en: "It enters at blue belt in the IKO syllabus, with the shuto mawashi-uke variation in kokutsu-dachi. In tournaments, pushing with the palms is a foul." }
+vitais: [queixo, virilha]
+tradicional: { pt: "Uma mão desvia, a outra engancha e puxa, e as palmas terminam no queixo e na virilha. O círculo também solta quem segura você com as duas mãos. Há professores de Goju-ryu que o leem como controle da cabeça: isso torce o pescoço e não se treina com velocidade nem com força.", en: "One hand deflects, the other hooks and pulls, and the palms finish on the chin and the groin. The circle also frees you from a two-handed grab. Some Goju-ryu teachers read it as control of the head: that twists the neck and is never trained with speed or force." }
+contras: [gedan-mawashi-geri, mae-geri]
+encadeia: [teisho-uchi, mae-geri, hiza-geri]
+videos:
+  - { youtube: "Omew3QmoflU", duracao: "14:10", canal: "Silvio Augusto Rodrigues Junior", idioma: pt, estilo: goju-ryu, titulo: { pt: "As 20 principais defesas do Goju-ryu", en: "The 20 main blocks of Goju-ryu" } }
+  - { youtube: "2oTWezVF2yc", duracao: "17:35", canal: "Goju Ryu Karate Centre", idioma: en, estilo: goju-ryu, titulo: { pt: "Mawashi-uke: uma técnica, muitas ideias", en: "Mawashi-uke: one technique, many ideas" } }
+  - { youtube: "hBp_88P6Tug", duracao: "1:05", canal: "Kyokushin Philly", idioma: en, estilo: kyokushin, titulo: { pt: "Shuto mawashi-uke no Kyokushin", en: "Shuto mawashi-uke in Kyokushin" } }

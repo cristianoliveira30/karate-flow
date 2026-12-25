@@ -1,0 +1,43 @@
+nome: Yoko-geri kekomi
+kanji: 横蹴り蹴込み
+traducao: { pt: "Chute lateral reto", en: "Side thrust kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: [Yoko-geri, Sokuto-geri, Side kick]
+superficie: { pt: "Sokuto: a borda de fora do pé, perto do calcanhar", en: "Sokuto: the outer edge of the foot, near the heel" }
+descricao: { pt: "Chute lateral em linha reta, como um pistão, com o peso do quadril atrás do calcanhar. Freia quem avança e empurra quem está plantado.", en: "A side kick that goes straight in like a piston, with the weight of the hips behind the heel. It stops those who advance and shoves back those who stand their ground." }
+bases: [kiba-dachi, kumite-dachi, zenkutsu-dachi]
+transicoes:
+  - { id: yoko-geri-kekomi-freio, de: ataque-em-linha/defesa, para: null, alvo: chudan, exige: [deai, joelho-alto] }
+  - { id: yoko-geri-kekomi-empurra, de: media/neutro, para: pressao/ataque, alvo: chudan, exige: [joelho-alto] }
+  - { id: yoko-geri-kekomi-angulo, de: lateral/ataque, para: null, alvo: chudan }
+  - { id: yoko-geri-kekomi-respiro, de: pressao/defesa, para: media/neutro, alvo: chudan, exige: [pe-da-frente-livre] }
+  - id: yoko-geri-kekomi-do-chao
+    de: caido/defesa
+    para: longa/neutro
+    alvo: gedan
+    passos:
+      - texto: { pt: "Vire de lado no chão, apoiado no antebraço, com a outra mão protegendo o rosto", en: "Turn on your side on the floor, propped on the forearm, the other hand covering your face" }
+      - texto: { pt: "Encolha o joelho de cima e mantenha a sola apontada para ele enquanto ele anda em volta", en: "Fold the upper knee in and keep the sole pointed at them as they move around you" }
+      - texto: { pt: "Quando ele chegar perto, estenda a perna na canela ou na coxa para abrir espaço, e levante para trás", en: "When they come close, thrust the leg into the shin or thigh to make room, then get up moving backward" }
+        detalhe: { pt: "É defesa pessoal, não competição. No treino, empurre a coxa e nunca o joelho", en: "This is self-defense, not competition. In training, push the thigh and never the knee" }
+passos:
+  - texto: { pt: "Suba o joelho dobrado bem alto, na frente do corpo, com a sola já virada para o alvo", en: "Lift the bent knee high in front of the body, sole already facing the target" }
+    erro: { pt: "Joelho baixo: o pé sobe em vez de ir reto, e o chute raspa", en: "Low knee: the foot rises instead of going in, and the kick scrapes" }
+  - texto: { pt: "Gire o pé de apoio para trás e empurre o quadril na direção dele", en: "Turn the supporting foot away and push the hips toward them" }
+  - texto: { pt: "Estenda a perna em linha reta até o fim, batendo com a borda do pé perto do calcanhar", en: "Extend the leg fully in a straight line, hitting with the edge of the foot near the heel" }
+    detalhe: { pt: "Ombro, quadril e calcanhar ficam alinhados: é esse encaixe que empurra", en: "Shoulder, hip and heel line up: that alignment is what drives them back" }
+  - texto: { pt: "Dobre o joelho de volta antes de pisar, sem cair para a frente", en: "Fold the knee back before stepping down, without falling forward" }
+    erro: { pt: "Largar a perna esticada: ela vira alça para ele segurar ou varrer", en: "Leaving the leg out: it becomes a handle for them to catch or sweep" }
+nos_estilos:
+  shotokan: { pt: "É treinado em kiba-dachi, lado a lado com o keage, para marcar a diferença entre empurrar e estalar.", en: "It is drilled in kiba-dachi side by side with keage, to make the difference between thrust and snap clear." }
+  goju-ryu: { pt: "O chute lateral do Goju-ryu costuma ir baixo, na perna: no kata Sanseru ele vira kansetsu-geri.", en: "Goju-ryu’s side kick tends to go low, to the leg: in the kata Sanseru it becomes kansetsu-geri." }
+  kyokushin: { pt: "Entra com contato total nas costelas e no abdômen. No joelho é falta.", en: "It lands with full contact on the ribs and abdomen. To the knee it is a foul." }
+vitais: [plexo-solar, costelas-flutuantes, coxa, joelho]
+tradicional: { pt: "Fora do esporte, abaixe a mira: a coxa ou a perna que sustenta o peso, com a mão segurando o braço dele. Baixo, o chute quase não mexe com o seu equilíbrio. No joelho a lesão pode não ter volta: só diante de um perigo grave, e nunca com parceiro.", en: "Outside sport, lower your aim: the thigh or the leg that carries the weight, while your hand holds their arm. Kept low, the kick barely disturbs your balance. To the knee the injury may never heal: only in serious danger, and never with a partner." }
+contras: [tai-sabaki, nagashi-uke, gedan-barai]
+encadeia: [gyaku-zuki, uraken-uchi, ushiro-geri]
+videos:
+  - { youtube: HlGqIXiyQH8, duracao: "8:06", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Kekomi e keage: a diferença", en: "Kekomi and keage: the difference" } }
+  - { youtube: Bc4SbLWVacM, duracao: "5:41", canal: "Seamus O'Dowd", idioma: en, estilo: shotokan, titulo: { pt: "Yoko-geri kekomi explicado", en: "Yoko-geri kekomi explained" } }

@@ -1,0 +1,39 @@
+nome: Osae-uke
+kanji: 押さえ受け
+traducao: { pt: "Defesa que pressiona", en: "Pressing block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Te osae-uke", "Shotei osae-uke", "Teisho osae-uke"]
+superficie: { pt: "Palma da mão, com a base (teisho) fazendo a pressão", en: "Palm of the hand, with the heel (teisho) doing the pressing" }
+descricao: { pt: "A palma desce sobre o braço do adversário e o prende por um instante. Ela tira a guarda do caminho e abre espaço para a outra mão atacar por cima.", en: "The palm comes down on the opponent’s arm and pins it for an instant. It takes the guard out of the way and makes room for your other hand to attack over it." }
+bases: [zenkutsu-dachi, kumite-dachi, kiba-dachi]
+transicoes:
+  - { id: osae-uke-abaixa-o-soco, de: ataque-em-linha/defesa, para: guarda-aberta/ataque, exige: [fim-do-ataque] }
+  - { id: osae-uke-tira-a-guarda, de: curta/neutro, para: guarda-aberta/ataque, exige: [mao-na-guarda] }
+  - { id: osae-uke-do-kakie, de: kakie/neutro, para: agarre/ataque, estilos: [goju-ryu], exige: [antebraco-colado] }
+  - id: osae-uke-fecha-a-guarda
+    de: guarda-aberta/defesa
+    para: curta/neutro
+    passos:
+      - texto: { pt: "Sua guarda abriu e o soco vem no tronco: baixe a mão mais próxima sobre o braço dele", en: "Your guard opened and the punch is coming to the torso: drop the nearest hand on their arm" }
+      - texto: { pt: "Aproxime-se junto com a pressão, para o braço dele não ter espaço", en: "Move closer as you press, so their arm has no room" }
+      - texto: { pt: "Traga o cotovelo de volta às costelas antes de responder", en: "Bring your elbow back to the ribs before you answer" }
+  - { id: osae-uke-contra-o-contra, de: ataque-neutralizado/defesa, para: curta/neutro }
+passos:
+  - texto: { pt: "Coloque a mão aberta acima do braço dele, com o cotovelo dobrado", en: "Place your open hand above their arm, elbow bent" }
+  - texto: { pt: "Pressione para baixo e um pouco para o centro, com o peso do corpo", en: "Press down and slightly toward the center, with your body weight" }
+    detalhe: { pt: "Pressione perto do punho ou do cotovelo dele: no meio do antebraço ele escapa mais fácil", en: "Press near their wrist or elbow: from the middle of the forearm they escape more easily" }
+    erro: { pt: "Dar um tapa: a mão dele volta como mola", en: "Slapping it: their hand springs right back" }
+  - texto: { pt: "Mantenha a pressão enquanto a outra mão ataca por cima", en: "Keep the pressure while your other hand attacks over the top" }
+    erro: { pt: "Empurrar além do seu quadril: você se inclina e perde a base", en: "Pushing past your own hip: you lean and lose your stance" }
+nos_estilos:
+  shotokan: { pt: "No Heian Nidan, a palma pressiona e logo sai o nukite (ponta dos dedos) por cima dela.", en: "In Heian Nidan the palm presses and the nukite (fingertips) follows at once over it." }
+  goju-ryu: { pt: "É uma defesa de controle: gruda e pesa sobre o braço. No Saifa, uma mão pressiona enquanto a outra bate com as costas do punho.", en: "It is a controlling block: it sticks and weighs on the arm. In Saifa one hand presses while the other strikes with the back of the fist." }
+  kyokushin: { pt: "Está nos Pinan, com a base da palma, antes do nukite. Na luta, toque e pressione, sem segurar: agarrar é falta.", en: "It is in the Pinan kata, with the heel of the palm, before the nukite. In fighting, touch and press without holding: grabbing is a foul." }
+tradicional: { pt: "Prende o braço para a outra mão passar por cima, ao rosto ou ao plexo. Se ele segura a sua roupa, a palma prende a mão dele contra o seu peito: agora é ele quem não sai. Não torça o pulso preso do parceiro com pressa.", en: "It pins the arm so the other hand can go over the top, to the face or solar plexus. If they hold your clothes, the palm pins their hand against your chest: now they are the one who cannot leave. Do not rush a twist on a partner’s trapped wrist." }
+contras: [uraken-uchi, hiji-ate]
+encadeia: [nukite, uraken-uchi, gyaku-zuki]
+videos:
+  - { youtube: "2eHLqNJrUqc", duracao: "0:14", canal: "Sensei Sabrina Dojo Marçal Karatê Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Osae-uke, demonstração rápida", en: "Osae-uke, quick demonstration" } }
+  - { youtube: "BT4laWaLgPc", duracao: "3:08", canal: "Dan Djurdjevic - The Way of Least Resistance", idioma: en, titulo: { pt: "Para que serve o osae-uke", en: "What osae-uke is good for" } }

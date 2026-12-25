@@ -1,0 +1,24 @@
+nome: "Sochin"
+kanji: "壮鎮"
+estilo: shotokan
+significado: { pt: "Força tranquila", en: "Tranquil force" }
+ordem: 20
+nivel: 3
+movimentos: 41
+apelidos: ["Hakko"]
+descricao: { pt: "O mais plantado dos katas avançados: quase tudo é em fudo-dachi, uma base funda e enraizada que muita gente chama de sochin-dachi. A marca é o muso-gamae, um braço alto e o outro baixo ao mesmo tempo, feito com peso e sem pressa. O contraste vem das explosões que seguem cada pausa.", en: "The most rooted of the advanced kata: almost all of it is in fudo-dachi, a deep, planted stance that many call sochin-dachi. Its mark is muso-gamae, one arm high and the other low at the same time, done with weight and no hurry. The contrast comes from the bursts that follow each pause." }
+origem: { pt: "A versão do Shotokan deve ter sido criada ou adaptada nos anos 1930 por Yoshitaka Funakoshi, filho de Gichin, talvez a partir do Sochin de Seisho Aragaki, que usa a base do gato. Funakoshi usou por um tempo o nome Hakko, que não pegou.", en: "The Shotokan version was probably created or adapted in the 1930s by Yoshitaka Funakoshi, Gichin’s son, perhaps from Seisho Aragaki’s Sochin, which uses the cat stance. Funakoshi used the name Hakko for a while, but it did not stick." }
+observe:
+  - { pt: "Na fudo-dachi, os dois joelhos empurram para fora e os pés agarram o chão", en: "In fudo-dachi, both knees push outward and the feet grip the floor" }
+  - { pt: "Nas trocas lentas o peso não sobe", en: "On the slow changes the weight does not rise" }
+  - { pt: "Depois da pausa, os dois socos saem colados, um logo atrás do outro", en: "After the pause, the two punches come out as one burst" }
+tecnicas: [age-uke, choku-zuki, gyaku-zuki, uchi-uke, yoko-geri-keage, uraken-uchi, hiji-ate, shuto-uke, nukite, mae-geri, ura-zuki, mikazuki-geri, oi-zuki, manji-uke, osae-uke, kake-uke, gedan-barai]
+bases: [fudo-dachi, kokutsu-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://karate.groups.stanford.edu/resources/kata"
+  - "https://garenewing.co.uk/kanzenki/kata_19Sochin.php"
+  - "https://andrebertel.blogspot.com/2023/08/sochin.html"
+videos:
+  - { youtube: "PHbntW4zI4E", duracao: "1:21", canal: "JKA KURDISTAN", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Sochin completo, JKA", en: "Sochin, full kata, JKA" } }
+  - { youtube: "y9VErs_mlsI", duracao: "1:33", canal: "Dojo O-Ichiban (JKA)", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Sochin por Daisuke Ueda no dojo central da JKA", en: "Sochin by Daisuke Ueda at the JKA headquarters dojo" } }

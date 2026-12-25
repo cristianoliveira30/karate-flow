@@ -1,0 +1,25 @@
+nome: "Suparinpei"
+kanji: "壱百零八手"
+estilo: goju-ryu
+significado: { pt: "Cento e oito mãos", en: "One hundred and eight hands" }
+ordem: 11
+nivel: 3
+apelidos: ["Suparunpei", "Pechurin", "Pecchurin"]
+descricao: { pt: "O kata mais longo e mais avançado do Goju-ryu. Começa como o Sanchin, com três passos e três socos, e depois repete a mesma defesa circular para as quatro direções. Perto do fim, um chute em meia-lua com giro completo e um chute com salto.", en: "The longest and most advanced Goju-ryu kata. It starts like Sanchin, with three steps and three punches, and then repeats the same circular block in four directions. Near the end come a crescent kick with a full turn and a jumping kick." }
+origem: { pt: "Segundo pesquisadores, Tomimura Peichin já o apresentou em Okinawa em 1867. A tradição fala de três níveis, dos quais só o mais alto teria ficado. O número costuma ser ligado às 108 paixões do budismo, mas isso é interpretação.", en: "According to researchers, Tomimura Peichin already performed it in Okinawa in 1867. Tradition speaks of three levels, of which only the highest is said to survive. The number is often linked to the 108 passions of Buddhism, but that is an interpretation." }
+observe:
+  - { pt: "Guarde fôlego: o final pede a mesma força do começo", en: "Save your breath: the end needs the same power as the start" }
+  - { pt: "Nas quatro direções, a defesa tem que sair igual", en: "In all four directions, the block has to come out the same" }
+  - { pt: "Procure os trechos que você já conhece de outros katas", en: "Look for the passages you already know from other kata" }
+tecnicas: [uchi-uke, gyaku-zuki, kake-uke, mawashi-uke, nukite, tobi-geri, mikazuki-geri, mae-geri, hiji-ate, uraken-uchi, gedan-barai, morote-zuki]
+bases: [sanchin-dachi, neko-ashi-dachi, shiko-dachi]
+fontes:
+  - "https://worldbudokan.com/worlbudokanhome/articles-2/suparinpei/"
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://www.goju.co.za/site/kata/suparinpei.php"
+  - "https://seikikan-karatedo.com/about-karate/kata/"
+  - "https://goshinkai.c.ooco.jp/about_gojuryu.html"
+  - "https://www.odks.jp/karate/model.html"
+videos:
+  - { youtube: "0cTsuE3Sas4", duracao: "2:35", canal: "Martial Arts.Next", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Suparinpei completo, por Morio Higaonna", en: "Suparinpei, full kata, by Morio Higaonna" } }
+  - { youtube: "foShuqYrbuw", duracao: "2:08", canal: "Olaf Steinbrecher", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Suparinpei completo, por Morio Higaonna", en: "Suparinpei, full kata, by Morio Higaonna" } }

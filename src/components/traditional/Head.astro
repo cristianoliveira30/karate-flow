@@ -1,0 +1,12 @@
+---
+// Section title of /tradicional/: the subject's kanji, as big as the room allows, cut by the edge.
+import { parts, type Part } from '../../i18n/traditional';
+import { tx, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; part: Part }
+const { lang, part } = Astro.props;
+const { n, kanji, title } = parts[part];
+---
+
+<span class:list={['tk-kanji', 'kanji', { 'tk-kanji--one': kanji.length === 1 }]} lang="ja" aria-hidden="true" data-cut>{kanji}</span>
+<h2 class="tk-h" id={`${part}-title`} data-cut><span class="kanji" lang="ja" aria-hidden="true">{n}</span>{tx(title, lang)}</h2>

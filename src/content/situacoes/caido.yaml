@@ -1,0 +1,5 @@
+nome: { pt: "Adversário no chão", en: "Opponent down" }
+categoria: desequilibrio
+ordem: 2
+papeis: { ataque: { vantagem: 9 }, defesa: { vantagem: 1 } }
+descricao: { pt: "Um caiu e o outro está em pé. Quem está em pé tem a vantagem por um instante, com cuidado: do chão ainda se chuta e se puxa. Quem caiu protege a cabeça, usa as pernas e levanta assim que puder.", en: "One is down and the other is standing. The one standing has the advantage for an instant, and must take care: from the floor you can still kick and pull. The one who fell covers the head, uses the legs and gets up as soon as possible." }

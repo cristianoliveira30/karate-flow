@@ -1,0 +1,338 @@
+---
+import { href, t, tx, type Lang } from '../../i18n/ui';
+import { pontoLabel } from '../../i18n/terms';
+import { hs, points } from '../../i18n/home';
+import { loadGraph, type Situation } from '../../lib/graph';
+import EstiloTag from '../content/EstiloTag.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = hs(lang);
+const g = await loadGraph();
+
+type Member = { name: string; href: string };
+/** `value` is the big sign on the right, `caption` the words under it; `board` is what the pinned scoreboard shows. */
+interface Rung { name: string; kanji?: string; sub?: string; note: string; value: string; caption: string; board: string; hit?: boolean; members: Member[] }
+
+const situations = (categoria: Situation['data']['categoria']): Member[] =>
+  g.situacoes
+    .filter((x) => x.data.categoria === categoria)
+    .sort((a, b) => a.data.ordem - b.data.ordem)
+    .map((x) => ({ name: tx(x.data.nome, lang), href: href.situation(lang, x.id) }));
+// techniques that can score exactly this, the simplest first
+const scoring = (pts: number): Member[] =>
+  g.tecnicas
+    .filter((x) => g.transitions.some((tr) => tr.tecnica === x.id && tr.pontos === pts))
+    .sort((a, b) => a.data.nivel - b.data.nivel || a.data.nome.localeCompare(b.data.nome))
+    .map((x) => ({ name: x.data.nome, href: href.technique(lang, x.id) }));
+
+const guard: Member[] = [{ name: t(lang)('nav.fundamentals'), href: href.fundamentals(lang) }];
+const kanji = { 1: '有効', 2: '技あり', 3: '一本' } as const;
+const none = { value: '0', caption: s('ladder.zero'), board: '0' };
+const score: Rung[] = [
+  { name: s('ladder.kamae'), kanji: '構え', sub: 'Kamae', note: s('ladder.note.kamae'), ...none, members: guard },
+  { name: s('ladder.maai'), kanji: '間合い', sub: 'Maai', note: s('ladder.note.maai'), ...none, members: situations('distancia') },
+  { name: s('ladder.abertura'), kanji: '隙', sub: 'Suki', note: s('ladder.note.abertura'), ...none, members: situations('abertura') },
+  ...([1, 2, 3] as const).map((n): Rung => ({
+    name: pontoLabel[n], kanji: kanji[n], note: s(`ladder.note.${n}`), value: `+${n}`, caption: points(lang, n), board: String(n), hit: true, members: scoring(n),
+  })),
+];
+// traditional mode: the strike is only the fourth of seven
+const severe = ([
+  ['kamae', '構え'], ['maai', '間合い'], ['abertura', '隙'], ['golpe', '極め'], ['aguentar', '忍耐'], ['cair', '受け身'], ['zanshin', '残心'],
+] as const).map(([id, k]): Rung => ({
+  name: s(`ladder.t.${id}`), note: s(`ladder.t.note.${id}`), value: k, caption: s(`ladder.t.${id}.sub`), board: k, hit: id === 'golpe', members: [],
+}));
+const modes = [
+  { so: 'competitivo', k: 'ladder', rungs: score, now: s('ladder.score') },
+  { so: 'tradicional', k: 'ladder.t', rungs: severe, now: s('ladder.t.now') },
+] as const;
+const MAX_CHIPS = 3;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section class="ladder" id="ladder" data-ladder aria-labelledby="ladder-title">
+  <div class="container ladder__stage">
+    <div class="ladder__intro">
+      {modes.map((m) => <p class="eyebrow" data-so={m.so}>{s(`${m.k}.eyebrow`)}</p>)}
+      <h2 class="ladder__title" id="ladder-title">{modes.map((m) => <span data-so={m.so}>{s(`${m.k}.title`)}</span>)}</h2>
+      {modes.map((m) => <p class="ladder__lead" data-so={m.so}>{s(`${m.k}.lead`)}</p>)}
+
+      <!-- current rung: a visual summary of the list, shown only in the pinned view -->
+      {modes.map((m) => (
+        <div class="board" aria-hidden="true" data-so={m.so} data-mode={m.so}>
+          <p class="eyebrow">{m.now}</p>
+          <p class="board__score display">
+            <span class:list={['board__num', { kanji: m.so === 'tradicional' }]} lang={m.so === 'tradicional' ? 'ja' : undefined} data-score>{m.rungs[0].board}</span>
+            {m.so === 'competitivo' && <span class="board__unit">{s('ladder.wkf')}</span>}
+          </p>
+          <div class="board__notes">
+            {m.rungs.map((r) => <p class="board__note" data-note>{r.note}</p>)}
+          </div>
+        </div>
+      ))}
+      <p class="visually-hidden" aria-live="polite" data-live></p>
+    </div>
+
+    {modes.map((m) => (
+      <div class="ladder__ladder" style={`--n:${m.rungs.length}`} data-so={m.so} data-mode={m.so}>
+        <span class="ladder__rail" aria-hidden="true">
+          <span class="ladder__fill"></span>
+          <span class="ladder__track"><span class="ladder__marker"></span></span>
+        </span>
+        <ol class="ladder__list">
+          {m.rungs.map((r, i) => (
+            <li class:list={['rung', { 'rung--hit': r.hit }]} data-rung data-board={r.board} data-live-text={s('ladder.live', { rung: r.name, score: r.caption })}>
+              <span class="rung__index" aria-hidden="true">{pad(i)}</span>
+              <div class="rung__main">
+                <h3 class="rung__name">{r.name} {r.kanji && <span class="rung__kanji kanji" lang="ja">{r.kanji}</span>}{r.sub && <span class="rung__sub">{r.sub}</span>}</h3>
+                <p class="rung__note">{r.note}</p>
+                {r.members.length > 0 && (
+                  <ul class="rung__members">
+                    {r.members.slice(0, MAX_CHIPS).map((x) => <li><a class="chip" href={x.href}>{x.name}</a></li>)}
+                    {r.members.length > MAX_CHIPS && <li class="rung__more">{s('ladder.more', { n: r.members.length - MAX_CHIPS })}</li>}
+                  </ul>
+                )}
+              </div>
+              <div class="rung__score">
+                {m.so === 'tradicional'
+                  ? <span class="rung__value rung__value--kanji kanji" lang="ja">{r.value}</span>
+                  : <span class="rung__value display" aria-hidden="true">{r.value}</span>}
+                <span class="rung__caption">{r.caption}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+
+  <div class="container rules" data-so="competitivo">
+    <h3 class="rules__title">{s('rules.title')}</h3>
+    <dl class="rules__list">
+      <div>
+        <dt>{s('rules.wkf.name')}</dt>
+        <dd>{s('rules.wkf.body')}</dd>
+      </div>
+      <div>
+        <dt><EstiloTag estilo="shotokan" markOnly />{s('rules.jka.name')}</dt>
+        <dd>{s('rules.jka.body')}</dd>
+      </div>
+      <div>
+        <dt><EstiloTag estilo="kyokushin" markOnly />{s('rules.kyokushin.name')}</dt>
+        <dd>{s('rules.kyokushin.body')}</dd>
+      </div>
+    </dl>
+  </div>
+  <div class="container rules" data-so="tradicional">
+    <h3 class="rules__title">{s('rules.t.title')}</h3>
+    <dl class="rules__list">
+      {([1, 2, 3] as const).map((n) => (
+        <div>
+          <dt>{s(`rules.t.${n}.name`)}</dt>
+          <dd>{s(`rules.t.${n}.body`)}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <!-- the way into the other mode -->
+  <div class="container turn">
+    {([{ so: 'competitivo', to: 'tradicional', k: 'modo', kanji: '武道' }, { so: 'tradicional', to: 'competitivo', k: 'modo.t', kanji: '競技' }] as const).map((m) => (
+      <div class="turn__box" data-so={m.so}>
+        <span class="turn__kanji kanji" lang="ja" aria-hidden="true">{m.kanji}</span>
+        <div class="turn__text">
+          <h3 class="turn__title">{s(`${m.k}.title`)}</h3>
+          <p class="turn__body">{s(`${m.k}.body`)}</p>
+        </div>
+        <div class="turn__ctas">
+          <button class="btn turn__btn" type="button" data-set-modo={m.to}>{s(`${m.k}.cta`)}</button>
+          <a class="turn__link" href={href.traditional(lang)}>{s('modo.link')}</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import '../../scripts/home/ladder';
+</script>
+
+<style>
+  .ladder { padding-block: var(--space-7); }
+  .ladder__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .ladder__title { font-size: var(--step-4); line-height: 1.04; margin-block: var(--space-3) var(--space-4); max-width: 12ch; }
+  .is-pinned .ladder__title { font-size: var(--step-3); }
+  .is-pinned .ladder__lead { font-size: var(--step-0); }
+  .ladder__lead { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 36ch; }
+
+  /* ---- the ladder (static view: a vertical list, first rung on top) ---- */
+  .ladder__ladder { --p: 0; position: relative; }
+  .ladder__list { list-style: none; padding: 0; display: flex; flex-direction: column; }
+  .ladder__rail { position: absolute; left: 1rem; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .ladder__fill, .ladder__track { display: none; }
+
+  .rung {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-3);
+    align-items: start;
+    padding: var(--space-4) 0 var(--space-4) 2.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  /* rung dot on the rail */
+  .rung::before {
+    content: '';
+    position: absolute;
+    left: calc(1rem - 4.5px);
+    top: calc(var(--space-4) + 0.8rem);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--text);
+  }
+  .rung--hit::before { background: var(--red); border-color: var(--red); }
+  .rung__index { font-size: var(--step--1); font-weight: 600; letter-spacing: 0.12em; color: var(--muted); padding-top: 0.45rem; }
+  .rung__main { display: grid; gap: var(--space-2); }
+  .rung__name { font-size: var(--step-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5em; }
+  .rung__kanji { font-size: 0.62em; }
+  .rung__sub { font: 500 var(--step--1) / 1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .rung--hit .rung__name { color: var(--accent-text); }
+  .rung__note { color: var(--muted); max-width: 44ch; }
+  .rung__members { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .rung__more { font-size: var(--step--1); color: var(--muted); align-self: center; white-space: nowrap; }
+  .rung__score { display: grid; justify-items: end; gap: 0.3rem; text-align: right; }
+  .rung__value { font-size: var(--step-3); line-height: 1; }
+  .rung__value--kanji { font-size: var(--step-2); white-space: nowrap; }
+  .rung:not(.rung--hit) .rung__value:not(.rung__value--kanji) { color: var(--muted); }
+  .rung--hit .rung__value { color: var(--accent-text); }
+  .rung__caption { font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
+  .rung--hit .rung__caption { color: var(--text); font-weight: 600; }
+
+  .board { display: none; }
+
+  /* ---- pinned view (wide screens, motion allowed; class added by JS) ---- */
+  .ladder.is-pinned { padding-block: 0 var(--space-6); }
+  .is-pinned .ladder__stage {
+    height: calc(100svh - var(--header-h));
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    padding-block: var(--space-5);
+  }
+  .is-pinned .ladder__ladder {
+    --f: calc((0.5 + var(--p) * (var(--n) - 1)) / var(--n));
+    height: min(100%, 50rem);
+  }
+  .is-pinned .ladder__list { flex-direction: column-reverse; height: 100%; }
+  .is-pinned .rung {
+    flex: 1 1 0;
+    min-height: 0;
+    align-items: center;
+    padding-block: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--line);
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .is-pinned .rung:not(.is-active):not(.is-past) { opacity: 0.32; }
+  .is-pinned .rung.is-past { opacity: 0.62; }
+  .is-pinned .rung::before { top: 50%; translate: 0 -50%; }
+  .is-pinned .rung:not(.rung--hit).is-past::before, .is-pinned .rung:not(.rung--hit).is-active::before { background: var(--text); }
+  .is-pinned .rung__index { padding-top: 0; }
+  .is-pinned .rung__score { gap: 0; }
+  .is-pinned .rung__value { font-size: var(--step-2); }
+  .is-pinned .rung__value--kanji { font-size: var(--step-1); }
+  .is-pinned .rung__note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .is-pinned .rung__name { transition: transform 0.6s var(--ease-out); transform-origin: left center; }
+  .is-pinned .rung.is-active .rung__name { transform: scale(1.12); }
+  .is-pinned .rung__main { gap: var(--space-1); }
+  .is-pinned .rung__members { flex-wrap: nowrap; overflow: hidden; padding: 2px; }
+  .is-pinned .rung__members .chip { font-size: 0.75rem; padding: 0.2em 0.75em; }
+  .is-pinned .rung__members li { flex: none; }
+
+  .is-pinned .ladder__fill, .is-pinned .ladder__track { display: block; position: absolute; left: 0; top: 0; width: 1px; height: 100%; }
+  .is-pinned .ladder__fill { background: var(--text); transform-origin: bottom; transform: scaleY(var(--f)); }
+  .is-pinned .ladder__track { transform: translateY(calc(var(--f) * -100%)); }
+  .ladder__marker {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 21px;
+    height: 21px;
+    translate: -50% 50%;
+    border-radius: 50%;
+    background: var(--text);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--text) 14%, transparent);
+    transition: background-color 0.4s, box-shadow 0.4s;
+  }
+  .is-hit .ladder__marker { background: var(--red); box-shadow: 0 0 0 8px color-mix(in srgb, var(--red) 25%, transparent); }
+
+  .is-pinned .board {
+    display: block;
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--text);
+  }
+  .board__score { display: flex; align-items: baseline; gap: 0.15em; font-size: var(--step-4); line-height: 1; margin-top: var(--space-2); }
+  .board__num { display: inline-block; transition: color 0.3s; }
+  .is-hit .board__num { color: var(--accent-text); }
+  .board__unit { font: 500 var(--step--1) / 1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .board__notes { display: grid; margin-top: var(--space-3); max-width: 36ch; }
+  .board__note {
+    grid-area: 1 / 1;
+    font-size: var(--step-1);
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(0.6em);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .board__note.is-active { opacity: 1; transform: none; }
+
+  /* short laptops: the same board, tighter */
+  @media (max-height: 859.98px) {
+    .is-pinned .ladder__stage { padding-block: var(--space-4); }
+    .is-pinned .board__score { font-size: var(--step-3); }
+    .is-pinned .board__notes { margin-top: var(--space-2); }
+    .is-pinned .board__note { font-size: var(--step-0); }
+  }
+
+  /* ---- the other rule sets ---- */
+  .rules { margin-top: var(--space-7); }
+  .rules__title { font-size: var(--step-2); }
+  .rules__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-4); border-top: 1px solid var(--text); padding-top: var(--space-4); }
+  .rules__list dt { display: flex; align-items: center; gap: var(--space-2); min-height: 2rem; font-weight: 650; }
+  .rules__list dd { margin-top: var(--space-2); color: var(--muted); }
+
+  /* ---- the other mode ---- */
+  .turn { margin-top: var(--space-7); }
+  .turn__box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: center; padding-block: var(--space-5); border-block: 1px solid var(--text); }
+  .turn__kanji { font-size: var(--step-4); line-height: 1.1; writing-mode: vertical-rl; }
+  .turn__title { font-size: var(--step-3); }
+  .turn__body { margin-top: var(--space-3); font-size: var(--step-1); line-height: 1.45; color: var(--muted); max-width: 38ch; }
+  .turn__ctas { display: grid; justify-items: center; gap: var(--space-3); }
+  .turn__btn { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .turn__link { min-height: 40px; display: inline-flex; align-items: center; font-size: var(--step--1); color: var(--muted); text-underline-offset: 4px; }
+
+  @media (pointer: coarse) { .rung .chip { min-height: 40px; } }
+  @media (max-width: 899.98px) {
+    .ladder__stage, .rules__list { grid-template-columns: minmax(0, 1fr); }
+    .ladder__stage { gap: var(--space-5); }
+    .rules__list { gap: var(--space-4); }
+    .turn__box { grid-template-columns: auto minmax(0, 1fr); }
+    .turn__ctas { grid-column: 1 / -1; justify-items: start; }
+  }
+  @media (max-width: 520px) {
+    .rung { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-2); }
+    .rung__index { grid-area: 1 / 1; padding-top: 0; }
+    .rung__main { grid-area: 2 / 1 / 3 / 3; }
+    .rung__name { padding-right: 5.5rem; }
+    .rung__score { grid-area: 1 / 2 / 3 / 3; }
+    .rung::before { top: calc(var(--space-4) + 0.3rem); }
+  }
+</style>

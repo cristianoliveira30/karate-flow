@@ -1,0 +1,26 @@
+---
+// A belt laid flat, with optional stripes near its end. Decorative: the visible label next to it carries the meaning.
+// The only place on the site with belt colours. The ones the global palette lacks are defined here.
+import type { Colour, Grade } from '../../i18n/fundamentals';
+
+interface Props { colour: Colour; tips?: Grade['tips'] }
+const { colour, tips } = Astro.props;
+const fill = (c: Colour) => `var(--belt-${c})`;
+---
+
+<svg class="belt" viewBox="0 0 120 16" aria-hidden="true" focusable="false">
+  <rect x="0.5" y="0.5" width="119" height="15" rx="2" fill={fill(colour)} />
+  {tips && Array.from({ length: tips.n }, (_, i) => <rect x={104 - i * 9} y="0.5" width="4.5" height="15" fill={fill(tips.colour)} />)}
+  <path class="belt-stitch" d="M2 4.5h116M2 11.5h116" />
+  <rect class="belt-edge" x="0.5" y="0.5" width="119" height="15" rx="2" />
+</svg>
+
+<style>
+  .belt {
+    --belt-gray: #8b8e94; --belt-yellow: #f0c419; --belt-orange: #e8781e; --belt-red: #c4202a; --belt-green: #2e7d46; --belt-lightblue: #6cb2e8; --belt-darkblue: #1d3a8a;
+    width: 100%; height: auto;
+  }
+  .belt-stitch { stroke: rgb(0 0 0 / 0.16); stroke-width: 0.6; fill: none; }
+  /* hairline keeps white belts visible on the light theme and black ones on the dark theme */
+  .belt-edge { stroke: color-mix(in srgb, var(--text) 35%, transparent); stroke-width: 1; fill: none; }
+</style>

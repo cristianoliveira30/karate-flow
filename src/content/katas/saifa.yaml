@@ -1,0 +1,58 @@
+nome: "Saifa"
+kanji: 砕破
+estilo: goju-ryu
+significado: { pt: "Quebrar e rasgar", en: "Smash and tear" }
+ordem: 4
+nivel: 2
+movimentos: 21
+apelidos: ["Saiha"]
+descricao: { pt: "Kata curto de escapar e bater. Você solta o punho preso com um puxão do corpo inteiro e responde com as costas do punho. Depois vêm os joelhos altos numa perna só e o martelo de mão que cai por cima da cabeça.", en: "A short kata about breaking free and striking. You free a held wrist by pulling with the whole body and answer with a backfist. Then come the high knees on one leg and the hammer fist that drops over the head." }
+origem: { pt: "A origem é discutida. Uma tradição diz que Kanryo Higaonna o trouxe da China. Outra lembra que o Toon-ryu, também vindo de Higaonna, não tem esse kata, e por isso o liga a Chojun Miyagi. A contagem de 21 usada aqui é de uma versão; outros dojos agrupam de outro jeito.", en: "Its origin is disputed. One tradition says Kanryo Higaonna brought it from China. Another points out that Toon-ryu, which also comes from Higaonna, does not have it, and so links it to Chojun Miyagi. The count of 21 used here belongs to one version; other dojos group the moves differently." }
+observe:
+  - { pt: "O puxão nasce do giro do corpo; o braço fica colado no tronco", en: "The pull comes from the body turn; the arm stays close to the torso" }
+  - { pt: "Na perna só, a coxa fica na horizontal antes do chute", en: "On one leg, the thigh is level before the kick" }
+  - { pt: "O martelo desce sobre a cabeça e a mão agarra o cabelo: com parceiro, só marque", en: "The hammer drops on the head and the hand grabs the hair: with a partner, only mark it" }
+bunkai: { pt: "O começo responde a quem segura o seu punho: você entra em diagonal, gira o corpo para arrancar a mão e devolve as costas do punho logo acima do lábio. Depois do martelo de mão, a mão que bateu na testa se abre, agarra o cabelo e puxa para baixo enquanto a outra dá um soco curto. Com parceiro, só marque os golpes na cabeça.", en: "The opening answers someone holding your wrist: you step in diagonally, turn the body to tear the hand free and return the backfist just above the lip. After the hammer fist, the hand that hit the forehead opens, grabs the hair and pulls down while the other punches from close in. With a partner, only mark the strikes to the head." }
+equivalentes: [saiha]
+tecnicas: [osae-uke, uraken-uchi, mae-geri, morote-zuki, tettsui-uchi, ashi-barai, kake-uke, ura-zuki, gyaku-zuki, haito-uchi, mawashi-uke, teisho-uchi]
+bases: [musubi-dachi, shiko-dachi, tsuru-ashi-dachi, zenkutsu-dachi, heiko-dachi, moto-dachi, neko-ashi-dachi]
+# pos = middle of the two feet (the standing foot when on one leg), in steps; one long stance = one step
+sequencia:
+  - { n: 1, dir: ne, pos: [0.2, 0.25], base: zenkutsu-dachi, lado: dir, nome: "Migi naname fumidashi", texto: { pt: "Segure o punho direito com a mão esquerda e avance o pé direito em diagonal, 45° à direita", en: "Hold the right fist with the left hand and step the right foot diagonally, 45° to the right" } }
+  - { n: 1, dir: o, pos: [0.4, 0.5], base: musubi-dachi, lado: dir, nome: "Hazushi-waza", texto: { pt: "Traga o pé esquerdo até o direito, virando para a esquerda, e solte o punho com um puxão", en: "Draw the left foot up to the right, turning to face left, and free the wrist with a sharp pull" } }
+  - { n: 2, dir: o, pos: [0.4, 0.05], base: shiko-dachi, lado: dir, tecnica: uraken-uchi, nome: "Migi jodan uraken-uchi", texto: { pt: "Recue o pé esquerdo, pressione com a palma e solte as costas do punho para a frente do dojo", en: "Step the left foot back, press with the palm and snap the backfist to the front of the dojo" } }
+  - { n: 3, dir: no, pos: [0, 0.6], base: zenkutsu-dachi, lado: esq, nome: "Hidari naname fumidashi", texto: { pt: "Agora com o outro punho: avance o pé esquerdo em diagonal, 45° à esquerda", en: "Now with the other fist: step the left foot diagonally, 45° to the left" } }
+  - { n: 3, dir: l, pos: [-0.4, 1.1], base: musubi-dachi, lado: esq, nome: "Hazushi-waza", texto: { pt: "Traga o pé direito até o esquerdo, girando pela direita, e puxe", en: "Draw the right foot up to the left, turning over your right side, and pull" } }
+  - { n: 4, dir: l, pos: [-0.4, 0.65], base: shiko-dachi, lado: esq, tecnica: uraken-uchi, nome: "Hidari jodan uraken-uchi", texto: { pt: "Recue o pé direito, pressione e bata com as costas do punho", en: "Step the right foot back, press and strike with the backfist" } }
+  - { n: 5, dir: ne, pos: [0, 1.2], base: zenkutsu-dachi, lado: dir, nome: "Migi naname fumidashi", texto: { pt: "Repita o primeiro lado: avance o pé direito em diagonal, 45° à direita", en: "Repeat the first side: step the right foot diagonally, 45° to the right" } }
+  - { n: 5, dir: o, pos: [0.4, 1.7], base: musubi-dachi, lado: dir, nome: "Hazushi-waza", texto: { pt: "Traga o pé esquerdo até o direito, girando pela esquerda, e puxe", en: "Draw the left foot up to the right, turning over your left side, and pull" } }
+  - { n: 6, dir: o, pos: [0.4, 1.25], base: shiko-dachi, lado: dir, tecnica: uraken-uchi, nome: "Migi jodan uraken-uchi", texto: { pt: "Recue o pé esquerdo, pressione e bata", en: "Step the left foot back, press and strike" } }
+  - { n: 7, dir: n, pos: [-0.6, 1.75], base: tsuru-ashi-dachi, lado: dir, nome: "Hidari sukui-uke, migi gedan-barai", texto: { pt: "Passe para a esquerda, suba o joelho direito e apanhe o ataque por baixo com a mão esquerda; olhe à direita", en: "Move to the left, raise the right knee and scoop with the left hand; look right" } }
+  - { n: 8, dir: n, pos: [-0.6, 1.75], base: tsuru-ashi-dachi, lado: dir, tecnica: mae-geri, nome: "Migi mae-geri", texto: { pt: "Chute com a perna levantada", en: "Kick with the raised leg" } }
+  - { n: 9, dir: n, pos: [0.4, 1.75], base: tsuru-ashi-dachi, lado: esq, nome: "Migi sukui-uke, hidari gedan-barai", texto: { pt: "Passe para a direita, suba o joelho esquerdo e apanhe o ataque por baixo com a mão direita; olhe à esquerda", en: "Move to the right, raise the left knee and scoop with the right hand; look left" } }
+  - { n: 10, dir: n, pos: [0.4, 1.75], base: tsuru-ashi-dachi, lado: esq, tecnica: mae-geri, nome: "Hidari mae-geri", texto: { pt: "Chute com a perna levantada", en: "Kick with the raised leg" } }
+  - { n: 11, dir: n, pos: [0.15, 1.25], base: zenkutsu-dachi, lado: dir, tecnica: morote-zuki, nome: "Morote-zuki", texto: { pt: "Leve o pé esquerdo para trás e soque com as duas mãos", en: "Take the left foot back and punch with both hands" } }
+  - { n: 12, dir: n, pos: [0.15, 1.25], base: zenkutsu-dachi, lado: dir, tecnica: tettsui-uchi, nome: "Migi gedan tettsui-uchi", texto: { pt: "O punho direito cai em círculo na palma esquerda", en: "The right fist drops in a circle into the left palm" } }
+  - { n: 13, dir: s, pos: [-0.25, 1.25], giro: -180, base: zenkutsu-dachi, lado: esq, nome: "Morote hikite", texto: { pt: "Cruze o pé direito, gire 180° pela esquerda e puxe as duas mãos", en: "Cross the right foot over, turn 180° over your left side and pull both hands back" } }
+  - { n: 14, dir: s, pos: [-0.25, 1.25], base: zenkutsu-dachi, lado: esq, tecnica: morote-zuki, nome: "Morote-zuki", texto: { pt: "Soque com as duas mãos", en: "Punch with both hands" } }
+  - { n: 15, dir: s, pos: [-0.25, 1.25], base: zenkutsu-dachi, lado: esq, tecnica: tettsui-uchi, nome: "Hidari gedan tettsui-uchi", texto: { pt: "O punho esquerdo cai em círculo na palma direita", en: "The left fist drops in a circle into the right palm" } }
+  - { n: 16, dir: o, pos: [0, 1], base: heiko-dachi, lado: dir, tecnica: ashi-barai, nome: "Migi ashi-barai", texto: { pt: "Vire o corpo à direita e varra com o pé direito", en: "Turn the body right and sweep with the right foot" } }
+  - { n: 16, dir: o, pos: [0, 1], base: heiko-dachi, lado: dir, tecnica: tettsui-uchi, nome: "Migi jodan tettsui-uchi", texto: { pt: "Pise firme e desça o martelo de mão à sua direita, com kiai", en: "Stamp down and drop the hammer fist to your right, with kiai" }, kiai: true }
+  - { n: 17, dir: o, pos: [0, 1], base: heiko-dachi, lado: dir, tecnica: kake-uke, nome: "Migi kake-uke", texto: { pt: "Abra a mão direita, enganche e agarre", en: "Open the right hand, hook and grab" } }
+  - { n: 17, dir: o, pos: [0, 1], base: heiko-dachi, lado: dir, tecnica: ura-zuki, nome: "Hidari ura-zuki", texto: { pt: "Puxe e soque curto com a esquerda", en: "Pull and drive a short punch with the left" } }
+  - { n: 18, dir: o, pos: [0, 1], base: heiko-dachi, lado: esq, tecnica: ashi-barai, nome: "Hidari ashi-barai", texto: { pt: "Varra com o pé esquerdo", en: "Sweep with the left foot" } }
+  - { n: 18, dir: o, pos: [0, 1], base: heiko-dachi, lado: esq, tecnica: tettsui-uchi, nome: "Hidari jodan tettsui-uchi", texto: { pt: "Pise firme e desça o martelo de mão à sua esquerda, com kiai", en: "Stamp down and drop the hammer fist to your left, with kiai" }, kiai: true }
+  - { n: 19, dir: o, pos: [0, 1], base: heiko-dachi, lado: esq, tecnica: kake-uke, nome: "Hidari kake-uke", texto: { pt: "Abra a mão esquerda, enganche e agarre", en: "Open the left hand, hook and grab" } }
+  - { n: 19, dir: o, pos: [0, 1], base: heiko-dachi, lado: esq, tecnica: ura-zuki, nome: "Migi ura-zuki", texto: { pt: "Puxe e soque curto com a direita", en: "Pull and drive a short punch with the right" } }
+  - { n: 20, dir: s, pos: [-0.15, 0.5], base: moto-dachi, lado: dir, tecnica: gyaku-zuki, nome: "Hidari jodan gyaku-zuki", texto: { pt: "Avance o pé direito para o fundo do dojo, em base curta, e soque alto com a esquerda", en: "Step the right foot toward the back of the dojo, in a short stance, and punch high with the left" } }
+  - { n: 20, dir: n, pos: [-0.2, 0], giro: 180, base: neko-ashi-dachi, lado: dir, tecnica: haito-uchi, nome: "Migi haito-uchi", texto: { pt: "Cruze o pé esquerdo, gire 180° pela direita e bata com a borda do indicador (haito)", en: "Cross the left foot over, turn 180° over your right side and strike with the ridge hand" } }
+  - { n: 21, dir: n, pos: [-0.2, 0], base: neko-ashi-dachi, lado: dir, tecnica: mawashi-uke, nome: "Mawashi-uke", texto: { pt: "Defenda em círculo e empurre com as duas palmas; depois junte os pés", en: "Block in a circle and push with both palms; then bring the feet together" } }
+fontes:
+  - "https://www.kenkon.org/download/The_katas_of_Goju_Ryu_def1.pdf"
+  - "https://www.youtube.com/watch?v=edeh-DuW5ZI"
+  - "https://katastepbystep.com/saifa/"
+  - "https://www.gkrkarate.com/about-gkr/green-belt-6th-kyu/introduction-to-kata-saifa/"
+  - "https://goju-ryu.blogspot.com/search?q=saifa"
+videos:
+  - { youtube: "edeh-DuW5ZI", duracao: "0:59", canal: "IOGKF International", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Saifa completo, por Tetsuji Nakamura", en: "Saifa, full kata, by Tetsuji Nakamura" } }
+  - { youtube: "PjgCvoLdLQo", duracao: "0:57", canal: "IOGKF Newcastle", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Saifa completo, linha IOGKF", en: "Saifa, full kata, IOGKF line" } }

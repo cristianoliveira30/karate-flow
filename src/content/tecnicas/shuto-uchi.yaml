@@ -1,0 +1,35 @@
+nome: Shuto-uchi
+kanji: 手刀打ち
+traducao: { pt: "Golpe com a faca da mão", en: "Knife-hand strike" }
+tipo: uchi
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Shuto", "Faca da mão"]
+superficie: { pt: "Shuto: a borda da mão do lado do dedo mínimo, perto do punho", en: "Shuto: the little-finger edge of the hand, near the wrist" }
+wkf: false
+descricao: { pt: "A mão aberta corta em arco e bate com a borda, por fora ou por dentro. O alvo clássico é a lateral do pescoço, por isso com parceiro se para antes de tocar. Na WKF, mão aberta no rosto é proibida.", en: "The open hand cuts in an arc and hits with its edge, from outside or from inside. The classic target is the side of the neck, so with a partner you stop before contact. In WKF, open hands to the face are forbidden." }
+bases: [zenkutsu-dachi, kiba-dachi, kumite-dachi, sanchin-dachi]
+transicoes:
+  - { id: shuto-uchi-contra, de: ataque-neutralizado/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [fim-do-ataque] }
+  - { id: shuto-uchi-angulo, de: lateral/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu] }
+  - { id: shuto-uchi-desequilibra, de: agarre/ataque, para: desequilibrado/ataque, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [hikite] }
+  - { id: shuto-uchi-costas, de: costas/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu] }
+  - { id: shuto-uchi-costela, de: curta/neutro, para: null, alvo: chudan, estilos: [kyokushin] }
+passos:
+  - texto: { pt: "Abra a mão com os dedos juntos e firmes, polegar dobrado ao lado", en: "Open the hand with the fingers together and firm, thumb bent at the side" }
+  - texto: { pt: "Leve a mão para perto da orelha: do mesmo lado para cortar de fora, do outro para cortar de dentro", en: "Bring the hand near the ear: same side to cut from outside, opposite side to cut from inside" }
+  - texto: { pt: "Gire o quadril e corte em arco, virando a palma só no fim", en: "Turn the hips and cut in an arc, turning the palm only at the end" }
+    detalhe: { pt: "O giro do antebraço no último instante é o que dá o estalo", en: "The forearm’s turn at the last instant gives it the snap" }
+    erro: { pt: "Bater com o dedo mínimo em vez da parte carnuda da mão", en: "Hitting with the little finger instead of the fleshy part of the hand" }
+  - texto: { pt: "Pare com o cotovelo um pouco dobrado e a outra mão puxada", en: "Stop with the elbow slightly bent and the other hand pulled back" }
+nos_estilos:
+  shotokan: { pt: "No Heian Yondan e no Kanku Dai, uma mão protege a testa enquanto a outra corta de fora para dentro.", en: "In Heian Yondan and Kanku Dai, one hand covers the forehead while the other cuts from outside in." }
+  kyokushin: { pt: "O kihon treina cinco cortes, da têmpora à clavícula e às costelas. Na luta só valem os do corpo.", en: "Kihon drills five cuts, from the temple to the collarbone and the ribs. In fighting only those to the body are legal." }
+vitais: [lateral-do-pescoco, tempora, clavicula]
+tradicional: { pt: "Foi feito para o lado do pescoço, onde passam a carótida e a jugular. A outra mão segura o braço dele, e ele não recua nem se cobre. Um golpe ali pode fazer desmaiar e causar lesão grave: no treino o corte para antes da pele, sempre.", en: "It was made for the side of the neck, where the carotid and the jugular run. The other hand holds their arm, so they can neither back away nor cover. A strike there can knock a person out and cause serious injury: in training the cut stops before the skin, always." }
+contras: [age-uke, shuto-uke, uchi-uke, juji-uke]
+encadeia: [mae-geri, osoto-gari, gyaku-zuki, hiza-geri]
+videos:
+  - { youtube: 0yW6dnnNkIQ, duracao: "12:13", canal: "Professor Natal", idioma: pt, titulo: { pt: "Shuto-uchi por fora e por dentro", en: "Shuto-uchi from outside and from inside" } }
+  - { youtube: AdmR0spOmrk, duracao: "2:45", canal: "TEAM KI", idioma: en, titulo: { pt: "Shuto-uchi passo a passo", en: "Shuto-uchi tutorial" } }
+  - { youtube: 9kSm37JkjAY, duracao: "6:53", canal: "Kyokushin Greenpoint Cape Town", idioma: en, estilo: kyokushin, titulo: { pt: "Os cinco shuto-uchi do Kyokushin", en: "The five shuto-uchi of Kyokushin" } }

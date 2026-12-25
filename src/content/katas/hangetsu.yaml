@@ -1,0 +1,26 @@
+nome: "Hangetsu"
+kanji: "半月"
+estilo: shotokan
+significado: { pt: "Meia-lua", en: "Half moon" }
+ordem: 13
+nivel: 3
+movimentos: 41
+apelidos: ["Seisan", "Seishan"]
+descricao: { pt: "A primeira metade é lenta e tensa, com respiração marcada; a segunda é rápida. Os pés avançam em meia-lua e param em hangetsu-dachi, uma base com os joelhos fechados para dentro. É o kata do Shotokan mais parecido com o trabalho de respiração do Goju-ryu.", en: "The first half is slow and tense, with marked breathing; the second is fast. The feet step in half-moon arcs and settle in hangetsu-dachi, a stance with the knees drawn inward. It is the Shotokan kata closest to the breathing work of Goju-ryu." }
+origem: { pt: "Vem do Seisan de Okinawa, nome que quer dizer treze; Funakoshi o rebatizou. Uns o ligam a Naha, outros à região de Tomari. Um Seisan foi apresentado em público por Aragaki em 1867.", en: "It comes from the Okinawan Seisan, a name that means thirteen; Funakoshi renamed it. Some link it to Naha, others to the Tomari area. A Seisan was shown in public by Aragaki in 1867." }
+observe:
+  - { pt: "O pé desliza em arco: vai para dentro e só depois para a frente", en: "The foot slides in an arc: in first, and only then forward" }
+  - { pt: "A respiração dura o tempo do movimento lento", en: "The breath lasts as long as the slow move" }
+  - { pt: "Nos trechos rápidos os joelhos continuam presos para dentro", en: "In the fast parts the knees stay drawn inward" }
+bunkai: { pt: "Nos trechos lentos, a mão que defende se abre e agarra o braço do adversário antes do soco. A base com os joelhos para dentro deixa você firme enquanto puxa. Depois vem a parte rápida, em grupos de três golpes.", en: "In the slow parts, the blocking hand opens and grabs the opponent’s arm before the punch. The stance with the knees drawn inward keeps you steady while you pull. Then comes the fast part, in groups of three techniques." }
+equivalentes: [sesan-goju]
+tecnicas: [uchi-uke, gyaku-zuki, choku-zuki, morote-zuki, kakiwake-uke, uraken-uchi, mae-geri, age-uke, mikazuki-geri, yori-ashi, gedan-barai]
+bases: [hangetsu-dachi, kokutsu-dachi, neko-ashi-dachi, kosa-dachi, hachiji-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_13Hangetsu.php"
+  - "https://andrebertel.blogspot.com/2016/02/hangetsu-kata.html"
+  - "https://www.jkf.ne.jp/karate-word/kw-seishan"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-3-seisan-wanshu-chinto-jitte-jion-kata/"
+videos:
+  - { youtube: "2Zne-s-pNvA", duracao: "4:42", canal: "ShotokanTV", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Hangetsu devagar, padrão JKA", en: "Hangetsu, slow, JKA standard" } }

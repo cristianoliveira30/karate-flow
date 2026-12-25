@@ -1,0 +1,40 @@
+nome: Osoto-gari
+kanji: 大外刈り
+traducao: { pt: "Grande ceifada por fora", en: "Major outer reap" }
+tipo: nage
+estilos: [shotokan, goju-ryu]
+nivel: 2
+apelidos: [O-soto-gari]
+descricao: { pt: "Projeção que o karatê tem em comum com o judô: você entra ao lado dele, quebra o equilíbrio para trás e ceifa a perna que segura o peso. CUIDADO: ele cai de costas; segure o braço até o fim e só treine com quem sabe cair.", en: "A throw karate has in common with judo: you step in beside them, break the balance backward and reap the leg that holds the weight. CAUTION: they fall on their back; hold the arm to the end and only train with people who know how to fall." }
+bases: [zenkutsu-dachi, kumite-dachi]
+transicoes:
+  - { id: osoto-gari-puxando, de: agarre/ataque, para: caido/ataque, exige: [hikite, troca-de-apoio] }
+  - { id: osoto-gari-desequilibrado, de: desequilibrado/ataque, para: caido/ataque }
+  - { id: osoto-gari-angulo, de: lateral/ataque, para: caido/ataque, exige: [troca-de-apoio] }
+  - { id: osoto-gari-contra, de: ataque-neutralizado/ataque, para: caido/ataque, exige: [fim-do-ataque, hikite] }
+  - id: osoto-gari-sem-desequilibrio
+    de: curta/neutro
+    para: desequilibrado/defesa
+    passos:
+      - texto: { pt: "Você entra com a perna, mas ele ainda está firme nos dois pés", en: "You go in with the leg, but they are still solid on both feet" }
+      - texto: { pt: "Agora quem está em um pé só é você: ele empurra seu peito e ceifa de volta", en: "Now you are the one on a single foot: they push your chest and reap you back" }
+        detalhe: { pt: "É a lição da técnica: primeiro o equilíbrio (kuzushi), depois a perna", en: "This is the lesson of the throw: balance first (kuzushi), leg second" }
+      - texto: { pt: "Ponha o pé no chão na hora, abaixe o quadril e volte para a guarda", en: "Put the foot down at once, lower your hips and return to guard" }
+        erro: { pt: "Insistir na força com o pé no ar", en: "Forcing it with your foot in the air" }
+passos:
+  - texto: { pt: "Controle um braço e pise ao lado do pé dele, quase peito com peito", en: "Control one arm and step beside their foot, almost chest to chest" }
+    detalhe: { pt: "Na WKF só vale segurar com uma mão, e a projeção tem que vir na hora", en: "In WKF you may hold with one hand only, and the throw must come at once" }
+  - texto: { pt: "Puxe o braço para baixo e empurre o ombro ou o peito, até o peso ir para o calcanhar dele", en: "Pull the arm down and push the shoulder or chest until the weight goes onto their heel" }
+    detalhe: { pt: "Empurre o peito, nunca o pescoço ou o queixo", en: "Push the chest, never the neck or the chin" }
+  - texto: { pt: "Passe a perna por fora e ceife para trás a perna que está com o peso", en: "Swing your leg past the outside and reap back the leg that carries the weight" }
+    erro: { pt: "Bater na lateral do joelho dele: a ceifada é por trás da coxa ou da panturrilha", en: "Hitting the side of their knee: the reap goes behind the thigh or calf" }
+  - texto: { pt: "Segure o braço para frear a queda e proteja a cabeça dele", en: "Keep hold of the arm to slow the fall and protect their head" }
+  - texto: { pt: "Em pé e equilibrado, marque o soco com controle", en: "Standing and balanced, finish with a controlled punch" }
+nos_estilos:
+  shotokan: { pt: "Lembra o byobu-daoshi, uma das nove projeções que Funakoshi mostrou. No kumite da WKF é permitido, e o ponto vem do soco depois da queda.", en: "It resembles byobu-daoshi, one of the nine throws Funakoshi showed. It is allowed in WKF kumite, and the point comes from the punch after the fall." }
+tradicional: { pt: "Funakoshi publicou nove projeções: o karatê também derruba. O golpe abre, a mão segura, a perna ceifa e o chão faz o resto. No chão duro a queda de costas pode matar: segure o braço dele até o fim e, assim que puder, vá embora.", en: "Funakoshi published nine throws: karate also takes people down. The strike opens, the hand holds, the leg reaps and the ground does the rest. On hard ground a fall on the back can kill: hold their arm to the end and, as soon as you can, leave." }
+contras: [tai-sabaki, yori-ashi]
+encadeia: [gyaku-zuki, tettsui-uchi, fumikomi]
+videos:
+  - { youtube: bkSi_duCNG0, duracao: "1:01", canal: "Karate X Andre Maraschin", idioma: pt, titulo: { pt: "Osoto-gari adaptado para a luta de karatê", en: "Osoto-gari adapted for karate fighting" } }
+  - { youtube: arxnjfE1M_E, duracao: "4:10", canal: "Cornwall Karate (UK)", idioma: en, titulo: { pt: "Três formas de quebrar a guarda para o osoto-gari", en: "Three ways to break the frame for osoto-gari" } }

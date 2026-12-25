@@ -1,0 +1,5 @@
+nome: { pt: "Guarda aberta", en: "Open guard" }
+categoria: abertura
+ordem: 1
+papeis: { ataque: { vantagem: 7 }, defesa: { vantagem: 3 } }
+descricao: { pt: "Uma finta, um golpe ou um toque tirou a mão do adversário do lugar. O alvo aparece por um instante.", en: "A feint, a strike or a touch moved the opponent’s hand out of place. The target shows for an instant." }

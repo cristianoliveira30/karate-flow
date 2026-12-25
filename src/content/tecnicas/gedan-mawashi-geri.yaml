@@ -1,0 +1,36 @@
+nome: Gedan mawashi-geri
+kanji: 下段回し蹴り
+traducao: { pt: "Chute circular baixo", en: "Low roundhouse kick" }
+tipo: keri
+estilos: [goju-ryu, kyokushin]
+nivel: 1
+apelidos: [Low kick, Chute baixo]
+superficie: { pt: "Sune (canela), na parte de baixo", en: "Sune (shin), the lower part" }
+wkf: false
+descricao: { pt: "Chute em curva, de cima para baixo, na coxa dele. Um só já trava a perna; vários tiram a base e a vontade de avançar.", en: "A curved kick, chopping down into the opponent’s thigh. One is enough to numb the leg; several take away the stance and the will to come forward." }
+bases: [kumite-dachi, sanchin-dachi]
+transicoes:
+  - { id: gedan-mawashi-geri-coxa, de: curta/neutro, para: desequilibrado/ataque, alvo: gedan, exige: [troca-de-apoio] }
+  - { id: gedan-mawashi-geri-derruba, de: pressao/ataque, para: null, alvo: gedan, estilos: [kyokushin] }
+  - { id: gedan-mawashi-geri-contra, de: ataque-neutralizado/ataque, para: desequilibrado/ataque, alvo: gedan, exige: [fim-do-ataque] }
+  - { id: gedan-mawashi-geri-abre-guarda, de: media/neutro, para: guarda-aberta/ataque, alvo: gedan }
+  - { id: gedan-mawashi-geri-angulo, de: lateral/ataque, para: caido/ataque, alvo: gedan, estilos: [kyokushin], exige: [troca-de-apoio] }
+passos:
+  - texto: { pt: "Entre meio passo para fora da linha, com o pé da frente já virado para o lado", en: "Take a half step off the line, front foot already turned out" }
+    detalhe: { pt: "A entrada costuma vir escondida atrás de um soco no peito", en: "The entry is usually hidden behind a punch to the chest" }
+  - texto: { pt: "Gire o quadril e traga a perna em curva, com o joelho um pouco acima do alvo", en: "Turn the hips and swing the leg in a curve, knee slightly above the target" }
+  - texto: { pt: "Bata com a canela no meio da coxa, de cima para baixo, com o peso do corpo", en: "Hit mid-thigh with the shin, chopping down, with your body weight" }
+    detalhe: { pt: "Longe do joelho, sempre: chute na articulação machuca de verdade e é falta no Kyokushin", en: "Always clear of the knee: a kick to the joint does real damage and is a foul in Kyokushin" }
+    erro: { pt: "Bater com o pé: ele encontra a canela ou o joelho do outro e quem se machuca é você", en: "Hitting with the foot: it meets their shin or knee and you are the one who gets hurt" }
+  - texto: { pt: "Volte para a guarda na mesma hora, com o queixo protegido", en: "Return to guard at once, chin covered" }
+    erro: { pt: "Baixar a mão do lado do chute e ficar parado na frente dele", en: "Dropping the hand on the kicking side and standing still in front of them" }
+nos_estilos:
+  goju-ryu: { pt: "É recurso de distância curta, junto com a mão que controla o braço dele. Não vale em competição da WKF.", en: "It is a close-range tool, used along with the hand that controls their arm. It is not allowed in WKF competition." }
+  kyokushin: { pt: "É uma das armas principais: soma dano até a perna ceder, e derrubar com ele pode valer waza-ari ou ippon.", en: "It is one of the main weapons: damage adds up until the leg gives way, and a knockdown with it can score waza-ari or ippon." }
+vitais: [coxa]
+tradicional: { pt: "Em defesa pessoal o chute vai baixo: sai rápido, é difícil de ver e quase não custa o seu equilíbrio. A perna dele falha por um instante, e esse instante serve para sair dali. Com parceiro, meia força e nunca perto do joelho.", en: "In self-defense the kick goes low: it is fast, hard to see and costs you almost no balance. Their leg fails for an instant, and that instant is for getting away. With a partner, half power and never near the knee." }
+contras: [sune-uke, tai-sabaki, yori-ashi]
+encadeia: [shita-zuki, gyaku-zuki, mawashi-geri, hiza-geri]
+videos:
+  - { youtube: P5hSlal0CKU, duracao: "0:42", canal: "SHINKYOKUSHIN BRASIL OFICIAL", idioma: pt, estilo: kyokushin, titulo: { pt: "Como aplicar o chute baixo com eficiência", en: "How to land the low kick efficiently" } }
+  - { youtube: gxiURje_Wm0, duracao: "5:58", canal: "Stuart Tomlinson", idioma: en, estilo: kyokushin, titulo: { pt: "Chutes baixos do Kyokushin em contato total", en: "Kyokushin full contact low kicks" } }

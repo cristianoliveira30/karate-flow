@@ -1,0 +1,26 @@
+---
+// What a clean hit is worth in WKF kumite: "+2 Waza-ari". Traditional karate has no points.
+import { pg, type PageKey } from '../../i18n/pages';
+import { pontoLabel } from '../../i18n/terms';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { pontos: 1 | 2 | 3; lang: Lang }
+const { pontos, lang } = Astro.props;
+const p = pg(lang);
+---
+
+<span class="points" data-so="competitivo">
+  <span class="points-n display" aria-hidden="true">+{pontos}</span>
+  <span class="points-l" aria-hidden="true">{pontoLabel[pontos]}</span>
+  <span class="visually-hidden">{p('pts', { name: pontoLabel[pontos], n: p(`pts.${pontos}` as PageKey) })}</span>
+</span>
+
+<style>
+  .points {
+    display: inline-flex; align-items: baseline; gap: 0.4em; position: relative;
+    padding: 0.2em 0.6em 0.15em; border: 1px solid var(--text); border-radius: 4px;
+    font-size: var(--step--1); line-height: 1.1; white-space: nowrap;
+  }
+  .points-n { font-size: 1.15em; line-height: 1; }
+  .points-l { font-weight: 700; }
+</style>

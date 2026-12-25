@@ -1,0 +1,34 @@
+nome: Gyaku-zuki
+kanji: 逆突き
+traducao: { pt: "Soco invertido", en: "Reverse punch" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Gyaku-tsuki", "Soco inverso"]
+superficie: { pt: "Seiken: os nós do indicador e do médio", en: "Seiken: the knuckles of the index and middle fingers" }
+descricao: { pt: "Soco com a mão de trás, do lado oposto ao pé da frente. O giro do quadril e o empurrão da perna de trás fazem dele o contra-ataque mais usado do karatê.", en: "A punch with the rear hand, opposite the front foot. Hip rotation and the push of the back leg make it karate’s most used counter." }
+bases: [zenkutsu-dachi, kumite-dachi]
+transicoes:
+  - { id: gyaku-zuki-contra, de: ataque-neutralizado/ataque, para: null, alvo: chudan, exige: [fim-do-ataque, quadril-girado] }
+  - { id: gyaku-zuki-entrada, de: media/neutro, para: null, alvo: chudan, estilos: [shotokan, goju-ryu], exige: [deai] }
+  - { id: gyaku-zuki-no-chao, de: caido/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu] }
+  - { id: gyaku-zuki-pressao, de: media/neutro, para: pressao/ataque, alvo: chudan }
+  - { id: gyaku-zuki-emenda, de: ataque-em-linha/ataque, para: null, alvo: chudan, exige: [quadril-girado] }
+passos:
+  - texto: { pt: "Na base, deixe o quadril aberto (hanmi) e a mão de trás na cintura ou na guarda", en: "In your stance, keep the hips open (hanmi) and the rear hand at the hip or in guard" }
+  - texto: { pt: "Empurre o chão com a perna de trás e gire o quadril para a frente", en: "Push the floor with the back leg and turn the hips square" }
+    detalhe: { pt: "O quadril começa, o ombro segue e o punho chega por último", en: "The hips start, the shoulder follows and the fist arrives last" }
+  - texto: { pt: "Estenda o braço em linha reta, girando o punho só no final, e puxe a outra mão", en: "Extend the arm in a straight line, rotating the fist only at the end, and pull the other hand back" }
+    erro: { pt: "Levantar o calcanhar de trás e o ombro: a força se perde", en: "Lifting the back heel and the shoulder: the power leaks out" }
+  - texto: { pt: "Trave o corpo inteiro no impacto (kime) e volte à guarda, atento (zanshin)", en: "Lock the whole body on impact (kime), then recover your guard, alert (zanshin)" }
+nos_estilos:
+  shotokan: { pt: "Base longa e giro completo do quadril; no kumite, sai com um passo deslizado.", en: "Long stance and full hip rotation; in kumite it goes with a sliding step." }
+  goju-ryu: { pt: "Mais curto, da base sanchin ou moto, muitas vezes com a outra mão controlando o braço do adversário.", en: "Shorter, from sanchin or moto stance, often with the other hand controlling the opponent’s arm." }
+  kyokushin: { pt: "Soco pesado no peito e nas costelas, em sequência com chutes baixos. No rosto é falta.", en: "A heavy punch to the chest and ribs, chained with low kicks. To the face it is a foul." }
+vitais: [queixo, plexo-solar, costelas-flutuantes]
+tradicional: { pt: "A outra mão defende, segura o braço dele e puxa: ele não consegue recuar e recebe o soco inteiro. Acertar não encerra nada, então não solte e não relaxe. Com parceiro, contato só no tronco e na força combinada.", en: "The other hand blocks, holds their arm and pulls: they cannot back away and take the full punch. Landing it ends nothing, so do not let go and do not relax. With a partner, contact only to the body, at the agreed force." }
+contras: [gedan-barai, soto-uke, osae-uke, tai-sabaki]
+encadeia: [mawashi-geri, ashi-barai, kizami-zuki]
+videos:
+  - { youtube: 9CwDEbMKwUM, duracao: "0:54", canal: "curranskarate", idioma: en, titulo: { pt: "Soco invertido explicado", en: "Reverse punch explained" } }
+  - { youtube: amVbnadWujA, duracao: "13:06", canal: "Professor Natal", idioma: pt, titulo: { pt: "Gyaku-zuki: o soco contrário", en: "Gyaku-zuki: the reverse punch" } }

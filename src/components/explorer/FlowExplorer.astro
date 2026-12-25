@@ -1,0 +1,90 @@
+---
+// Kumite training: read the distance, choose a technique, go in, one step at a time.
+// The shell and the no-JS fallback are static; src/scripts/explorer/explorer.ts renders the rest.
+import { href, type Lang } from '../../i18n/ui';
+import { explorerStrings } from '../../i18n/explorer';
+import { loadClientGraph } from '../../lib/client-graph';
+import { START } from '../../scripts/explorer/match';
+import './explorer.css'; // global: the client script renders most of this markup
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = explorerStrings(lang);
+const graph = await loadClientGraph(lang);
+const states = Object.values(graph.states);
+// JSON inside <script>: escape "<" so content can never close the tag.
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<section class="section explorer" id="explorer" aria-labelledby="explorer-title">
+  <div class="container">
+    <header class="ex-head">
+      <p class="eyebrow">{t['ex.eyebrow']}</p>
+      <h2 id="explorer-title"><span data-so="competitivo">{t['ex.title']}</span><span data-so="tradicional">{t['ex.titleTrad']}</span></h2>
+      <p class="ex-lead muted" data-so="competitivo">{t['ex.lead']}</p>
+      <p class="ex-lead muted" data-so="tradicional">{t['ex.leadTrad']}</p>
+    </header>
+
+    <div class="ex-fallback" data-ex-fallback>
+      <p>{t['ex.noscript']}</p>
+      <ol>
+        <li>{t['ex.how1']}</li>
+        <li>{t['ex.how2']}</li>
+        <li>{t['ex.how3']}</li>
+      </ol>
+      <a class="btn" href={href.situations(lang)}>{t['ex.browse']} <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div data-ex-app hidden>
+      <div class="ex-toolbar">
+        <label class="ex-start">
+          <span class="ex-label">{t['ex.start']}</span>
+          <span class="ex-select">
+            <select data-ex-start>
+              {graph.cats.map((c) => (
+                <optgroup label={c.label}>
+                  {states.filter((s) => s.cat === c.id).map((s) => (
+                    <option value={s.id} selected={s.id === START}>{s.role === 'neutro' ? s.name : `${s.name} · ${s.roleLabel}`}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </span>
+        </label>
+        <div class="ex-mode" role="group" aria-label={t['ex.style']}>
+          {graph.styles.map((s, i) => (
+            <button type="button" class="chip" data-style={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.mark && <span class="kanji" lang="ja" aria-hidden="true">{s.mark}</span>}{s.name}</button>
+          ))}
+        </div>
+        <div class="ex-actions">
+          <button type="button" class="btn ex-btn" data-undo>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2 7l4 4M2 7h8a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            {t['ex.undo']}
+          </button>
+          <button type="button" class="btn ex-btn" data-restart>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M12 1v3.3H8.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            {t['ex.restart']}
+          </button>
+        </div>
+      </div>
+
+      <div class="ex-board">
+        <nav class="ex-trail" aria-label={t['ex.trail']} data-ex-trail><ol></ol></nav>
+        <div class="ex-score" role="group" data-ex-score></div>
+      </div>
+
+      <div class="ex-stage">
+        <article class="ex-card" data-ex-card aria-labelledby="ex-name"></article>
+        <div class="ex-exits" data-ex-exits></div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-ex-live></p>
+    </div>
+  </div>
+  <script type="application/json" data-ex-graph is:inline set:html={json} />
+</section>
+
+<script>
+  import { initExplorer } from '../../scripts/explorer/explorer';
+  const root = document.getElementById('explorer');
+  if (root) initExplorer(root);
+</script>

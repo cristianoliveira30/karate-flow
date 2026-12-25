@@ -1,0 +1,40 @@
+nome: Do-mawashi kaiten-geri
+kanji: 胴回し回転蹴り
+traducao: { pt: "Chute com rolamento do corpo", en: "Rolling wheel kick" }
+tipo: keri
+estilos: [kyokushin]
+nivel: 3
+apelidos: [Kaiten-geri, Rolling thunder]
+superficie: { pt: "Kakato (calcanhar) ou a parte de trás da perna", en: "Kakato (heel) or the back of the lower leg" }
+wkf: false
+descricao: { pt: "Você rola no ar, para a frente ou de lado, e o calcanhar desce na cabeça dele. É técnica de sacrifício (sutemi-waza): acertando ou não, você termina no chão.", en: "You roll through the air, forward or sideways, and the heel comes down on their head. It is a sacrifice technique (sutemi-waza): hit or miss, you end up on the floor." }
+bases: [kumite-dachi]
+transicoes:
+  - { id: do-mawashi-kaiten-geri-curta, de: curta/neutro, para: null, alvo: jodan }
+  - { id: do-mawashi-kaiten-geri-contra, de: pressao/defesa, para: null, alvo: jodan, exige: [deai] }
+  - { id: do-mawashi-kaiten-geri-emenda, de: ataque-neutralizado/defesa, para: null, alvo: jodan, exige: [quadril-girado] }
+  - id: do-mawashi-kaiten-geri-no-vazio
+    de: media/neutro
+    para: caido/defesa
+    alvo: jodan
+    passos:
+      - texto: { pt: "Você rola de longe demais: ele dá um passo para o lado e o calcanhar bate no tatame", en: "You roll from too far away: they step aside and the heel hits the mat" }
+      - texto: { pt: "Agora você está no chão e ele em pé, com tempo para responder", en: "Now you are on the floor and they are standing, with time to answer" }
+        detalhe: { pt: "No Kyokushin, esquivar deste chute e marcar logo um soco para baixo (gedan-tsuki) vale waza-ari para ele", en: "In Kyokushin, dodging this kick and following at once with a focused downward punch (gedan-tsuki) scores waza-ari for them" }
+      - texto: { pt: "Continue o rolamento até ficar em pé, com o braço protegendo a cabeça", en: "Carry the roll on until you are standing, one arm covering your head" }
+        erro: { pt: "Ficar deitado: ele está em pé e chega primeiro", en: "Staying on the floor: they are standing and get there first" }
+passos:
+  - texto: { pt: "Aprenda antes o rolamento para a frente (mae-ukemi), nos dois lados e em tatame macio", en: "First learn the forward roll (mae-ukemi), on both sides and on a soft mat" }
+    detalhe: { pt: "Só treine este chute com professor e colchão. O risco é cair de cabeça ou de pescoço", en: "Train this kick only with a teacher and a crash mat. The danger is landing on your head or neck" }
+  - texto: { pt: "Da distância curta, entre com o pé da frente e jogue o ombro para baixo, na direção dele", en: "From close distance, step in with the front foot and throw the shoulder down toward them" }
+    erro: { pt: "Começar longe: a perna desce antes de chegar", en: "Starting too far away: the leg comes down before it gets there" }
+  - texto: { pt: "Role por cima do ombro, com o queixo no peito, e deixe a perna de trás passar por cima em arco", en: "Roll over the shoulder, chin tucked to the chest, and let the back leg come over in an arc" }
+  - texto: { pt: "Desça o calcanhar no alvo e use a outra perna para cair de lado", en: "Bring the heel down on the target and use the other leg to land on your side" }
+    detalhe: { pt: "Com parceiro, só com aparador alto, nunca na cabeça dele", en: "With a partner, only onto a high pad, never onto their head" }
+  - texto: { pt: "Levante no embalo do giro, já de guarda pronta", en: "Ride the spin back to your feet, guard ready" }
+tradicional: { pt: "Não é técnica de defesa pessoal: você entrega o equilíbrio e termina no chão, com ele em pé. Vale pelo que exige no dojo: coragem, queda bem treinada e decisão inteira.", en: "This is not a self-defense technique: you give up your balance and end on the floor with them standing. Its worth is in what it demands in the dojo: courage, well-trained falls and full commitment." }
+contras: [tai-sabaki, yori-ashi, morote-uke]
+encadeia: [gedan-mawashi-geri, ushiro-geri]
+videos:
+  - { youtube: O200UqkmHQg, duracao: "6:47", canal: "Samurai Life l Israel Leão  | Kyokushin Karate", idioma: pt, estilo: kyokushin, titulo: { pt: "Aula de kaiten-geri, com aplicação em luta", en: "Kaiten-geri lesson, with use in a fight" } }
+  - { youtube: JeGktOfmDgU, duracao: "1:44", canal: "Saikou Karate", idioma: en, estilo: kyokushin, titulo: { pt: "Duas variações do do-mawashi kaiten-geri", en: "Two variations of do-mawashi kaiten-geri" } }

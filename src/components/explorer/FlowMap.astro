@@ -1,0 +1,112 @@
+---
+// Every situation and every path, laid out at build time (map-layout.ts). Plain links without JS; src/scripts/explorer/map.ts
+// adds the style filter, the tracing and "train from here". Phones get the situations as a list.
+import type { Lang } from '../../i18n/ui';
+import { fill } from '../../i18n/fill';
+import { explorerStrings } from '../../i18n/explorer';
+import { label, papelLabel } from '../../i18n/terms';
+import { loadClientGraph } from '../../lib/client-graph';
+import { END, W, families, layoutMap, viewsOf, type Family } from './map-layout';
+import './map.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = explorerStrings(lang);
+const g = await loadClientGraph(lang);
+const { colW, H, nodes, end, edges, line } = layoutMap(g);
+const stats = viewsOf(g).stats.map((s) => fill(t['map.stats'], s));
+const all = g.styles.findIndex((s) => s.id === 'todos');
+const num = (i: number) => String(i + 1).padStart(2, '0');
+const legend: Record<Family, string> = { strike: t['map.strike'], block: t['map.block'], step: t['map.step'], throw: t['map.throw'], hit: t['map.hit'] };
+const text = {
+  stats, names: g.styles.map((s) => s.name), change: t['map.change'], hint: t['map.hint'], out: t['map.traceOut'], in: t['map.traceIn'], none: t['map.traceNone'],
+  finish: { wkf: t['ex.point'], queda: t['ex.clean'], tradicional: t['map.finish'] },
+  end: { wkf: t['map.end'], queda: t['map.endKo'], tradicional: t['map.endTrad'] },
+};
+---
+
+<section class="section flow-map" id="mapa" aria-labelledby="mapa-title" data-styles={g.styles.map((s) => s.id).join(' ')}>
+  <div class="container">
+    <header class="map-head">
+      <div>
+        <p class="eyebrow">{t['map.eyebrow']}</p>
+        <h2 id="mapa-title">{t['map.title']}</h2>
+      </div>
+      <div class="map-intro">
+        <p class="map-lead" data-so="competitivo">{t['map.lead']}</p>
+        <p class="map-lead" data-so="tradicional">{t['map.leadTrad']}</p>
+        <p class="map-lead map-lead--list">{t['map.leadList']}</p>
+        <p class="map-stats" data-map-stats>{stats[all]}</p>
+        <ul class="map-legend" role="list" aria-label={t['map.legend']}>
+          {families.map((f) => <li><svg viewBox="0 0 40 8" aria-hidden="true"><path class={`map-edge map-edge--${f}`} d="M1 4H39" /></svg>{legend[f]}</li>)}
+          <li><svg viewBox="0 0 10 8" aria-hidden="true"><circle class="map-role__dot" cx="5" cy="4" r="4.5" /></svg>{label(papelLabel, 'ataque', lang)}</li>
+          <li><svg viewBox="0 0 10 8" aria-hidden="true"><circle class="map-role__dot map-role__dot--defesa" cx="5" cy="4" r="4.5" /></svg>{label(papelLabel, 'defesa', lang)}</li>
+        </ul>
+        <a class="map-style" href="#explorer" data-map-style hidden></a>
+      </div>
+    </header>
+
+    <ol class="map-list" role="list">
+      {g.cats.map((c, i) => (
+        <li>
+          <p class="map-list__cat"><span>{num(i)}</span>{c.label}</p>
+          <ul role="list">
+            {nodes.filter((n) => n.col === i).map((n) => <li data-n={n.n}><a class="chip" href={n.roles[0].href.split('#')[0]} data-goto={n.roles[0].id}>{n.roles[0].name}</a></li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+
+    <p class="map-scroll-hint muted" aria-hidden="true">{t['map.scroll']} <span>→</span></p>
+    <div class="map-scroll" data-lenis-prevent-touch>
+      <div class="map-canvas">
+        <ol class="map-cols" aria-hidden="true">
+          {g.cats.map((c, i) => <li><span>{num(i)}</span>{c.label}</li>)}
+          <li class="map-cols__end"><span>✕</span><b data-map-finish>{t['ex.point']}</b></li>
+        </ol>
+        <svg class="map-svg" viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby="map-svg-desc" data-map>
+          <desc id="map-svg-desc">{t['map.desc']}</desc>
+          <g class="map-guides" aria-hidden="true">
+            {[...g.cats, END].map((_, i) => <line x1={i * colW + 4} x2={i * colW + 4} y1="0" y2={H} />)}
+          </g>
+          <g aria-hidden="true">
+            {edges.map((e) => <path class={`map-edge map-edge--${e.family}`} d={e.d} data-from={e.from} data-to={e.to} data-paths={e.paths} data-col={e.col} />)}
+          </g>
+          {nodes.map((n) => (
+            <g class="map-node" data-id={n.sit} data-n={n.n} data-col={n.col}>
+              <a href={n.roles[0].href.split('#')[0]} data-goto={n.roles[0].id} data-label={n.roles[0].name} aria-label={n.roles[0].name}>
+                <rect class="map-node__hit" x={n.x - 14} y={n.y - 29} width={colW - 22} height="40" rx="4" />
+                <circle class="map-node__dot" cx={n.x} cy={n.y} r="6" />
+                <text class="map-node__name">{n.name.map((l, i) => <tspan x={n.x + 14} y={n.y + 4.5 + (i - n.name.length + 1) * line}>{l}</tspan>)}</text>
+              </a>
+              {n.roles.length > 1 && (
+                <g class="map-roles">
+                  {n.roles.map((s, i) => (
+                    <a href={s.href} data-goto={s.id} data-role={s.role[0]} data-label={`${s.name} · ${s.roleLabel}`} aria-label={`${s.name} · ${s.roleLabel}`}>
+                      <rect class="map-node__hit" x={n.x - 13 + i * 40} y={n.y + 11} width="40" height="40" rx="4" />
+                      <circle class:list={['map-role__dot', `map-role__dot--${s.role}`]} cx={n.x + 19 + i * 15} cy={n.y + 23} r="4" />
+                      <title>{s.roleLabel}</title>
+                    </a>
+                  ))}
+                </g>
+              )}
+            </g>
+          ))}
+          <g class="map-node map-node--end" data-id={END} data-col={end.col}>
+            <circle class="map-node__ring" cx={end.x} cy={end.y} r="15" />
+            <circle class="map-node__dot" cx={end.x} cy={end.y} r="8" />
+            <text x={end.x + 22} y={end.y + 7} class="map-end-label" data-map-finish>{t['ex.point']}</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p class="map-caption" data-map-caption hidden></p>
+    <script type="application/json" data-map-text is:inline set:html={JSON.stringify(text).replace(/</g, '\\u003c')} />
+  </div>
+</section>
+
+<script>
+  import { initMap } from '../../scripts/explorer/map';
+  const root = document.getElementById('mapa');
+  if (root) initMap(root);
+</script>

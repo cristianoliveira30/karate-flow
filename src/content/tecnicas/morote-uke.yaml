@@ -1,0 +1,38 @@
+nome: Morote-uke
+kanji: 諸手受け
+traducao: { pt: "Defesa reforçada", en: "Reinforced block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Morote uchi-uke", "Hojo-uke (Goju-ryu)", "Defesa com as duas mãos"]
+superficie: { pt: "Antebraço da frente, do lado do polegar, apoiado pela outra mão", en: "Front forearm, thumb side, supported by the other hand" }
+descricao: { pt: "Um braço defende de dentro para fora e o outro vem junto, encostado perto do cotovelo. O segundo braço dá apoio contra um golpe pesado, cobre o tronco e já está na frente para atacar.", en: "One arm blocks from inside out and the other comes with it, touching near the elbow. The second arm adds support against a heavy strike, covers the torso and is already in front, ready to attack." }
+bases: [zenkutsu-dachi, kokutsu-dachi, kosa-dachi]
+transicoes:
+  - { id: morote-uke-segura-o-golpe, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque }
+  - id: morote-uke-avancando
+    de: pressao/defesa
+    para: curta/neutro
+    passos:
+      - texto: { pt: "Pare de recuar: firme a perna de trás e abaixe o quadril", en: "Stop backing up: set your back leg and lower the hips" }
+      - texto: { pt: "Junte os antebraços na frente do corpo e receba o golpe com os dois", en: "Bring both forearms in front of you and take the strike on the pair" }
+      - texto: { pt: "Dê um passo curto para dentro, com os cotovelos fechados, e cole nele", en: "Take a short step in, elbows closed, and stay close" }
+        erro: { pt: "Ficar parado atrás dos braços: ele escolhe o próximo buraco", en: "Standing still behind your arms: they pick the next gap" }
+  - { id: morote-uke-fecha-a-guarda, de: guarda-aberta/defesa, para: curta/neutro, exige: [guarda-fechada] }
+passos:
+  - texto: { pt: "Leve os dois punhos para o mesmo lado do corpo, na altura do quadril", en: "Take both fists to the same side of the body, at hip height" }
+  - texto: { pt: "Gire o quadril e traga os dois braços juntos para a frente", en: "Turn the hips and bring both arms forward together" }
+  - texto: { pt: "Termine com o punho da frente na altura do ombro e o outro encostado perto do cotovelo", en: "Finish with the front fist at shoulder height and the other touching near the elbow" }
+    detalhe: { pt: "O braço de apoio fica rente às costelas e protege o plexo", en: "The supporting arm stays close to the ribs and guards the solar plexus" }
+    erro: { pt: "Deixar o braço de apoio chegar depois: ele deixa de reforçar", en: "Letting the supporting arm arrive late: it no longer reinforces anything" }
+  - texto: { pt: "Solte a mão de trás em um soco, sem recolher antes", en: "Release the rear hand into a punch, without pulling it back first" }
+nos_estilos:
+  shotokan: { pt: "O punho de trás encosta perto do cotovelo da frente. Está em todos os Heian, menos no Shodan.", en: "The rear fist touches near the front elbow. It is in every Heian except Shodan." }
+  goju-ryu: { pt: "No Seiyunchin a versão com apoio se chama hojo-uke: a palma aberta sustenta o punho que defende, em um movimento lento e pesado.", en: "In Seiyunchin the supported version is called hojo-uke: the open palm holds up the blocking fist, in a slow, heavy movement." }
+  kyokushin: { pt: "A palavra serve para duas coisas: a defesa reforçada dos Pinan e, no Sanchin, a dupla, em que cada braço faz um uchi-uke para o seu lado.", en: "The word covers two things: the reinforced block of the Pinan kata and, in Sanchin, the double one, where each arm does an uchi-uke to its own side." }
+tradicional: { pt: "De perto, o braço de trás não é só apoio: controla o braço ou a roupa dele, enquanto o antebraço da frente entra no lado do pescoço ou empurra para abrir espaço. No pescoço do parceiro, encoste sem bater.", en: "Up close, the rear arm is more than support: it controls their arm or clothes, while the front forearm goes into the side of the neck or pushes to make room. On a partner’s neck, touch without striking." }
+contras: [gedan-mawashi-geri, mawashi-geri]
+encadeia: [gyaku-zuki, uraken-uchi, ura-zuki]
+videos:
+  - { youtube: "WqtnGrngkqs", duracao: "27:10", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Heian Yondan, um kata com morote-uke", en: "Heian Yondan, a kata with morote-uke" } }
+  - { youtube: "gJnfl3iZnB0", duracao: "2:32", canal: "Fiore Tartaglia", idioma: en, estilo: shotokan, titulo: { pt: "Como fazer o morote-uke", en: "How to do morote-uke" } }

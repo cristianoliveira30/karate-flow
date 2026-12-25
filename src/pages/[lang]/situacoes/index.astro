@@ -1,0 +1,138 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EstiloTag from '../../../components/content/EstiloTag.astro';
+import PageMotion from '../../../components/content/PageMotion.astro';
+import AdvantageMeter from '../../../components/technique/AdvantageMeter.astro';
+import '../../../components/content/content.css';
+import { href, langs, tx, type Lang } from '../../../i18n/ui';
+import { categoriaLabel, categoriaOrder, estilos, label, papelLabel } from '../../../i18n/terms';
+import { pg } from '../../../i18n/pages';
+import { loadGraph, parseState } from '../../../lib/graph';
+import { inOrder } from '../../../components/technique/helpers';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const p = pg(lang);
+const g = await loadGraph();
+
+// distinct techniques that start from each situation, in any role
+const starts = (id: string) => new Set(g.transitions.filter((tr) => parseState(tr.de).situacao === id).map((tr) => tr.tecnica)).size;
+const groups = categoriaOrder
+  .map((id, i) => ({
+    id, n: String(i + 1).padStart(2, '0'), name: label(categoriaLabel, id, lang),
+    items: g.situacoes.filter((s) => s.data.categoria === id).sort((a, b) => a.data.ordem - b.data.ordem),
+  }))
+  .filter((grp) => grp.items.length);
+const steps = [
+  { word: p('sit.read'), text: p('sit.readText') },
+  { word: p('sit.decide'), text: p('sit.decideText') },
+  { word: p('sit.enter'), text: p('sit.enterText') },
+];
+---
+
+<Base lang={lang} title={p('sit.pageTitle')} description={p('sit.intro')}>
+  <PageMotion />
+  <section class="c-hero container">
+    <p class="eyebrow" data-hero-item>{p('sit.eyebrow')}</p>
+    <h1 class="c-hero-title" style={`--chars:${p('sit.title').length}`} data-split>{p('sit.title')}</h1>
+    <div class="hero-grid">
+      <p class="c-lead" data-hero-item>{p('sit.intro')}</p>
+      <ol class="enter" role="list" data-hero-item>
+        {steps.map(({ word, text }) => <li><strong class="display">{word}</strong><span>{text}</span></li>)}
+      </ol>
+    </div>
+    <dl class="c-stats" data-hero-item>
+      <div><dt>{p('sit.stat.situations')}</dt><dd data-count={g.situacoes.length}>{g.situacoes.length}</dd></div>
+      <div><dt>{p('sit.stat.techniques')}</dt><dd data-count={g.tecnicas.length}>{g.tecnicas.length}</dd></div>
+    </dl>
+  </section>
+
+  <nav class="cat-nav container" aria-label={p('sit.title')} data-hero-item>
+    <ul role="list">
+      {groups.map((grp) => <li><a class="chip" href={`#${grp.id}`}><span class="cat-nav-n">{grp.n}</span>{grp.name}</a></li>)}
+    </ul>
+    <p class="legend muted">{p('sit.legend')}</p>
+  </nav>
+
+  {groups.map((grp) => (
+    <section class="cat container" id={grp.id} aria-labelledby={`h-${grp.id}`}>
+      <header class="c-head cat-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{grp.n}</span>
+        <h2 id={`h-${grp.id}`}>{grp.name}</h2>
+      </header>
+      <ul class="sits" role="list">
+        {grp.items.map((s) => {
+          const count = starts(s.id);
+          return (
+            <li class="sit" data-reveal>
+              <div class="sit-name">
+                <h3><a href={href.situation(lang, s.id)}>{tx(s.data.nome, lang)}</a></h3>
+                {s.data.japones && <p class="sit-ja">{s.data.japones.romaji} <span class="kanji" lang="ja">{s.data.japones.kanji}</span></p>}
+                {s.data.estilos.length < estilos.length && <p class="sit-styles">{inOrder(s.data.estilos).map((e) => <EstiloTag estilo={e} />)}</p>}
+              </div>
+              <p class="sit-desc">{tx(s.data.descricao, lang)}</p>
+              <ul class="sit-roles" role="list">
+                {Object.entries(s.data.papeis).map(([papel, v]) => (
+                  <li><span>{label(papelLabel, papel, lang)}</span><AdvantageMeter value={v!.vantagem} lang={lang} /></li>
+                ))}
+              </ul>
+              <p class="sit-count"><span class="display" data-count={count}>{count}</span> <span class="sit-count-l">{p(count === 1 ? 'sit.count1' : 'sit.count')}</span></p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .c-hero > .eyebrow { margin-bottom: var(--space-5); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-5); align-items: end; }
+  .enter { list-style: none; padding: 0; border-top: 2px solid var(--text); }
+  .enter li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: center; gap: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--line); }
+  .enter strong { font-size: var(--step-2); }
+  .enter span { font-size: var(--step--1); color: var(--muted); }
+
+  .cat-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-5); padding-block: var(--space-3); border-block: 1px solid var(--line); }
+  .cat-nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .cat-nav .chip { min-height: 2.5rem; }
+  .cat-nav-n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85em; }
+  .legend { font-size: var(--step--1); max-width: 44ch; }
+
+  .cat { padding-top: var(--space-7); }
+  .cat-head { border-bottom: 2px solid var(--text); padding-bottom: var(--space-3); margin-bottom: 0; }
+  .sits { list-style: none; padding: 0; }
+  .sit {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) 15rem 8rem; align-items: center; gap: var(--space-4);
+    padding: var(--space-4) 0; border-bottom: 1px solid var(--line); transition: border-color 0.2s;
+  }
+  .sit:hover { border-color: var(--text); }
+  .sit h3 { font-size: var(--step-2); }
+  .sit h3 a { text-decoration: none; }
+  .sit h3 a::after { content: ''; position: absolute; inset: 0; }
+  .sit h3 a:focus-visible { outline: none; }
+  .sit h3 a:focus-visible::after { outline: 2px solid var(--text); outline-offset: 3px; }
+  .sit:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .sit-ja, .sit-desc { font-size: var(--step--1); color: var(--muted); }
+  .sit-ja { margin-top: var(--space-1); }
+  .sit-ja .kanji { white-space: nowrap; }
+  .sit-styles { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+  .sit-roles { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
+  .sit-roles li { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-3); font-size: var(--step--1); font-weight: 600; }
+  .sit-count { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; }
+  .sit-count .display { font-size: var(--step-2); }
+  .sit-count-l { font-size: 0.75rem; line-height: 1.25; color: var(--muted); width: 5.5em; }
+
+  @media (max-width: 1000px) {
+    .sit { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); }
+    .sit-desc { grid-column: 1 / -1; grid-row: 2; }
+    .sit-roles { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+    .sit-roles li { gap: var(--space-2); }
+    .sit-count { align-self: start; }
+  }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .cat { padding-top: var(--space-6); }
+    .sit { column-gap: var(--space-2); }
+  }
+</style>

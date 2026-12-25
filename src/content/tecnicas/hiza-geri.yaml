@@ -1,0 +1,37 @@
+nome: Hiza-geri
+kanji: 膝蹴り
+traducao: { pt: "Joelhada", en: "Knee strike" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: [Hiza-ate]
+superficie: { pt: "Hiza: o joelho, logo acima da ponta do osso, com a perna bem dobrada", en: "Hiza: the knee, just above the point of the bone, with the leg tightly bent" }
+wkf: false
+descricao: { pt: "O joelho sobe direto na barriga, na costela ou na coxa quando não há espaço para chutar. É uma das armas mais fortes da distância curta.", en: "The knee drives into the belly, ribs or thigh when there is no room to kick. It is one of the strongest weapons at close distance." }
+bases: [zenkutsu-dachi, sanchin-dachi, kumite-dachi]
+transicoes:
+  - { id: hiza-geri-puxando, de: agarre/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu], exige: [hikite] }
+  - { id: hiza-geri-curta, de: curta/neutro, para: null, alvo: chudan }
+  - { id: hiza-geri-jodan, de: pressao/ataque, para: null, alvo: jodan, estilos: [kyokushin] }
+  - { id: hiza-geri-kakie, de: kakie/neutro, para: null, alvo: chudan, estilos: [goju-ryu], exige: [antebraco-colado] }
+  - { id: hiza-geri-soltar, de: agarre/defesa, para: curta/neutro, alvo: gedan }
+passos:
+  - texto: { pt: "Chegue perto, com a guarda alta, até sentir que um chute não caberia mais", en: "Get close, guard high, until you feel a kick would no longer fit" }
+  - texto: { pt: "Dobre a perna de trás ao máximo e aponte os dedos do pé para baixo", en: "Bend the back leg as tightly as you can and point the toes down" }
+    detalhe: { pt: "Perna bem dobrada deixa o joelho firme e o golpe mais curto", en: "A tightly bent leg makes the knee firm and the strike shorter" }
+  - texto: { pt: "Empurre o quadril para a frente e suba o joelho por dentro da guarda dele", en: "Push the hips forward and drive the knee up inside their guard" }
+    erro: { pt: "Só levantar o joelho, com o quadril atrás: encosta, mas não tem peso", en: "Just lifting the knee with the hips back: it touches but has no weight" }
+  - texto: { pt: "Pise já em base firme, à frente ou de volta, e continue com as mãos", en: "Step down into a firm stance, forward or back, and carry on with the hands" }
+    detalhe: { pt: "Com parceiro, encoste no abdômen e pare. Joelho no rosto só no treino solo ou no aparador", en: "With a partner, touch the abdomen and stop. Knees to the face are for solo practice or pads only" }
+nos_estilos:
+  shotokan: { pt: "Aparece em Heian Yondan, com as duas mãos puxando a cabeça dele para o joelho. No kumite esportivo não é permitida.", en: "It appears in Heian Yondan, both hands pulling their head onto the knee. It is not allowed in sport kumite." }
+  goju-ryu: { pt: "Sai de braços em contato: uma mão puxa, o corpo dele vem e o joelho encontra.", en: "It comes from arms in contact: one hand pulls, their body comes in and the knee meets it." }
+  kyokushin: { pt: "Vale no corpo e na cabeça, mas sem segurar: puxar pelo kimono, pelo pescoço ou pelos ombros é falta.", en: "It is legal to body and head, but without holding: pulling by the gi, neck or shoulders is a foul." }
+vitais: [virilha, coxa, plexo-solar, queixo]
+tradicional: { pt: "Aqui segurar faz parte: a mão agarra a roupa, o braço ou a cabeça e traz o adversário para o joelho. Os alvos são a virilha, a coxa, a barriga e o rosto que foi puxado para baixo. No treino, não puxe o pescoço do parceiro com tranco e pare o joelho antes do rosto.", en: "Here holding is part of it: the hand grabs the clothes, the arm or the head and brings the opponent onto the knee. The targets are the groin, the thigh, the belly and the face that has been pulled down. In training, don’t jerk your partner’s neck, and stop the knee before the face." }
+contras: [juji-uke, osae-uke, gedan-barai, tai-sabaki]
+encadeia: [hiji-ate, shita-zuki, osoto-gari, gedan-mawashi-geri]
+videos:
+  - { youtube: f19MDJZ-N3U, duracao: "6:47", canal: "Samurai Life l Israel Leão  | Kyokushin Karate", idioma: pt, estilo: kyokushin, titulo: { pt: "A joelhada no Kyokushin", en: "The Kyokushin knee strike" } }
+  - { youtube: LM6nVWYRe0E, duracao: "1:26", canal: "Drammen Karate Dojo IKOK Norway", idioma: en, estilo: kyokushin, titulo: { pt: "Joelhada correta no abdômen", en: "A correct knee kick to the stomach" } }
+  - { youtube: IPCCKInvIK0, duracao: "4:07", canal: "Sensei Rafael Pereira Lima", idioma: pt, estilo: kyokushin, foco: defesa, titulo: { pt: "Como defender a joelhada", en: "How to defend the knee strike" } }

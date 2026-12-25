@@ -1,0 +1,24 @@
+nome: "Meikyo"
+kanji: "明鏡"
+estilo: shotokan
+significado: { pt: "Espelho limpo", en: "Bright mirror" }
+ordem: 26
+nivel: 3
+movimentos: 33
+apelidos: ["Rohai"]
+descricao: { pt: "Abre em kiba-dachi, com as mãos subindo diante do rosto como quem se olha no espelho. Repete pares simples, uma defesa e um oi-zuki para cada lado, três vezes, com defesas diferentes. O movimento famoso é o sankaku-tobi, o “salto em triângulo”, perto do fim.", en: "It opens in kiba-dachi, with the hands rising before the face as if looking in a mirror. It repeats simple pairs, a block and an oi-zuki to each side, three times, with different blocks. The famous move is sankaku-tobi, the “triangle jump”, near the end." }
+origem: { pt: "Versão do Rohai, kata da região de Tomari, em Okinawa. Junta partes dos três Rohai de Anko Itosu, e o próprio Funakoshi aparece fazendo o kata num filme de 1932. Pode ter sido montado por ele ou vir de um Rohai mais antigo.", en: "A version of Rohai, a kata from the Tomari area of Okinawa. It joins parts of Anko Itosu’s three Rohai, and Funakoshi himself can be seen doing it in a 1932 film. He may have put it together, or it may come from an older Rohai." }
+observe:
+  - { pt: "Compare os três pares: varrida baixa, defesa de dentro para fora e defesa alta", en: "Compare the three pairs: low sweep, inside-out block and rising block" }
+  - { pt: "Na contagem da JKA há um kiai só, no salto (movimento 32)", en: "In the JKA count there is a single kiai, on the jump (move 32)" }
+  - { pt: "Como as técnicas são básicas, o que aparece é a qualidade da base", en: "Because the techniques are basic, what shows is the quality of the stance" }
+bunkai: { pt: "No treino, as duas mãos do trecho lento recebem um bastão e empurram de volta. O bastão ajuda a achar a posição; a aplicação de verdade é uma chave no braço do adversário. Em dupla, vá devagar e pare quando ele bater.", en: "In training, the two hands of the slow passage receive a staff and push it back. The staff helps you find the position; the real application is a lock on the opponent’s arm. With a partner, go slowly and stop when they tap." }
+tecnicas: [gedan-barai, oi-zuki, uchi-uke, age-uke, tettsui-uchi, mikazuki-geri, kakiwake-uke, juji-uke, ura-zuki, hiji-ate, shuto-uke]
+bases: [hachiji-dachi, kiba-dachi, zenkutsu-dachi, kokutsu-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://karate.groups.stanford.edu/resources/kata"
+  - "https://garenewing.co.uk/kanzenki/kata_24Meikyo.php"
+  - "https://andrebertel.blogspot.com/2021/02/a-brief-comparing-and-contrasting-of.html"
+videos:
+  - { youtube: "3CGMOnM3poQ", duracao: "1:00", canal: "Creekerkings2", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Meikyo por Ohta sensei, JKA", en: "Meikyo by Ohta sensei, JKA" } }

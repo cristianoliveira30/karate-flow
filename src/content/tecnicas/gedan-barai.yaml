@@ -1,0 +1,47 @@
+nome: Gedan-barai
+kanji: 下段払い
+traducao: { pt: "Defesa baixa", en: "Downward block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Gedan-uke", "Harai-uke", "Guedan barai"]
+superficie: { pt: "Antebraço, do lado do dedo mínimo, perto do punho", en: "Forearm, little-finger side, close to the wrist" }
+descricao: { pt: "O braço desce do ombro oposto até a frente do joelho e varre para o lado um chute ou soco baixo. Barai vem de harau, varrer: a ideia é desviar, não bater de frente com a canela dele.", en: "The arm travels down from the opposite shoulder to in front of the knee and sweeps a low kick or punch aside. Barai comes from harau, to sweep: the idea is to deflect, not to crash into the shin." }
+bases: [zenkutsu-dachi, shiko-dachi, kiba-dachi]
+transicoes:
+  - { id: gedan-barai-desvia, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque }
+  - id: gedan-barai-saindo-da-linha
+    de: ataque-em-linha/defesa
+    para: lateral/ataque
+    exige: [troca-de-apoio]
+    passos:
+      - texto: { pt: "Quando o joelho dele subir para o chute frontal, recue uma perna na diagonal", en: "When their knee rises for the front kick, step one leg back on the diagonal" }
+      - texto: { pt: "Encoste o antebraço na lateral da canela e acompanhe o chute para o lado", en: "Touch the side of the shin with your forearm and guide the kick past you" }
+        erro: { pt: "Parar a canela de frente com o braço: quem se machuca é você", en: "Stopping the shin head-on with your arm: you are the one who gets hurt" }
+      - texto: { pt: "O pé dele cai longe de onde queria: ataque antes que ele se vire", en: "Their foot lands away from where they wanted: attack before they turn" }
+  - id: gedan-barai-solta-a-pegada
+    de: agarre/defesa
+    para: guarda-aberta/ataque
+    exige: [hikite]
+    passos:
+      - texto: { pt: "Se ele segurar seu punho, leve essa mão para o seu ombro oposto", en: "If they hold your wrist, take that hand to your opposite shoulder" }
+      - texto: { pt: "Com a outra mão, segure o punho dele e puxe para o seu quadril", en: "With your other hand, hold their wrist and pull it to your hip" }
+      - texto: { pt: "Desça o antebraço sobre o braço dele, com controle, e solte a sua mão", en: "Bring your forearm down on their arm, with control, and free your hand" }
+        detalhe: { pt: "É uma das leituras do primeiro movimento de muitos katas", en: "It is one reading of the first movement in many kata" }
+passos:
+  - texto: { pt: "Leve o punho que defende até o ombro oposto, com a palma virada para o rosto, e estenda o outro braço para baixo e à frente", en: "Take the blocking fist to the opposite shoulder, palm toward your face, and extend the other arm down and forward" }
+  - texto: { pt: "Varra para baixo, com os dois braços passando rente um ao outro", en: "Sweep down, both arms passing close to each other" }
+  - texto: { pt: "Termine com o punho um palmo acima do joelho da frente e a outra mão puxada para o lado", en: "Finish with the fist a hand’s width above the front knee and the other hand pulled to your side" }
+    erro: { pt: "Inclinar o tronco para alcançar o chute: o rosto fica na frente", en: "Leaning the torso to reach the kick: your face goes out in front" }
+  - texto: { pt: "Quadril de lado na defesa, quadril de frente no contra-ataque", en: "Hips turned for the block, hips square for the counter" }
+nos_estilos:
+  shotokan: { pt: "Em zenkutsu-dachi longo, com o quadril de lado. É o primeiro movimento do Heian Shodan.", en: "In a long zenkutsu-dachi, with the hips turned to the side. It is the first movement of Heian Shodan." }
+  goju-ryu: { pt: "Feito em shiko-dachi baixo, a 45 graus, saindo da linha do ataque. Também se diz gedan-uke ou harai-uke.", en: "Done in a low shiko-dachi at 45 degrees, stepping off the line of attack. Also called gedan-uke or harai-uke." }
+  kyokushin: { pt: "Desvia o chute frontal e o soco baixo. Contra o chute circular na coxa, a defesa é com a canela (sune-uke): o braço não aguenta e a guarda abre.", en: "It deflects the front kick and the low punch. Against a roundhouse to the thigh the shin does the job (sune-uke): the arm can’t take it and your guard opens." }
+tradicional: { pt: "A preparação já trabalha: uma mão estendida segura e puxa, a outra sobe ao ombro e desce sobre o braço ou o corpo dele, como um martelo. Serve contra a mão que agarra tanto quanto contra o chute. Com parceiro, desça no músculo, nunca no cotovelo.", en: "The preparation already does work: the extended hand holds and pulls, the other rises to the shoulder and drops on their arm or body like a hammer. It serves against a grabbing hand as much as against a kick. With a partner, come down on muscle, never on the elbow." }
+contras: [kizami-zuki, mawashi-geri]
+encadeia: [gyaku-zuki, oi-zuki, tettsui-uchi]
+videos:
+  - { youtube: "fpY5Yqw9lmk", duracao: "15:51", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Gedan-barai para iniciantes", en: "Gedan-barai for beginners" } }
+  - { youtube: "zLVvxHUsw7I", duracao: "4:04", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Aplicações do gedan-barai", en: "Applying gedan-barai" } }
+  - { youtube: "azZL8RVYgmQ", duracao: "9:32", canal: "Karate Dojo waKu", idioma: en, titulo: { pt: "Tutorial completo de gedan-barai", en: "Full gedan-barai tutorial" } }

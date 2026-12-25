@@ -1,0 +1,44 @@
+nome: Ayumi-ashi
+kanji: 歩み足
+traducao: { pt: "Passo natural", en: "Walking step" }
+tipo: sabaki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Fumidashi", "Passo completo"]
+descricao: { pt: "O pé de trás passa o da frente, como ao caminhar, e a guarda troca de lado. É o passo que cobre mais chão: leva o oi-zuki, persegue quem recua e tira você de perto do perigo.", en: "The back foot passes the front one, as in walking, and the guard changes sides. It covers the most ground: it carries oi-zuki, chases a retreating opponent and takes you out of danger." }
+bases: [zenkutsu-dachi, sanchin-dachi, kumite-dachi]
+transicoes:
+  - { id: ayumi-ashi-entra, de: longa/neutro, para: ataque-em-linha/ataque }
+  - { id: ayumi-ashi-sai-do-curto, de: curta/neutro, para: longa/neutro, exige: [guarda-fechada] }
+  - id: ayumi-ashi-foge-de-costas
+    de: costas/defesa
+    para: longa/neutro
+    passos:
+      - texto: { pt: "Com ele nas suas costas, não vire no lugar: ande para a frente", en: "With them behind you, don’t turn on the spot: walk forward" }
+      - texto: { pt: "Proteja a nuca com as mãos e dê dois ou três passos rápidos", en: "Cover the back of your head with your hands and take two or three quick steps" }
+      - texto: { pt: "Só então gire, já com a guarda pronta", en: "Only then turn, guard ready" }
+        erro: { pt: "Virar devagar e perto: o golpe chega no meio do giro", en: "Turning slowly and close: the strike lands mid-turn" }
+  - id: ayumi-ashi-reencontra-o-chao
+    de: desequilibrado/defesa
+    para: guarda-aberta/defesa
+    passos:
+      - texto: { pt: "Vá na direção do puxão em vez de resistir", en: "Go with the pull instead of resisting it" }
+      - texto: { pt: "Ponha um pé e depois o outro debaixo do quadril, com passos curtos", en: "Put one foot and then the other under your hips, with short steps" }
+      - texto: { pt: "Traga as mãos de volta logo: você está em pé, mas com a guarda aberta", en: "Bring your hands back quickly: you are standing, but your guard is open" }
+passos:
+  - texto: { pt: "Dobre o joelho da frente e deixe o quadril ir primeiro", en: "Bend the front knee and let the hips go first" }
+  - texto: { pt: "Passe o pé de trás perto do pé da frente, rente ao chão", en: "Pass the back foot close to the front one, brushing the floor" }
+    detalhe: { pt: "O caminho é uma leve curva para dentro: protege a virilha e mantém o equilíbrio", en: "The path is a slight inward curve: it protects the groin and keeps your balance" }
+    erro: { pt: "Levantar o corpo no meio do passo: fica lento e fácil de ver", en: "Rising in the middle of the step: slow and easy to read" }
+  - texto: { pt: "Empurre com a perna de apoio e chegue com o pé e a mão juntos", en: "Push with the supporting leg and arrive with foot and hand together" }
+nos_estilos:
+  shotokan: { pt: "O passo do kihon e dos katas, longo e sem subir o quadril, é o fumidashi. Com ele vêm o oi-zuki e o mae-geri.", en: "The long step of kihon and kata, with the hips level, is called fumidashi. It carries oi-zuki and mae-geri." }
+  goju-ryu: { pt: "Em sanchin-dachi, o pé faz uma meia-lua junto ao outro e volta a apontar para dentro.", en: "In sanchin-dachi the foot draws a half-moon past the other and turns in again." }
+  kyokushin: { pt: "No kihon é o passo em zenkutsu ou sanchin-dachi. Na luta aparece menos, porque trocar de lado abre a perna para o chute baixo.", en: "In kihon it is the step in zenkutsu or sanchin-dachi. It shows less in fighting, because switching sides exposes the leg to a low kick." }
+tradicional: { pt: "É o passo de quem atravessa: você não para na frente dele, toma o lugar onde ele estava, e o pé que avança pode entrar atrás da perna dele para derrubar. É também o passo de ir embora, sempre a primeira escolha fora do dojo.", en: "It is the step that goes through: you do not stop in front of them, you take the place where they stood, and the advancing foot can enter behind their leg for a takedown. It is also the step for leaving, always the first choice outside the dojo." }
+contras: [ashi-barai, mae-geri]
+encadeia: [oi-zuki, mae-geri, gyaku-zuki]
+videos:
+  - { youtube: "3EOEvV7ESdg", duracao: "5:21", canal: "Sergio Murilo Karate", idioma: pt, titulo: { pt: "Ayumi-ashi, tsugi-ashi, yori-ashi e outros passos", en: "Ayumi-ashi, tsugi-ashi, yori-ashi and other steps" } }
+  - { youtube: "epGIlWsdUJY", duracao: "24:22", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Aula de deslocamento para o kumite", en: "Footwork lesson for kumite" } }
+  - { youtube: "wB4lzf5mPbs", duracao: "3:03", canal: "Avi Rokah", idioma: en, titulo: { pt: "Ayumi-ashi com socos", en: "Ayumi-ashi with punches" } }

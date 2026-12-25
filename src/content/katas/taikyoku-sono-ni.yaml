@@ -1,0 +1,23 @@
+nome: "Taikyoku Sono Ni"
+kanji: "太極その二"
+estilo: kyokushin
+significado: { pt: "Grande princípio, número dois", en: "Grand ultimate, number two" }
+ordem: 2
+nivel: 1
+movimentos: 20
+apelidos: ["Taikyoku Nidan"]
+descricao: { pt: "É o Taikyoku Sono Ichi com uma mudança: todos os socos sobem para o rosto. As defesas continuam baixas, então cada passo troca de altura, de baixo para cima.", en: "It is Taikyoku Sono Ichi with one change: every punch goes up to the face. The blocks stay low, so each step switches height, from low to high." }
+origem: { pt: "Vem do Shotokan, onde os Taikyoku nasceram por volta de 1930, ligados a Yoshitaka e Gichin Funakoshi, como preparo para os Pinan. Oyama os levou para o Kyokushin.", en: "It comes from Shotokan, where the Taikyoku appeared around 1930, linked to Yoshitaka and Gichin Funakoshi, as preparation for the Pinan. Oyama took them into Kyokushin." }
+observe:
+  - { pt: "O soco alto passa claramente da altura do ombro", en: "The high punch goes clearly above shoulder height" }
+  - { pt: "O ombro não sobe junto com o punho", en: "The shoulder does not rise with the fist" }
+tecnicas: [gedan-barai, oi-zuki]
+bases: [zenkutsu-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/taikyoku.html"
+  - "https://kyokushin-shiga.org/list01/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "W-y0Myy8i9Q", duracao: "0:48", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Taikyoku Sono Ni completo", en: "Taikyoku Sono Ni, full kata" } }

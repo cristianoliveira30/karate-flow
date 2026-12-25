@@ -1,0 +1,55 @@
+nome: "Gekisai Dai Ni"
+kanji: 撃砕第二
+estilo: goju-ryu
+significado: { pt: "Atacar e destruir, número dois", en: "Attack and destroy, number two" }
+ordem: 2
+nivel: 1
+movimentos: 17
+apelidos: ["Gekisai Ni"]
+descricao: { pt: "Começa igual ao Gekisai Dai Ichi, mas na volta as mãos se abrem. Três defesas em gancho (kake-uke) aderem ao braço do adversário, e o soco duplo do final dá lugar à defesa circular em base de gato.", en: "It starts like Gekisai Dai Ichi, but on the way back the hands open. Three hooking blocks (kake-uke) stick to the opponent's arm, and the final double punch becomes a circular block in cat stance." }
+origem: { pt: "Criado por Chojun Miyagi em 1940, junto com o Dai Ichi. A contagem muda de dojo para dojo. Aqui a sequência de chute a soco vale um tempo só, como na linha IOGKF.", en: "Created by Chojun Miyagi in 1940, together with Dai Ichi. The count changes from dojo to dojo. Here the run from kick to punch is a single count, as in the IOGKF line." }
+observe:
+  - { pt: "Na defesa em gancho, o cotovelo volta para perto das costelas", en: "In the hooking block, the elbow comes back close to the ribs" }
+  - { pt: "As duas últimas defesas em gancho são rápidas, mas separadas", en: "The last two hooking blocks are quick but separate" }
+  - { pt: "Na base de gato, quase todo o peso fica no pé de trás", en: "In cat stance, almost all the weight stays on the back foot" }
+bunkai: { pt: "A defesa em gancho não rebate: ela cola no braço dele e puxa, com o cotovelo voltando às costelas, e você chuta sem soltar. No fim você sai da linha do ataque em diagonal, controla os braços em círculo e empurra com uma palma na altura da clavícula e a outra na altura da coxa.", en: "The hooking block does not bat the arm away: it sticks to it and pulls, with the elbow coming back to the ribs, and you kick without letting go. At the end you leave the line of attack diagonally, control the arms in a circle and push with one palm at collarbone height and the other at thigh height." }
+equivalentes: [gekisai-sho]
+tecnicas: [age-uke, oi-zuki, gedan-barai, uchi-uke, mae-geri, hiji-ate, uraken-uchi, gyaku-zuki, ashi-barai, shuto-uchi, kake-uke, mawashi-uke, teisho-uchi]
+bases: [sanchin-dachi, shiko-dachi, tsuru-ashi-dachi, zenkutsu-dachi, heiko-dachi, neko-ashi-dachi, musubi-dachi]
+# pos = middle of the two feet (the standing foot when on one leg), in steps; one long stance = one step
+sequencia:
+  - { n: 1, dir: o, pos: [-0.1, 0.25], base: sanchin-dachi, lado: esq, tecnica: age-uke, nome: "Hidari jodan age-uke", texto: { pt: "Pise à frente com o pé direito, vire à esquerda e defenda alto", en: "Step forward with the right foot, turn left and block high" } }
+  - { n: 2, dir: o, pos: [-0.42, 0.25], base: sanchin-dachi, lado: dir, tecnica: oi-zuki, nome: "Migi jodan zuki", texto: { pt: "Avance e soque no rosto", en: "Step in and punch to the face" } }
+  - { n: 3, dir: n, pos: [0.1, 0.1], base: shiko-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Recue o pé direito, abra a base e varra para baixo à sua esquerda", en: "Step the right foot back, open the stance and sweep down to your left" } }
+  - { n: 4, dir: l, pos: [0.35, 0.25], base: sanchin-dachi, lado: dir, tecnica: age-uke, nome: "Migi jodan age-uke", texto: { pt: "Vire para o outro lado e defenda alto", en: "Turn to the other side and block high" } }
+  - { n: 5, dir: l, pos: [0.67, 0.25], base: sanchin-dachi, lado: esq, tecnica: oi-zuki, nome: "Hidari jodan zuki", texto: { pt: "Avance e soque no rosto", en: "Step in and punch to the face" } }
+  - { n: 6, dir: n, pos: [0, 0.1], base: shiko-dachi, lado: dir, tecnica: gedan-barai, nome: "Migi gedan-barai", texto: { pt: "Recue o pé esquerdo, abra a base e varra para baixo à sua direita", en: "Step the left foot back, open the stance and sweep down to your right" } }
+  - { n: 7, dir: n, pos: [0, 0.35], base: sanchin-dachi, lado: esq, tecnica: uchi-uke, nome: "Hidari chudan uchi-uke", texto: { pt: "Avance para a frente e defenda no meio", en: "Step to the front and block at chest height" } }
+  - { n: 8, dir: n, pos: [0, 0.68], base: sanchin-dachi, lado: dir, tecnica: uchi-uke, nome: "Migi chudan uchi-uke", texto: { pt: "Avance e defenda com o outro braço", en: "Step in and block with the other arm" } }
+  - { n: 9, dir: n, pos: [0, 0.84], base: tsuru-ashi-dachi, lado: esq, tecnica: mae-geri, nome: "Hidari mae-geri", texto: { pt: "Chute com a perna de trás", en: "Kick with the back leg" } }
+  - { n: 9, dir: n, pos: [0, 1.34], base: zenkutsu-dachi, lado: esq, tecnica: hiji-ate, nome: "Hidari hiji-ate", texto: { pt: "Pise à frente e suba o cotovelo", en: "Land in front and drive the elbow up" } }
+  - { n: 9, dir: n, pos: [0, 1.34], base: zenkutsu-dachi, lado: esq, tecnica: uraken-uchi, nome: "Hidari uraken-uchi", texto: { pt: "Solte as costas do punho no rosto", en: "Snap the backfist to the face" } }
+  - { n: 9, dir: n, pos: [0, 1.34], base: zenkutsu-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "O mesmo braço varre para baixo", en: "The same arm sweeps down" } }
+  - { n: 9, dir: n, pos: [0, 1.34], base: zenkutsu-dachi, lado: esq, tecnica: gyaku-zuki, nome: "Migi chudan gyaku-zuki", texto: { pt: "Soque com a mão de trás e solte o kiai", en: "Punch with the back hand and kiai" }, kiai: true }
+  - { n: 10, dir: l, pos: [0, 1.6], base: heiko-dachi, lado: dir, tecnica: ashi-barai, nome: "Migi ashi-barai", texto: { pt: "Vire o corpo à direita e varra com o pé direito", en: "Turn the body right and sweep with the right foot" } }
+  - { n: 10, dir: l, pos: [0, 1.6], base: heiko-dachi, lado: dir, tecnica: shuto-uchi, nome: "Migi shuto-uchi", texto: { pt: "Mão em faca para trás, olhando para onde bate", en: "Knife hand toward the back, looking where you strike" } }
+  - { n: 11, dir: s, pos: [0, 1.2], base: sanchin-dachi, lado: esq, tecnica: kake-uke, nome: "Hidari kake-uke", texto: { pt: "Avance para trás do dojo e enganche com a mão aberta", en: "Step toward the back of the dojo and hook with the open hand" } }
+  - { n: 12, dir: s, pos: [0, 0.88], base: sanchin-dachi, lado: dir, tecnica: kake-uke, nome: "Migi kake-uke", texto: { pt: "Avance e enganche com a direita, rápido", en: "Step in and hook with the right hand, quickly" } }
+  - { n: 13, dir: s, pos: [0, 1.2], base: sanchin-dachi, lado: esq, tecnica: kake-uke, nome: "Hidari kake-uke", texto: { pt: "Recue o pé direito e enganche com a esquerda, rápido", en: "Step the right foot back and hook with the left hand, quickly" } }
+  - { n: 14, dir: s, pos: [0, 1.04], base: tsuru-ashi-dachi, lado: dir, tecnica: mae-geri, nome: "Migi mae-geri", texto: { pt: "Chute com a perna de trás", en: "Kick with the back leg" } }
+  - { n: 14, dir: s, pos: [0, 0.54], base: zenkutsu-dachi, lado: dir, tecnica: hiji-ate, nome: "Migi hiji-ate", texto: { pt: "Pise à frente e suba o cotovelo", en: "Land in front and drive the elbow up" } }
+  - { n: 14, dir: s, pos: [0, 0.54], base: zenkutsu-dachi, lado: dir, tecnica: uraken-uchi, nome: "Migi uraken-uchi", texto: { pt: "Solte as costas do punho no rosto", en: "Snap the backfist to the face" } }
+  - { n: 14, dir: s, pos: [0, 0.54], base: zenkutsu-dachi, lado: dir, tecnica: gedan-barai, nome: "Migi gedan-barai", texto: { pt: "O mesmo braço varre para baixo", en: "The same arm sweeps down" } }
+  - { n: 14, dir: s, pos: [0, 0.54], base: zenkutsu-dachi, lado: dir, tecnica: gyaku-zuki, nome: "Hidari chudan gyaku-zuki", texto: { pt: "Soque com a mão de trás e solte o kiai", en: "Punch with the back hand and kiai" }, kiai: true }
+  - { n: 15, dir: l, pos: [0, 0.29], base: heiko-dachi, lado: esq, tecnica: ashi-barai, nome: "Hidari ashi-barai", texto: { pt: "Vire o corpo à esquerda e varra com o pé esquerdo", en: "Turn the body left and sweep with the left foot" } }
+  - { n: 15, dir: l, pos: [0, 0.29], base: heiko-dachi, lado: esq, tecnica: shuto-uchi, nome: "Hidari shuto-uchi", texto: { pt: "Mão em faca para a frente, olhando para onde bate", en: "Knife hand toward the front, looking where you strike" } }
+  - { n: 16, dir: ne, pos: [-0.4, -0.3], base: neko-ashi-dachi, lado: dir, tecnica: mawashi-uke, nome: "Mawashi-uke", texto: { pt: "Recue o pé esquerdo em diagonal, puxe o direito para a base do gato, defenda em círculo e empurre com as palmas", en: "Step the left foot back diagonally, draw the right into cat stance, block in a circle and push with both palms" } }
+  - { n: 17, dir: no, pos: [0.35, -0.3], base: neko-ashi-dachi, lado: esq, tecnica: mawashi-uke, nome: "Mawashi-uke", texto: { pt: "Passe o pé direito para a direita, puxe o esquerdo e repita para o outro canto; depois junte os pés", en: "Move the right foot out to the right, draw the left one in and repeat to the other corner; then bring the feet together" } }
+fontes:
+  - "https://www.kenkon.org/download/The_katas_of_Goju_Ryu_def1.pdf"
+  - "https://www.youtube.com/watch?v=eac0nGmnhCU"
+  - "https://www.kenkon.org/download/IOGKF_Kyu_Grade_Syllabus.pdf"
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+videos:
+  - { youtube: "4tjKkOMxWCg", duracao: "0:57", canal: "IOGKF Newcastle", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Gekisai Dai Ni completo, linha IOGKF", en: "Gekisai Dai Ni, full kata, IOGKF line" } }
+  - { youtube: "eac0nGmnhCU", duracao: "0:44", canal: "IOGKF Karate Netanya", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Gekisai Dai Ni completo, linha IOGKF", en: "Gekisai Dai Ni, full kata, IOGKF line" } }

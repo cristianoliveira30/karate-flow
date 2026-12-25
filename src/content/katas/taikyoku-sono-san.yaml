@@ -1,0 +1,23 @@
+nome: "Taikyoku Sono San"
+kanji: "太極その三"
+estilo: kyokushin
+significado: { pt: "Grande princípio, número três", en: "Grand ultimate, number three" }
+ordem: 3
+nivel: 1
+movimentos: 20
+apelidos: ["Taikyoku Sandan"]
+descricao: { pt: "O mesmo desenho no chão, agora com duas bases. Para os lados, defesa de dentro para fora em kokutsu-dachi, com o peso atrás, e soco no tronco. Na linha do meio, varrida para baixo e socos no rosto.", en: "The same line on the floor, now with two stances. To the sides, an inside block in kokutsu-dachi, with the weight at the back, and a punch to the torso. On the middle line, low sweeps and punches to the face." }
+origem: { pt: "Mesma origem dos outros dois: um exercício do Shotokan que Oyama levou para o Kyokushin. Na IFK, depois de cada defesa lateral o braço gira para soltar o punho antes do soco; nem toda organização faz isso.", en: "Same origin as the other two: a Shotokan exercise that Oyama took into Kyokushin. In the IFK, after each side block the arm turns over to free the wrist before the punch; not every organization does this." }
+observe:
+  - { pt: "A passagem do peso de trás para a frente entre a defesa e o soco", en: "The weight moving from back to front between the block and the punch" }
+  - { pt: "Dois alvos: tronco para os lados, rosto no meio", en: "Two targets: torso to the sides, face on the middle line" }
+tecnicas: [uchi-uke, oi-zuki, gedan-barai]
+bases: [kokutsu-dachi, zenkutsu-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/taikyoku.html"
+  - "https://kyokushin-shiga.org/list01/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "5j1i4LHSet0", duracao: "1:37", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Taikyoku Sono San completo", en: "Taikyoku Sono San, full kata" } }

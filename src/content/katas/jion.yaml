@@ -1,0 +1,24 @@
+nome: "Jion"
+kanji: "慈恩"
+estilo: shotokan
+significado: { pt: "Compaixão e bondade", en: "Compassion and goodness" }
+ordem: 11
+nivel: 2
+movimentos: 47
+descricao: { pt: "Feito quase só de fundamentos: defesas, socos, chute frontal e bases longas, sem lugar para esconder erro. Começa com o punho direito coberto pela mão esquerda, saudação que divide com Jitte e Jiin. O clima é calmo e firme, com três pisadas fortes perto do fim.", en: "Made almost only of basics: blocks, punches, the front kick and long stances, with nowhere to hide a mistake. It begins with the right fist covered by the left hand, a salute it shares with Jitte and Jiin. The mood is calm and firm, with three heavy stamps near the end." }
+origem: { pt: "O nome junta duas ideias budistas e talvez venha de um templo, Jion-ji. O autor é desconhecido e a origem não está clara. Costuma ser agrupado com Jitte e Jiin, que têm a mesma saudação. Já estava no primeiro livro de Funakoshi, de 1922.", en: "The name joins two Buddhist ideas and may come from a temple, Jion-ji. The author is unknown and the origin is not clear. It is usually grouped with Jitte and Jiin, which share the same salute. It was already in Funakoshi’s first book, from 1922." }
+observe:
+  - { pt: "Os braços que se abrem (movimentos 2 e 7) são lentos; o chute e os três socos são rápidos", en: "The parting arms (moves 2 and 7) are slow; the kick and the three punches are fast" }
+  - { pt: "A base longa não encolhe na sequência de defesa alta e soco", en: "The long stance does not shrink in the rising block and punch series" }
+  - { pt: "Nas pisadas do fim, o braço e o pé chegam juntos", en: "On the stamps at the end, the arm and the foot arrive together" }
+tecnicas: [uchi-uke, kakiwake-uke, mae-geri, oi-zuki, gyaku-zuki, age-uke, manji-uke, kagi-zuki, gedan-barai, morote-uke, juji-uke, uraken-uchi, fumikomi, yori-ashi, teisho-uchi]
+bases: [heisoku-dachi, zenkutsu-dachi, kokutsu-dachi, kiba-dachi, kosa-dachi]
+fontes:
+  - "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"
+  - "https://garenewing.co.uk/kanzenki/kata_11Jion.php"
+  - "https://www.jkf.ne.jp/karate-word/kw-jion"
+  - "https://andrebertel.blogspot.com/2022/01/jiin.html"
+  - "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-3-seisan-wanshu-chinto-jitte-jion-kata/"
+videos:
+  - { youtube: "JSr4Z1oDq3M", duracao: "1:24", canal: "Karate Zine", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Jion completo, padrão JKA", en: "Jion, full kata, JKA standard" } }
+  - { youtube: "8QobKlI2Wqo", duracao: "3:51", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Jion com o nome dos movimentos", en: "Jion with the names of the moves" } }

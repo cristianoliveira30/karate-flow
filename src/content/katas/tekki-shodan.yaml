@@ -1,0 +1,54 @@
+nome: Tekki Shodan
+kanji: 鉄騎初段
+estilo: shotokan
+significado: { pt: "Cavaleiro de ferro, primeiro nível", en: "Iron horseman, first level" }
+ordem: 7
+nivel: 2
+movimentos: 29
+apelidos: ["Naihanchi Shodan", "Naifanchi Shodan"]
+descricao: { pt: "Todo em linha reta para os lados e quase todo em kiba-dachi, a base do cavaleiro. Os pés andam pouco: a força vem do quadril preso e do tronco que torce. A marca é o nami-gaeshi, \"onda que volta\", em que a sola do pé sobe rápido e volta ao chão sem o corpo balançar.", en: "All of it moves sideways on one straight line, almost entirely in kiba-dachi, the horse stance. The feet travel little: power comes from fixed hips and a twisting upper body. Its mark is nami-gaeshi, \"returning wave\", where the sole of the foot swings up and back to the floor without the body swaying." }
+origem: { pt: "Vem do Naihanchi de Okinawa, rebatizado por Funakoshi. A origem é incerta; Choki Motobu dizia que veio da China.", en: "It comes from the Okinawan Naihanchi, renamed by Funakoshi. The origin is uncertain; Choki Motobu said it came from China." }
+observe:
+  - { pt: "A altura não muda nem quando os pés se cruzam", en: "The height does not change, not even when the feet cross" }
+  - { pt: "No nami-gaeshi, o ombro não cai para o lado da perna de apoio", en: "On nami-gaeshi, the shoulder does not drop to the supporting side" }
+  - { pt: "A cabeça vira antes do braço, num movimento só dela", en: "The head turns before the arm, as its own movement" }
+bunkai: { pt: "É um kata de luta colada. Enquanto um braço golpeia, o outro não fica parado: afasta ou segura os braços do adversário e abre o caminho. O nami-gaeshi é um chute curto, útil quando não há espaço para esticar a perna.", en: "This is a kata for fighting at close range. While one arm strikes, the other is never idle: it clears or holds the opponent’s arms and opens the way. Nami-gaeshi is a short kick, useful when there is no room to extend the leg." }
+tecnicas: [kake-uke, hiji-ate, gedan-barai, kagi-zuki, fumikomi, uchi-uke, nagashi-uke, ura-zuki, soto-uke, morote-zuki]
+bases: [kiba-dachi, kosa-dachi, heisoku-dachi]
+# pos = middle of the two feet (the standing foot when on one leg), in steps; one long stance = one step
+sequencia:
+  - { n: 1, dir: n, pos: [0.25, 0], base: kosa-dachi, lado: esq, nome: "Yoko sashi-ashi", texto: { pt: "Olhe para a direita e cruze o pé esquerdo na frente do direito, devagar", en: "Look right and cross the left foot in front of the right, slowly" } }
+  - { n: 2, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, tecnica: kake-uke, nome: "Migi fumikomi + haishu-uke", texto: { pt: "Pise forte à direita e defenda com as costas da mão aberta", en: "Stamp to the right and block with the back of the open hand" } }
+  - { n: 3, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: esq, tecnica: hiji-ate, nome: "Hidari enpi", texto: { pt: "Torça só o tronco e bata com o cotovelo esquerdo na palma direita", en: "Twist only the upper body and strike the right palm with the left elbow" } }
+  - { n: 4, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: esq, nome: "Ryoken koshi-gamae", texto: { pt: "Junte os punhos no quadril direito e olhe para a esquerda", en: "Bring both fists to the right hip and look left" } }
+  - { n: 5, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: esq, tecnica: gedan-barai, nome: "Hidari gedan-barai", texto: { pt: "Varra para baixo, ao lado esquerdo", en: "Sweep down to the left side" } }
+  - { n: 6, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, tecnica: kagi-zuki, nome: "Migi kagi-zuki", texto: { pt: "Soque em gancho para a esquerda, antebraço paralelo ao peito", en: "Hook punch to the left, forearm parallel to the chest" } }
+  - { n: 7, dir: n, pos: [0.2, 0], base: kosa-dachi, lado: dir, nome: "Yoko sashi-ashi", texto: { pt: "Cruze o pé direito na frente do esquerdo, devagar, sem subir o corpo", en: "Cross the right foot in front of the left, slowly, without rising" } }
+  - { n: 8, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, tecnica: uchi-uke, nome: "Hidari fumikomi + Migi uchi-uke", texto: { pt: "Pise à esquerda e defenda à frente com o braço direito", en: "Stamp to the left and block in front with the right arm" } }
+  - { n: 9, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, tecnica: nagashi-uke, nome: "Hidari jodan nagashi-uke + Migi gedan-uke", texto: { pt: "Suba o braço esquerdo junto ao rosto enquanto o direito desce", en: "Raise the left arm by the face while the right goes down" } }
+  - { n: 9, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, tecnica: ura-zuki, nome: "Hidari jodan ura-zuki", texto: { pt: "Bata curto e alto com a esquerda, palma para você, cotovelo sobre o punho direito", en: "Short high punch with the left, palm toward you, elbow over the right fist" } }
+  - { n: 10, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, nome: "Kao muki", texto: { pt: "Vire só a cabeça para a esquerda", en: "Turn only the head to the left" } }
+  - { n: 11, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, tecnica: uchi-uke, nome: "Hidari nami-gaeshi + sokumen-uke", texto: { pt: "Suba a sola esquerda até a virilha, volte o pé e defenda para a esquerda", en: "Swing the left sole up to the groin, return the foot and block to the left" } }
+  - { n: 12, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: dir, nome: "Kao muki", texto: { pt: "Vire só a cabeça para a direita", en: "Turn only the head to the right" } }
+  - { n: 13, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: dir, tecnica: soto-uke, nome: "Migi nami-gaeshi + sokumen-uke", texto: { pt: "Suba a sola direita até a virilha, volte o pé e defenda para a direita com o braço esquerdo", en: "Swing the right sole up to the groin, return the foot and block to the right with the left arm" } }
+  - { n: 14, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, nome: "Ryoken koshi-gamae", texto: { pt: "Junte os punhos no quadril direito e olhe para a esquerda", en: "Bring both fists to the right hip and look left" } }
+  - { n: 15, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, tecnica: morote-zuki, nome: "Hidari sokumen-zuki + Migi kagi-zuki", texto: { pt: "Soque com os dois punhos para a esquerda e solte o kiai", en: "Punch to the left with both fists and kiai" }, kiai: true }
+  - { n: 16, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, tecnica: kake-uke, nome: "Hidari haishu-uke", texto: { pt: "Agora tudo espelhado: abra a mão esquerda para o lado, devagar", en: "Now everything mirrored: open the left hand to the side, slowly" } }
+  - { n: 17, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: dir, tecnica: hiji-ate, nome: "Migi enpi", texto: { pt: "Bata com o cotovelo direito na palma esquerda", en: "Strike the left palm with the right elbow" } }
+  - { n: 18, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: dir, nome: "Ryoken koshi-gamae", texto: { pt: "Junte os punhos no quadril esquerdo e olhe para a direita", en: "Bring both fists to the left hip and look right" } }
+  - { n: 19, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: dir, tecnica: gedan-barai, nome: "Migi gedan-barai", texto: { pt: "Varra para baixo, ao lado direito", en: "Sweep down to the right side" } }
+  - { n: 20, dir: n, pos: [-0.3, 0], base: kiba-dachi, lado: esq, tecnica: kagi-zuki, nome: "Hidari kagi-zuki", texto: { pt: "Soque em gancho para a direita", en: "Hook punch to the right" } }
+  - { n: 21, dir: n, pos: [0.2, 0], base: kosa-dachi, lado: esq, nome: "Yoko sashi-ashi", texto: { pt: "Cruze o pé esquerdo na frente do direito, devagar", en: "Cross the left foot in front of the right, slowly" } }
+  - { n: 22, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, tecnica: uchi-uke, nome: "Migi fumikomi + Hidari uchi-uke", texto: { pt: "Pise à direita e defenda à frente com o braço esquerdo", en: "Stamp to the right and block in front with the left arm" } }
+  - { n: 23, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, tecnica: nagashi-uke, nome: "Migi jodan nagashi-uke + Hidari gedan-uke", texto: { pt: "Suba o braço direito junto ao rosto enquanto o esquerdo desce", en: "Raise the right arm by the face while the left goes down" } }
+  - { n: 23, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, tecnica: ura-zuki, nome: "Migi jodan ura-zuki", texto: { pt: "Bata curto e alto com a direita, cotovelo sobre o punho esquerdo", en: "Short high punch with the right, elbow over the left fist" } }
+  - { n: 24, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, nome: "Kao muki", texto: { pt: "Vire só a cabeça para a direita", en: "Turn only the head to the right" } }
+  - { n: 25, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, tecnica: uchi-uke, nome: "Migi nami-gaeshi + sokumen-uke", texto: { pt: "Suba a sola direita, volte o pé e defenda para a direita", en: "Swing the right sole up, return the foot and block to the right" } }
+  - { n: 26, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: esq, nome: "Kao muki", texto: { pt: "Vire só a cabeça para a esquerda", en: "Turn only the head to the left" } }
+  - { n: 27, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: esq, tecnica: soto-uke, nome: "Hidari nami-gaeshi + sokumen-uke", texto: { pt: "Suba a sola esquerda, volte o pé e defenda para a esquerda com o braço direito", en: "Swing the left sole up, return the foot and block to the left with the right arm" } }
+  - { n: 28, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, nome: "Ryoken koshi-gamae", texto: { pt: "Junte os punhos no quadril esquerdo e olhe para a direita", en: "Bring both fists to the left hip and look right" } }
+  - { n: 29, dir: n, pos: [0.7, 0], base: kiba-dachi, lado: dir, tecnica: morote-zuki, nome: "Migi sokumen-zuki + Hidari kagi-zuki", texto: { pt: "Soque com os dois punhos para a direita e solte o kiai; depois junte o pé direito", en: "Punch to the right with both fists and kiai; then bring the right foot in" }, kiai: true }
+fontes: ["http://shotokankaratecsl.com/Kata%2006%20-%20Tekki%20Shodan.html", "https://www.auburn.edu/student_info/karate/images/tekkishodan.jpg", "https://www.youtube.com/watch?v=3LP-bV81DcU", "https://www.youtube.com/watch?v=AJ4XU3B84vA", "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-2-pinan-naihanchi-kushanku-passai-kata/", "https://karate.sites.yale.edu/sites/default/files/files/tech_manual_instructor.pdf"]
+videos:
+  - { youtube: "zNzh-_t2ZCc", duracao: "1:49", canal: "ShotokanTV", idioma: sem-fala, estilo: shotokan, titulo: { pt: "Tekki Shodan devagar, padrão JKA", en: "Tekki Shodan, slow, JKA standard" } }
+  - { youtube: "FEh1pWIyP0A", duracao: "5:47", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Tekki Shodan explicado passo a passo", en: "Tekki Shodan explained step by step" } }

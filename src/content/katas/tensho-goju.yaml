@@ -1,0 +1,23 @@
+nome: "Tensho"
+kanji: "転掌"
+estilo: goju-ryu
+significado: { pt: "Palmas que giram", en: "Turning palms" }
+ordem: 12
+nivel: 3
+descricao: { pt: "O par macio do Sanchin. A base e a respiração são as mesmas, mas no lugar dos socos as mãos abertas giram, enganchando, pressionando e empurrando sem parar. O centro do corpo fica firme e os pulsos ficam soltos.", en: "The soft partner of Sanchin. The stance and the breathing are the same, but instead of punches the open hands keep turning, hooking, pressing and pushing without a break. The center of the body is firm and the wrists stay loose." }
+origem: { pt: "Criado por Chojun Miyagi; costuma-se dar o ano de 1921. Ele partiu do Rokkishu, uma forma da garça branca que estudou em Fuzhou, na China, em 1915.", en: "Created by Chojun Miyagi; the year usually given is 1921. He started from Rokkishu, a white crane form he studied in Fuzhou, China, in 1915." }
+observe:
+  - { pt: "O pulso guia o movimento e os dedos seguem", en: "The wrist leads the movement and the fingers follow" }
+  - { pt: "Uma mão, depois a outra, depois as duas: o ciclo é o mesmo", en: "One hand, then the other, then both: the cycle is the same" }
+  - { pt: "Mesmo nas partes macias, a barriga continua firme", en: "Even in the soft parts, the belly stays firm" }
+bunkai: { pt: "Cada giro do pulso é uma forma de receber o ataque, e cada empurrão é um golpe de palma. O gancho desvia e segura, a palma pressiona para baixo, o dorso do pulso sobe. No kakie, o exercício de mãos coladas em dupla, você sente isso contra um braço de verdade.", en: "Each turn of the wrist is a way to receive an attack, and each push is a palm strike. The hook deflects and holds, the palm presses down, the back of the wrist rises. In kakie, the partner drill with hands stuck together, you feel this against a real arm." }
+equivalentes: [tensho-kyokushin]
+tecnicas: [kake-uke, teisho-uchi, mawashi-uke, koken-uchi]
+bases: [sanchin-dachi]
+fontes:
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://www.goju.co.za/site/kata/tensho.php"
+  - "https://goshinkai.c.ooco.jp/about_gojuryu.html"
+  - "https://www.gki.org.uk/goju-ryu-kata/"
+videos:
+  - { youtube: "xZku9xC7RrA", duracao: "2:04", canal: "Martial Arts.Next", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Tensho completo, por Morio Higaonna", en: "Tensho, full kata, by Morio Higaonna" } }

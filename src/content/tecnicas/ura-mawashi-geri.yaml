@@ -1,0 +1,34 @@
+nome: Ura mawashi-geri
+kanji: 裏回し蹴り
+traducao: { pt: "Chute circular reverso (gancho)", en: "Hook kick" }
+tipo: keri
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 3
+apelidos: [Gancho, Kake-geri, Hook kick]
+superficie: { pt: "Sola do pé no kumite com controle; kakato (calcanhar) no contato total", en: "Sole of the foot in controlled kumite; kakato (heel) in full contact" }
+descricao: { pt: "O pé passa ao lado da cabeça e volta em gancho, batendo pelo lado que ele não espera. Com a perna da frente, é rápido e pega quem só cuida do mawashi-geri.", en: "The foot goes past the head and hooks back, landing on the side they don’t expect. Off the front leg it is quick and catches those who only watch for mawashi-geri." }
+bases: [kumite-dachi]
+transicoes:
+  - { id: ura-mawashi-geri-perna-da-frente, de: media/neutro, para: null, alvo: jodan, exige: [pe-da-frente-livre] }
+  - { id: ura-mawashi-geri-apos-finta, de: guarda-aberta/ataque, para: null, alvo: jodan, exige: [apos-finta] }
+  - { id: ura-mawashi-geri-perseguicao, de: pressao/ataque, para: null, alvo: jodan, exige: [ele-recua] }
+  - { id: ura-mawashi-geri-curta, de: curta/neutro, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [pe-da-frente-livre] }
+passos:
+  - texto: { pt: "Junte o pé de trás e suba o joelho da frente, como quem vai dar um mawashi-geri", en: "Slide the back foot up and lift the front knee, as if to throw a mawashi-geri" }
+    detalhe: { pt: "A mesma subida de joelho para os dois chutes é o que engana", en: "Lifting the knee the same way for both kicks is what fools them" }
+  - texto: { pt: "Estenda a perna para o lado da cabeça dele, um pouco além do alvo", en: "Extend the leg to the side of their head, slightly past the target" }
+    erro: { pt: "Mirar direto no rosto: não sobra espaço para o gancho e vira um empurrão", en: "Aiming straight at the face: there is no room left to hook and it becomes a push" }
+  - texto: { pt: "Dobre o joelho e puxe o calcanhar de volta em curva, encostando a sola na cabeça", en: "Bend the knee and pull the heel back in a curve, touching the head with the sole" }
+    detalhe: { pt: "No treino, toque de leve: o calcanhar na têmpora ou no queixo apaga uma pessoa", en: "In training, touch lightly: a heel to the temple or chin can knock a person out" }
+  - texto: { pt: "Recolha o joelho e pise já de guarda pronta", en: "Bring the knee back and step down with the guard ready" }
+    erro: { pt: "Jogar o tronco para trás para ganhar altura e cair sem equilíbrio", en: "Throwing the torso back to gain height and landing off balance" }
+nos_estilos:
+  shotokan: { pt: "É chute de competição, com a sola e controle total. Vale 3 pontos na WKF.", en: "It is a competition kick, done with the sole and full control. It is worth 3 points in WKF." }
+  kyokushin: { pt: "Bate com o calcanhar e com contato, por isso precisa de quadril aberto e força na volta, não só de alcance.", en: "It hits with the heel and with contact, so it needs open hips and force on the way back, more than reach." }
+vitais: [tempora, queixo]
+tradicional: { pt: "É chute de luta entre dois que sabem lutar, com espaço e chão firme. Em defesa pessoal não se usa: alto, em um pé só, com a perna ao alcance da mão dele. Têmpora e queixo derrubam na hora, por isso no treino o toque é de leve, com a sola.", en: "It is a kick for two people who know how to fight, with space and firm ground. It has no place in self-defense: high, on one foot, with your leg within their reach. The temple and the chin drop a person at once, so in training the touch is light, with the sole." }
+contras: [morote-uke, tai-sabaki, nagashi-uke, yori-ashi]
+encadeia: [mawashi-geri, gyaku-zuki, uraken-uchi]
+videos:
+  - { youtube: IeKOGs_3qe8, duracao: "9:42", canal: "Jayme Sandall Karate Shotokan", idioma: pt, estilo: shotokan, titulo: { pt: "Ura mawashi-geri, o chute mais difícil do karatê?", en: "Ura mawashi-geri, karate’s hardest kick?" } }
+  - { youtube: HSeshCohbU8, duracao: "3:57", canal: "Jesse Enkamp", idioma: en, titulo: { pt: "Como fazer o chute em gancho", en: "How to do the hook kick" } }

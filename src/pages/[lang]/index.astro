@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langs, type Lang } from '../../i18n/ui';
+import Hero from '../../components/home/Hero.astro';
+import Concept from '../../components/home/Concept.astro';
+import PointLadder from '../../components/home/PointLadder.astro';
+import FlowExplorer from '../../components/explorer/FlowExplorer.astro';
+import FlowMap from '../../components/explorer/FlowMap.astro';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang}>
+  <Hero lang={lang} />
+  <Concept lang={lang} />
+  <PointLadder lang={lang} />
+  <FlowExplorer lang={lang} />
+  <FlowMap lang={lang} />
+</Base>

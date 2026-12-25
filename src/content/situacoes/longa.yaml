@@ -1,0 +1,6 @@
+nome: { pt: "Distância longa", en: "Long distance" }
+japones: { romaji: "Toma", kanji: 遠間 }
+categoria: distancia
+ordem: 1
+papeis: { neutro: { vantagem: 5 } }
+descricao: { pt: "Fora do alcance dos dois. Ninguém acerta sem dar mais de um passo: é hora de respirar, ajustar a guarda e escolher quando entrar.", en: "Out of reach for both. Nobody lands anything without taking more than one step: time to breathe, set your guard and choose when to enter." }

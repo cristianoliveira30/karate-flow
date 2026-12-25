@@ -1,0 +1,24 @@
+nome: "Yantsu"
+kanji: "安三"
+estilo: kyokushin
+significado: { pt: "Seguro de três maneiras", en: "Safe in three ways" }
+ordem: 8
+nivel: 2
+movimentos: 20
+apelidos: ["Yansu"]
+descricao: { pt: "Começa parado: seis tempos de mãos rápidas sem sair do lugar. Depois vai para a frente, para a direita e para a esquerda, e volta sempre à mesma sequência lenta em base de gato. Os socos vêm em três alturas: baixo, alto e meio.", en: "It starts on the spot: six counts of quick hands without moving. Then it goes forward, right and left, and always comes back to the same slow sequence in cat stance. The punches come at three heights: low, high and middle." }
+origem: { pt: "Os ideogramas falam em “seguro” e “três”; “manter a pureza” é outra tradução comum. A origem é desconhecida. No Shito-ryu existe um kata um pouco mais longo, o Ansan, e supõe-se que Oyama o aprendeu com Shogo Kuniba e o adaptou.", en: "The characters say “safe” and “three”; “to keep pure” is another common translation. The origin is unknown. Shito-ryu has a slightly longer kata, Ansan, and Oyama is thought to have learned it from Shogo Kuniba and adapted it." }
+observe:
+  - { pt: "Baixo, alto, meio: as três alturas têm que aparecer", en: "Low, high, middle: all three heights must show" }
+  - { pt: "A sequência lenta das mãos não se apressa", en: "The slow sequence of the hands is never rushed" }
+bunkai: { pt: "No primeiro movimento, as mãos abertas pegam a gola do adversário, puxam e soltam dois socos ao mesmo tempo.", en: "On the first move, the open hands take the opponent’s collar, pull and let go two punches at the same time." }
+tecnicas: [haito-uchi, morote-zuki, uraken-uchi, nukite, oi-zuki, gyaku-zuki, shuto-uchi, mae-geri]
+bases: [heiko-dachi, zenkutsu-dachi, neko-ashi-dachi, musubi-dachi]
+fontes:
+  - "https://jaapkooman.nl/karate/kata/yantsu.html"
+  - "https://kyokushin-shiga.org/list04/"
+  - "http://kyokushinkaraterussia.ru/wp-content/uploads/2022/02/timekeeping-and-rythmic-standards-of-ifk-kata_en.pdf"
+  - "https://swisskyokushinkai.org/data/files/ikotechnicalsyllabus2022.pdf"
+  - "https://uskyokushin.com/kyokushin-kata"
+videos:
+  - { youtube: "Pb0xsTDKrjo", duracao: "1:30", canal: "Kyokushin Cape Town", idioma: sem-fala, estilo: kyokushin, titulo: { pt: "Yantsu completo", en: "Yantsu, full kata" } }

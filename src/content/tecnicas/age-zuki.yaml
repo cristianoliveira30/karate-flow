@@ -1,0 +1,40 @@
+nome: Age-zuki
+kanji: 揚げ突き
+traducao: { pt: "Soco ascendente", en: "Rising punch" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Age-tsuki", "Jodan age-tsuki"]
+superficie: { pt: "Seiken: os nós do indicador e do médio", en: "Seiken: the knuckles of the index and middle fingers" }
+descricao: { pt: "Soco que sobe em curva da cintura até o queixo, com a palma para baixo. Vem de baixo do campo de visão dele e, no caminho, pode levantar o braço que está na frente.", en: "A punch that curves up from the waist to the chin, palm down. It comes from below their line of sight and can lift the arm in its way." }
+bases: [zenkutsu-dachi, kumite-dachi]
+transicoes:
+  - { id: age-zuki-curta, de: curta/neutro, para: null, alvo: jodan, estilos: [shotokan, goju-ryu] }
+  - { id: age-zuki-contra, de: ataque-neutralizado/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [fim-do-ataque] }
+  - id: age-zuki-levanta
+    de: curta/neutro
+    para: guarda-aberta/ataque
+    alvo: jodan
+    passos:
+      - texto: { pt: "Suba o punho pelo meio, por dentro dos braços dele", en: "Bring the fist up the middle, inside their arms" }
+      - texto: { pt: "Deixe o antebraço empurrar a guarda para cima", en: "Let the forearm push the guard upward" }
+        detalhe: { pt: "O punho para antes do queixo: aqui o objetivo é abrir a guarda", en: "The fist stops short of the chin: here the goal is to open the guard" }
+      - texto: { pt: "Ataque as costelas que ficaram à mostra", en: "Attack the ribs that are now showing" }
+        erro: { pt: "Subir junto com o soco e perder a base", en: "Rising with the punch and losing your stance" }
+passos:
+  - texto: { pt: "Comece com o punho baixo, perto do quadril", en: "Start with the fist low, near the hip" }
+  - texto: { pt: "Suba em curva pela frente do corpo, com a palma virando para baixo", en: "Swing it up in a curve in front of your body, the palm turning down" }
+    detalhe: { pt: "O ombro fica solto: o golpe balança como um pêndulo e só aperta no fim", en: "The shoulder stays loose: the strike swings like a pendulum and tightens only at the end" }
+  - texto: { pt: "Acerte o queixo com os dois primeiros nós, empurrando o quadril", en: "Hit the chin with the first two knuckles, driving the hip in" }
+    erro: { pt: "Bater com os dedos por dobrar o punho para cima", en: "Hitting with the fingers because the wrist bends up" }
+  - texto: { pt: "Recolha logo: com o braço alto, suas costelas ficam abertas", en: "Bring it back quickly: with the arm high, your ribs are open" }
+nos_estilos:
+  shotokan: { pt: "É a marca do kata Enpi, onde sai logo depois de um gedan-barai.", en: "It is the signature of the kata Enpi, where it comes right after a gedan-barai." }
+  kyokushin: { pt: "Existe no treino básico; no knockdown, acertar o rosto com a mão é falta, então só serve de finta.", en: "It is part of basic training; in knockdown, hitting the face with the hand is a foul, so it works only as a feint." }
+vitais: [queixo]
+tradicional: { pt: "Sobe por dentro dos braços de quem segura sua gola, até embaixo do queixo. Depois do soco a mão pode abrir, segurar e puxar, para o joelho entrar. O queixo empurrado para cima dobra o pescoço: com parceiro, pare antes.", en: "It rises inside the arms of someone holding your collar, up under the chin. After the punch the hand can open, grab and pull, and the knee follows. A chin driven upward bends the neck back: with a partner, stop short." }
+contras: [osae-uke, nagashi-uke, juji-uke]
+encadeia: [gyaku-zuki, hiza-geri, mae-geri]
+videos:
+  - { youtube: yyYvCxemsnQ, duracao: "0:13", canal: "Studio Marcial", idioma: sem-fala, titulo: { pt: "Age-zuki em velocidade normal e em câmera lenta", en: "Age-zuki at normal speed and in slow motion" } }
+  - { youtube: WSM91f_6aGY, duracao: "3:52", canal: "practicalkatabunkai", idioma: en, titulo: { pt: "Age-zuki na prática, com Iain Abernethy", en: "Practical age-zuki, with Iain Abernethy" } }

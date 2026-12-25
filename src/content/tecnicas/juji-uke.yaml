@@ -1,0 +1,49 @@
+nome: Juji-uke
+kanji: 十字受け
+traducao: { pt: "Defesa em cruz", en: "X block" }
+tipo: uke
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Kosa-uke (Goju-ryu)", "Defesa em X"]
+superficie: { pt: "O encontro dos dois antebraços cruzados, perto dos punhos", en: "The crossing point of both forearms, near the wrists" }
+descricao: { pt: "Os dois punhos se cruzam em X, embaixo contra um chute ou em cima contra um golpe à cabeça. Tem muita força, mas ocupa as duas mãos: precisa virar controle ou contra-ataque na hora.", en: "Both wrists cross in an X, low against a kick or high against a strike to the head. It is strong but uses both hands: it must turn into control or a counter at once." }
+bases: [zenkutsu-dachi, kosa-dachi, shiko-dachi]
+transicoes:
+  - { id: juji-uke-para-o-chute, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque, exige: [troca-de-apoio] }
+  - id: juji-uke-alto
+    de: ataque-em-linha/defesa
+    para: agarre/ataque
+    estilos: [shotokan, goju-ryu]
+    passos:
+      - texto: { pt: "Suba os braços cruzados, de mãos abertas, acima da testa", en: "Raise the crossed arms, hands open, above your forehead" }
+      - texto: { pt: "Receba o golpe no encontro dos braços, com os cotovelos dobrados", en: "Receive the strike where the arms cross, elbows bent" }
+        erro: { pt: "Braços esticados: o impacto vai direto para os ombros", en: "Straight arms: the impact goes straight into your shoulders" }
+      - texto: { pt: "Vire as palmas, segure o punho dele e traga para o seu lado", en: "Turn the palms, hold their wrist and bring it to your side" }
+  - { id: juji-uke-sob-pressao, de: pressao/defesa, para: curta/neutro }
+  - id: juji-uke-no-chao
+    de: caido/defesa
+    para: agarre/ataque
+    estilos: [shotokan, goju-ryu]
+    passos:
+      - texto: { pt: "Se você caiu e ele se abaixa para socar, encolha as pernas entre vocês dois", en: "If you are down and they bend to punch, tuck your legs between the two of you" }
+      - texto: { pt: "Cruze os antebraços acima do rosto e receba o soco no X", en: "Cross your forearms above your face and take the punch in the X" }
+      - texto: { pt: "Segure o braço com as duas mãos e puxe para o lado, para levantar", en: "Hold the arm with both hands and pull it aside so you can get up" }
+        detalhe: { pt: "É situação de defesa pessoal. Treine devagar, com um parceiro de confiança", en: "This is a self-defense situation. Drill it slowly, with a partner you trust" }
+passos:
+  - texto: { pt: "Recolha os dois punhos ao lado do corpo", en: "Draw both fists back to your side" }
+  - texto: { pt: "Lance os dois juntos, cruzando os punhos no caminho", en: "Send both out together, crossing the wrists on the way" }
+    detalhe: { pt: "Embaixo, mãos fechadas; em cima, mãos abertas, prontas para segurar", en: "Low, fists closed; high, hands open and ready to hold" }
+  - texto: { pt: "Firme a base e mantenha o tronco reto no contato", en: "Settle your stance and keep the torso upright on contact" }
+    erro: { pt: "Curvar-se para alcançar o chute: o rosto fica sem nenhuma defesa", en: "Bending over to reach the kick: your face is left with no protection" }
+  - texto: { pt: "Saia do X no mesmo instante, com uma mão controlando e a outra atacando", en: "Leave the X in the same instant, one hand controlling and the other striking" }
+    erro: { pt: "Treinar contra chutes fortes: dedos e punhos se machucam com facilidade", en: "Drilling it against hard kicks: fingers and wrists get hurt easily" }
+nos_estilos:
+  shotokan: { pt: "Baixo no Heian Yondan; baixo e logo alto, de mãos abertas, no Heian Godan.", en: "Low in Heian Yondan; low and then high with open hands in Heian Godan." }
+  goju-ryu: { pt: "O nome mais comum é kosa-uke, defesa cruzada. No Sanseru ela cai junto com o corpo em um shiko-dachi bem baixo.", en: "The usual name is kosa-uke, crossing block. In Sanseru it drops together with the body into a very low shiko-dachi." }
+  kyokushin: { pt: "Entra na faixa amarela no programa da IKO e está no Pinan Sono Go. Atenção: em dojos de Kyokushin, kosa-uke já foi o nome de outra coisa, uchi-uke e gedan-barai ao mesmo tempo.", en: "It enters at yellow belt in the IKO syllabus and is in Pinan Sono Go. Careful: in Kyokushin dojos kosa-uke used to mean something else, uchi-uke and gedan-barai at the same time." }
+tradicional: { pt: "No alto, as mãos abertas não ficam paradas em X: pegam o pulso, baixam o braço e ele fica exposto ao golpe ou à chave. Contra arma, a primeira escolha é ir embora. Em chave de cotovelo ou pulso, aplique devagar e solte ao primeiro sinal.", en: "Up high, the open hands do not stay in an X: they take the wrist and bring the arm down, leaving them exposed to a strike or a lock. Against a weapon, the first choice is to leave. With elbow or wrist locks, apply slowly and release at the first signal." }
+contras: [mawashi-geri, uraken-uchi]
+encadeia: [uraken-uchi, gyaku-zuki, mae-geri]
+videos:
+  - { youtube: "WqtnGrngkqs", duracao: "27:10", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Heian Yondan, o kata do juji-uke baixo", en: "Heian Yondan, the kata with the low juji-uke" } }
+  - { youtube: "p1eBkYovA0w", duracao: "4:08", canal: "Fiore Tartaglia", idioma: en, estilo: shotokan, titulo: { pt: "Como fazer o juji-uke", en: "How to do juji-uke" } }

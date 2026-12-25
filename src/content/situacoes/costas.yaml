@@ -1,0 +1,5 @@
+nome: { pt: "Costas expostas", en: "Back exposed" }
+categoria: abertura
+ordem: 4
+papeis: { ataque: { vantagem: 9 }, defesa: { vantagem: 1 } }
+descricao: { pt: "Um dos dois girou demais ou perdeu o outro de vista. De costas, quase não há defesa: vire de frente ou saia. No treino, quem está atrás controla o golpe por inteiro.", en: "One of the two over-rotated or lost sight of the other. With your back turned there is almost no defense: turn to face them or get out. In training, the one behind keeps the strike under full control." }

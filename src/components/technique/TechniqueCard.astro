@@ -1,0 +1,78 @@
+---
+// Card for one technique: kind, kanji, name, translation, where it goes, level and styles.
+// The whole card is clickable (stretched link) but only the name is the link text.
+import Landing from '../content/Landing.astro';
+import TipoIcon from '../content/TipoIcon.astro';
+import NivelTag from '../content/NivelTag.astro';
+import EstiloTag from '../content/EstiloTag.astro';
+import { inOrder } from './helpers';
+import { label, pontoLabel, tipoLabel } from '../../i18n/terms';
+import { pg } from '../../i18n/pages';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { loadGraph, parseState, transitionsOf, type Technique } from '../../lib/graph';
+
+interface Props { technique: Technique; lang: Lang; headingLevel?: 'h3' | 'h4' }
+const { technique: t, lang, headingLevel: H = 'h3' } = Astro.props;
+const g = await loadGraph();
+const p = pg(lang);
+const d = t.data;
+const name = (state: string) => tx(g.situacao.get(parseState(state).situacao)!.data.nome, lang);
+const paths = transitionsOf(t);
+const routes = new Set(paths.map((tr) => `${tr.de}>${tr.para}`)).size;
+// a path that lands says the most about the technique
+const main = paths.find((tr) => tr.para === null) ?? paths[0];
+const best = Math.max(...paths.filter((tr) => tr.estilos.some((e) => e !== 'kyokushin')).map((tr) => tr.pontos), 0) as 0 | 1 | 2 | 3;
+---
+
+<article class="tcard">
+  <div class="tcard-top">
+    <span class="tcard-tipo"><TipoIcon tipo={d.tipo} size={22} /> {label(tipoLabel, d.tipo, lang)}</span>
+    <NivelTag nivel={d.nivel} lang={lang} barsOnly />
+  </div>
+  <H class="tcard-name"><a href={href.technique(lang, t.id)}>{d.nome}</a></H>
+  <p class="tcard-alt">{tx(d.traducao, lang)} <span class="kanji" lang="ja">{d.kanji}</span></p>
+  <p class="tcard-route">
+    <span>{name(main.de)}</span>
+    <svg viewBox="0 0 20 10" aria-hidden="true"><path d="M1 5h17M14 1.5 18 5l-4 3.5" /></svg>
+    {main.para ? <span>{name(main.para)}</span> : <span class="end"><Landing pontos={best} lang={lang} /></span>}
+    {routes > 1 && <span class="tcard-more">{p(routes === 2 ? 'tec.more1' : 'tec.more', { n: routes - 1 })}</span>}
+  </p>
+  <div class="tcard-meta">
+    <span class="tcard-styles">{inOrder(d.estilos).map((e) => <EstiloTag estilo={e} markOnly />)}</span>
+    {main.para === null && <span class="tcard-best" data-so="competitivo">{best ? pontoLabel[best] : p('pts.no')}</span>}
+  </div>
+</article>
+
+<style>
+  .tcard {
+    position: relative; height: 100%;
+    display: flex; flex-direction: column; gap: var(--space-2);
+    padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.25s, transform 0.35s var(--ease-out);
+  }
+  .tcard:hover { border-color: var(--text); transform: translateY(-3px); }
+  .tcard:focus-within { border-color: var(--text); }
+  .tcard-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-2); }
+  .tcard-tipo {
+    display: inline-flex; align-items: center; gap: 0.5em; color: var(--muted);
+    font-size: var(--step--1); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .tcard-tipo :global(svg) { flex: none; color: var(--text); }
+  .tcard-name { font-size: var(--step-2); }
+  .tcard-name a { text-decoration: none; }
+  .tcard-name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .tcard-name a:focus-visible { outline: none; }
+  .tcard-name a:focus-visible::after { outline: 2px solid var(--text); outline-offset: 3px; }
+  .tcard-alt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7em; color: var(--muted); font-size: var(--step--1); }
+  .tcard-route {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em 0.5em;
+    margin-top: auto; padding-top: var(--space-3); font-size: var(--step--1); font-weight: 600;
+  }
+  .tcard-route svg { width: 1.2em; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .tcard-route .end { color: var(--accent-text); }
+  .tcard-more { color: var(--muted); font-weight: 500; }
+  .tcard-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .tcard-styles { display: flex; gap: 0.3rem; }
+  .tcard-best { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+</style>

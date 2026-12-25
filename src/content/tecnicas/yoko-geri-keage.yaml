@@ -1,0 +1,33 @@
+nome: Yoko-geri keage
+kanji: 横蹴り蹴上げ
+traducao: { pt: "Chute lateral ascendente", en: "Side snap kick" }
+tipo: keri
+estilos: [shotokan, kyokushin]
+nivel: 2
+apelidos: [Yoko keage, Keage]
+superficie: { pt: "Sokuto: a borda de fora do pé", en: "Sokuto: the outer edge of the foot" }
+descricao: { pt: "Chute para o lado que sobe em arco e volta estalando, como um pêndulo. Bate de baixo para cima, embaixo do braço ou do queixo.", en: "A kick to the side that rises in an arc and snaps back, like a pendulum. It hits upward, under the arm or the chin." }
+bases: [kiba-dachi, heisoku-dachi, kokutsu-dachi]
+transicoes:
+  - { id: yoko-geri-keage-axila, de: ataque-em-linha/defesa, para: ataque-neutralizado/ataque, alvo: chudan, exige: [deai] }
+  - { id: yoko-geri-keage-de-lado, de: lateral/defesa, para: media/neutro, alvo: chudan }
+  - { id: yoko-geri-keage-angulo, de: lateral/ataque, para: guarda-aberta/ataque, alvo: chudan }
+  - { id: yoko-geri-keage-direto, de: media/neutro, para: null, alvo: chudan, estilos: [shotokan], exige: [pe-da-frente-livre] }
+passos:
+  - texto: { pt: "De lado para ele, olhe para o alvo e suba o pé até o joelho de apoio", en: "Side on to them, look at the target and lift the foot to the supporting knee" }
+    detalhe: { pt: "O joelho que sobe aponta para a diagonal, entre a frente e o lado", en: "The rising knee points to the diagonal, between front and side" }
+  - texto: { pt: "Solte a perna para o lado e para cima em arco, com a borda de fora do pé", en: "Swing the leg out to the side and up in an arc, with the outer edge of the foot" }
+    erro: { pt: "Empurrar a perna reta: isso é kekomi, outro chute", en: "Thrusting the leg straight out: that is kekomi, a different kick" }
+  - texto: { pt: "Deixe o quadril subir junto com o chute e mantenha o tronco quase em pé", en: "Let the hip rise with the kick and keep the torso nearly upright" }
+    erro: { pt: "Deitar o corpo para o outro lado para ganhar altura", en: "Leaning the body away to gain height" }
+  - texto: { pt: "Puxe o pé de volta pelo mesmo caminho antes de pisar", en: "Snap the foot back along the same path before stepping down" }
+nos_estilos:
+  shotokan: { pt: "O joelho dobra e estala. Aparece junto com o uraken em Heian Nidan, Heian Yondan e Kanku Dai.", en: "The knee bends and snaps. It comes together with uraken in Heian Nidan, Heian Yondan and Kanku Dai." }
+  kyokushin: { pt: "No kihon, chama-se yoko keage: a perna sobe esticada para o lado, sem estalo do joelho, e também serve de treino de quadril.", en: "In kihon it is called yoko keage: the leg swings up straight to the side, with no knee snap, and doubles as hip training." }
+vitais: [virilha, queixo]
+tradicional: { pt: "Sobe por baixo do braço que ataca, na virilha ou no queixo. Para se defender, prefira o baixo: a virilha, com o pé voltando logo ao chão. Com parceiro, chute ao lado do alvo ou pare antes.", en: "It rises under the attacking arm, into the groin or the chin. To defend yourself, prefer the low one: the groin, with the foot straight back on the floor. With a partner, kick beside the target or stop short." }
+contras: [gedan-barai, tai-sabaki, osae-uke]
+encadeia: [uraken-uchi, hiji-ate, yoko-geri-kekomi, gyaku-zuki]
+videos:
+  - { youtube: jFLtVrTGOQA, duracao: "7:11", canal: "Roberta Quadros - Karate", idioma: pt, estilo: shotokan, titulo: { pt: "Melhore o yoko-geri keage do seu kata", en: "Improve the yoko-geri keage in your kata" } }
+  - { youtube: 3kH5n_x1sJA, duracao: "8:42", canal: "Seamus O'Dowd", idioma: en, estilo: shotokan, titulo: { pt: "Yoko-geri keage explicado", en: "Yoko-geri keage explained" } }

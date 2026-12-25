@@ -1,0 +1,28 @@
+nome: "Seipai"
+kanji: "十八手"
+estilo: goju-ryu
+significado: { pt: "Dezoito (mãos)", en: "Eighteen (hands)" }
+ordem: 8
+nivel: 3
+apelidos: ["Sepai"]
+descricao: { pt: "Kata de círculos. As duas mãos quase nunca fazem a mesma coisa: uma controla enquanto a outra bate, solta ou torce. Tem giros longos, uma rasteira que termina pisando forte e socos baixos com o corpo caindo junto.", en: "A kata of circles. The two hands almost never do the same thing: one controls while the other strikes, frees or twists. It has long turns, a foot sweep that ends in a hard stamp and low punches with the body dropping behind them." }
+origem: { pt: "A linha da IOGKF diz que Kanryo Higaonna o trouxe da China. Outras escolas lembram que ele não existe no Toon-ryu, da mesma raiz, e dão a origem como desconhecida.", en: "The IOGKF line says Kanryo Higaonna brought it from China. Other schools note that Toon-ryu, from the same root, does not have it and call its origin unknown." }
+observe:
+  - { pt: "Uma mão controla, a outra bate: elas chegam juntas", en: "One hand controls, the other strikes: they arrive together" }
+  - { pt: "Nos giros, o pé desliza no chão e a altura não muda", en: "On the turns, the foot slides on the floor and the height does not change" }
+  - { pt: "Há torções e golpes baixos: com parceiro, vá devagar e sem força", en: "There are joint twists and low strikes: with a partner, go slowly and without force" }
+bunkai: { pt: "Kata de briga de perto: soltar a mão presa, torcer a junta e projetar. Em vários trechos as duas mãos trabalham juntas para abrir a pegada do adversário. No fim, você segura o soco dele com as duas mãos, recua e puxa para derrubar. Em dupla, torção devagar e queda só com professor.", en: "A close-range kata: free the held hand, twist the joint and throw. In several passages both hands work together to open the opponent’s grip. Near the end, you catch their punch with both hands, step back and pull them down. With a partner, twist slowly and throw only with a teacher." }
+equivalentes: [seipai-kyokushin]
+tecnicas: [shuto-uchi, mae-geri, hiji-ate, uraken-uchi, gedan-barai, uchi-uke, kake-uke, ashi-barai, fumikomi, ura-zuki, tettsui-uchi]
+bases: [shiko-dachi, zenkutsu-dachi, neko-ashi-dachi, sanchin-dachi, kosa-dachi, musubi-dachi]
+fontes:
+  - "https://www.kenkon.org/download/The_katas_of_Goju_Ryu_def1.pdf"
+  - "https://jundokannz.squarespace.com/blogs-1/2020/6/17/suzuki-senseis-kata-explanations"
+  - "https://www.jkf.ne.jp/karate-word/kw-sepai"
+  - "https://www.goju.co.za/site/kata/sepai.php"
+  - "https://seikikan-karatedo.com/about-karate/kata/"
+  - "https://goshinkai.c.ooco.jp/about_gojuryu.html"
+  - "https://www.odks.jp/karate/model.html"
+videos:
+  - { youtube: "fo_347OzcGE", duracao: "1:28", canal: "Okinawa Karate Masters", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Seipai, Goju-ryu de Okinawa", en: "Seipai, Okinawan Goju-ryu" } }
+  - { youtube: "LCiypTx54Sg", duracao: "1:27", canal: "IOGKF Newcastle", idioma: sem-fala, estilo: goju-ryu, titulo: { pt: "Seipai completo, linha IOGKF", en: "Seipai, full kata, IOGKF line" } }

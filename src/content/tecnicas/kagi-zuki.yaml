@@ -1,0 +1,35 @@
+nome: Kagi-zuki
+kanji: 鉤突き
+traducao: { pt: "Soco em gancho", en: "Hook punch" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 2
+apelidos: ["Kagi-tsuki", "Gancho"]
+superficie: { pt: "Seiken: os nós do indicador e do médio", en: "Seiken: the knuckles of the index and middle fingers" }
+descricao: { pt: "Soco com o braço dobrado, que passa na frente do seu próprio corpo como um gancho (kagi). Pega as costelas de quem está ao lado ou colado em você.", en: "A bent-arm punch that crosses in front of your own body like a hook (kagi). It catches the ribs of someone beside you or right up against you." }
+bases: [kiba-dachi, kumite-dachi]
+transicoes:
+  - { id: kagi-zuki-angulo, de: lateral/ataque, para: null, alvo: chudan }
+  - { id: kagi-zuki-puxando, de: agarre/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu], exige: [hikite] }
+  - { id: kagi-zuki-abre, de: curta/neutro, para: guarda-aberta/ataque, alvo: chudan }
+  - { id: kagi-zuki-costela, de: curta/neutro, para: null, alvo: chudan, estilos: [kyokushin], exige: [quadril-girado] }
+  - { id: kagi-zuki-costas, de: costas/ataque, para: null, alvo: chudan, estilos: [shotokan, goju-ryu] }
+passos:
+  - texto: { pt: "Fique perto, com o punho junto ao corpo", en: "Stay close, with the fist near your body" }
+  - texto: { pt: "Leve o punho para a frente e feche o caminho, com o cotovelo em ângulo reto", en: "Move the fist forward and close the path, the elbow at a right angle" }
+    erro: { pt: "Abrir o braço para trás antes de bater: ele vê o golpe e sai", en: "Winding the arm back before hitting: they see it and leave" }
+  - texto: { pt: "Termine com o antebraço paralelo ao peito, a um palmo dele", en: "Finish with the forearm parallel to your chest, a hand’s width away" }
+    detalhe: { pt: "Punho e cotovelo na mesma altura; ombro baixo", en: "Fist and elbow at the same height; shoulder low" }
+    erro: { pt: "Deixar o punho passar do corpo: perde o apoio e abre as suas costelas", en: "Letting the fist go past your body: you lose support and expose your ribs" }
+  - texto: { pt: "Contraia as costas e a barriga no impacto e volte para a guarda", en: "Tighten back and stomach on impact, then return to guard" }
+nos_estilos:
+  shotokan: { pt: "É a marca do Tekki Shodan: em kiba-dachi, para o lado, com o quadril quase parado.", en: "It is the signature of Tekki Shodan: in kiba-dachi, to the side, with the hips almost still." }
+  kyokushin: { pt: "No kumite ganha giro de quadril e vira um gancho nas costelas, por fora do cotovelo dele.", en: "In kumite it gains hip rotation and becomes a hook to the ribs, around their elbow." }
+vitais: [costelas-flutuantes, plexo-solar]
+tradicional: { pt: "Uma mão puxa o braço ou a roupa dele para a frente do seu corpo, a outra fecha o gancho no tronco. A mão que vai ao quadril no Tekki Shodan pode ser lida como essa puxada.", en: "One hand pulls their arm or clothes across your body, the other closes the hook into the trunk. The hand that goes to the hip in Tekki Shodan can be read as that pull." }
+contras: [soto-uke, gedan-barai, hiji-ate]
+encadeia: [uraken-uchi, shita-zuki, gedan-mawashi-geri, hiji-ate]
+videos:
+  - { youtube: oeg1h2WgggA, duracao: "1:36", canal: "Tribo do Guará Karatê", idioma: pt, titulo: { pt: "Seiken kagi-zuki", en: "Seiken kagi-zuki" } }
+  - { youtube: DPX1lP_HZU0, duracao: "1:04", canal: "Tom Leeman", idioma: en, estilo: shotokan, titulo: { pt: "Kagi-zuki explicado pelo mestre Osaka, da JKA", en: "Kagi-zuki explained by Master Osaka of the JKA" } }
+  - { youtube: dyCvyctHcys, duracao: "2:43", canal: "Karate Culture", idioma: en, titulo: { pt: "Aplicações do kagi-zuki dos katas Tekki", en: "Applications of the kagi-zuki from the Tekki kata" } }

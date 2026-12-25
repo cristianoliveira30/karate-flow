@@ -1,0 +1,41 @@
+nome: Koken-uchi
+kanji: 弧拳打ち
+traducao: { pt: "Golpe com o pulso dobrado", en: "Bent-wrist strike" }
+tipo: uchi
+estilos: [goju-ryu, kyokushin]
+nivel: 3
+apelidos: ["Koken", "Ko-uchi", "Ko-uke (como defesa)"]
+superficie: { pt: "Koken: o alto do pulso, com a mão dobrada para baixo e os dedos juntos", en: "Koken: the top of the wrist, with the hand bent down and the fingertips together" }
+wkf: false
+descricao: { pt: "A mão pende e o alto do pulso bate de baixo para cima ou para o lado. O mesmo movimento serve de defesa (ko-uke) e de golpe no queixo ou nas costelas. Na WKF, mão aberta no rosto é proibida.", en: "The hand hangs and the top of the wrist strikes upward or sideways. The same movement works as a block (ko-uke) and as a strike to the chin or ribs. In WKF, open hands to the face are forbidden." }
+bases: [sanchin-dachi, neko-ashi-dachi]
+transicoes:
+  - id: koken-uchi-desvia
+    de: ataque-em-linha/defesa
+    para: guarda-aberta/ataque
+    passos:
+      - texto: { pt: "Quando o soco vier, suba a mão relaxada por dentro, com o pulso na frente", en: "As the punch comes, raise the relaxed hand up the inside, wrist first" }
+      - texto: { pt: "Toque o antebraço dele por baixo com o alto do pulso e desvie", en: "Meet their forearm from below with the top of the wrist and deflect it" }
+        erro: { pt: "Bater de frente contra a força dele em vez de acompanhar", en: "Clashing head-on with their force instead of riding it" }
+      - texto: { pt: "Bata no lado que abriu, com a mesma mão ou com a outra", en: "Strike the side that opened, with the same hand or the other" }
+        detalhe: { pt: "No Tensho, a mesma mão sobe como koken e desce como teisho", en: "In Tensho, the same hand rises as koken and drops as teisho" }
+  - { id: koken-uchi-kakie, de: kakie/neutro, para: guarda-aberta/ataque, estilos: [goju-ryu], exige: [antebraco-colado] }
+  - { id: koken-uchi-queixo, de: curta/neutro, para: null, alvo: jodan, estilos: [goju-ryu] }
+  - { id: koken-uchi-corpo, de: curta/neutro, para: null, alvo: chudan, estilos: [kyokushin] }
+passos:
+  - texto: { pt: "Junte as pontas dos dedos no polegar e deixe a mão cair", en: "Bring the fingertips to the thumb and let the hand hang" }
+  - texto: { pt: "Suba o braço pelo cotovelo, com o ombro solto", en: "Raise the arm from the elbow, with a loose shoulder" }
+    erro: { pt: "Levantar o ombro: o golpe fica lento e pesado", en: "Lifting the shoulder: the strike gets slow and heavy" }
+  - texto: { pt: "Dobre o pulso todo no último instante e bata com o alto dele", en: "Bend the wrist fully at the last instant and hit with the top of it" }
+    detalhe: { pt: "Com o pulso bem dobrado, a articulação fica firme; meio dobrado, ele torce", en: "Fully bent, the wrist is firm; half bent, it twists" }
+  - texto: { pt: "Abra a mão e desça com a palma (teisho) ou volte para a guarda", en: "Open the hand and drop with the palm (teisho), or return to guard" }
+nos_estilos:
+  goju-ryu: { pt: "Vem do kata Tensho, onde sobe devagar, com a respiração, alternando com a palma.", en: "It comes from the kata Tensho, where it rises slowly, with the breath, alternating with the palm." }
+  kyokushin: { pt: "Além do Tensho, é treinado no kihon como golpe; na luta, só pode ir ao corpo.", en: "Besides Tensho, it is drilled in kihon as a strike; in fighting it may go only to the body." }
+vitais: [queixo, costelas-flutuantes]
+tradicional: { pt: "Nasce do contato: o pulso levanta o braço dele e, sem voltar, bate embaixo do queixo ou nas costelas. A defesa e o golpe são um movimento só. O pulso é frágil: comece leve, no saco ou na palma de um parceiro.", en: "It is born from contact: the wrist lifts their arm and, without coming back, strikes under the chin or into the ribs. The block and the strike are one movement. Wrists are fragile: start lightly, on a bag or a partner’s palm." }
+contras: [osae-uke, nagashi-uke, uchi-uke]
+encadeia: [teisho-uchi, shita-zuki, hiji-ate, hiza-geri]
+videos:
+  - { youtube: TvWJ-PR-sPU, duracao: "20:48", canal: "Cameron Quinn Budo Training", idioma: en, estilo: kyokushin, titulo: { pt: "O koken, com Cameron Quinn", en: "The koken, with Cameron Quinn" } }
+  - { youtube: tO-FUp6X8fM, duracao: "2:34", canal: "SportsandMartialArts. com", idioma: en, titulo: { pt: "Como aplicar o koken-uchi", en: "How to apply koken-uchi" } }

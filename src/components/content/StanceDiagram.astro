@@ -1,0 +1,34 @@
+---
+// A stance from above: two footprints drawn from the data in bases.yaml, front = up. The darker the foot, the more weight on it.
+// Decorative unless `label` is given: the name and description next to it carry the meaning.
+import type { Stance } from '../../lib/graph';
+import { BALL, SOLE } from './footprint';
+
+interface Props { base: Stance; /** front foot; the data is drawn with the left one in front */ lado?: 'esq' | 'dir'; label?: string; class?: string }
+const { base, lado = 'esq', label, class: cls } = Astro.props;
+const { pes, peso } = base.data;
+const U = 40; // px per shoulder width
+const m = lado === 'dir' ? -1 : 1;
+const feet = [
+  { ...pes.esq, w: peso, left: m === 1 },
+  { ...pes.dir, w: 100 - peso, left: m !== 1 },
+].map((f) => ({ ...f, px: f.x * m * U, py: -f.y * U, ang: f.ang * m }));
+const midY = (feet[0].py + feet[1].py) / 2;
+---
+
+<svg class:list={['stance', cls]} viewBox="-60 -60 120 120" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <path class="stance-grid" d="M-60 0H60M0-60V60" />
+  {feet.map((f) => (
+    <g transform={`translate(${f.px} ${f.py - midY}) rotate(${f.ang}) scale(${f.left ? 1 : -1} 1)`}>
+      {f.ponta && <path class="stance-air" d={SOLE} />}
+      <path class="stance-foot" d={f.ponta ? BALL : SOLE} style={`--w:${f.w}`} />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .stance { width: 100%; height: auto; overflow: visible; }
+  .stance-grid { stroke: var(--line); stroke-width: 0.6; stroke-dasharray: 2 3; fill: none; }
+  .stance-foot { stroke: var(--text); stroke-width: 1.2; fill: color-mix(in srgb, var(--text) calc(var(--w) * 1%), transparent); }
+  .stance-air { stroke: var(--muted); stroke-width: 0.9; stroke-dasharray: 2 2; fill: none; }
+</style>

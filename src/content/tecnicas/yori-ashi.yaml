@@ -1,0 +1,40 @@
+nome: Yori-ashi
+kanji: 寄り足
+traducao: { pt: "Passo deslizado", en: "Sliding step" }
+tipo: sabaki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Okuri-ashi"]
+descricao: { pt: "Os dois pés deslizam na mesma direção sem se cruzar, e a base termina do mesmo tamanho. É o ajuste rápido de distância: entra, sai e mantém a guarda pronta o tempo todo.", en: "Both feet slide the same way without crossing, and the stance ends the same size. It is the quick distance adjustment: in, out, and always with the guard ready." }
+bases: [kumite-dachi, zenkutsu-dachi, kiba-dachi]
+transicoes:
+  - { id: yori-ashi-aproxima, de: longa/neutro, para: media/neutro }
+  - { id: yori-ashi-persegue, de: media/neutro, para: pressao/ataque, exige: [ele-recua] }
+  - id: yori-ashi-faz-errar
+    de: ataque-em-linha/defesa
+    para: ataque-neutralizado/ataque
+    exige: [fim-do-ataque]
+    passos:
+      - texto: { pt: "Quando ele entrar, empurre com o pé da frente e deslize para trás", en: "When they come in, push off the front foot and slide back" }
+      - texto: { pt: "Recue só o bastante para o golpe parar a um palmo de você", en: "Retreat just enough for the strike to stop a hand’s width short" }
+        erro: { pt: "Fugir para muito longe: você se salva, mas perde o contra-ataque", en: "Running too far: you are safe but lose the counter" }
+      - texto: { pt: "Volte na hora, enquanto o braço dele está esticado", en: "Come back at once, while their arm is extended" }
+  - { id: yori-ashi-sai-depois-de-errar, de: ataque-neutralizado/defesa, para: longa/neutro }
+  - { id: yori-ashi-diagonal, de: pressao/defesa, para: media/neutro, exige: [fim-do-ataque] }
+passos:
+  - texto: { pt: "Joelhos soltos e peso no meio, com o calcanhar de trás leve", en: "Loose knees, weight centered, back heel light" }
+  - texto: { pt: "Empurre o chão com a perna oposta à direção: a de trás para avançar, a da frente para recuar", en: "Push the floor with the leg opposite to the direction: the back one to advance, the front one to retreat" }
+  - texto: { pt: "Deslize o pé que está do lado da direção e traga o outro logo atrás", en: "Slide the foot nearest the direction and bring the other right after" }
+    detalhe: { pt: "O quadril anda em linha reta, sem subir nem descer", en: "The hips travel in a straight line, without bobbing" }
+    erro: { pt: "Deixar a base encolher ou esticar: no próximo passo falta força", en: "Letting the stance shrink or stretch: the next step has no power" }
+nos_estilos:
+  shotokan: { pt: "Os dois pés deslizam quase juntos, puxados pelo quadril. No kumite, leva o kizami-zuki e o gyaku-zuki até o alvo.", en: "Both feet slide almost together, pulled by the hips. In kumite it carries kizami-zuki and gyaku-zuki to the target." }
+  goju-ryu: { pt: "Suri-ashi, o pé que raspa o chão, é a base do deslocamento. Os passos são curtos e o pé costuma desenhar uma curva.", en: "Suri-ashi, the foot that brushes the floor, is the root of the footwork. Steps are short and the foot often draws a curve." }
+  kyokushin: { pt: "O programa da IKO usa o nome okuri-ashi no trabalho de pernas da luta. Serve para ajustar a distância sem perder o apoio para o chute baixo.", en: "The IKO syllabus uses the name okuri-ashi for fighting footwork. It adjusts distance without losing the support for a low kick." }
+tradicional: { pt: "Aqui ninguém marca e sai. O deslize leva o golpe e deixa você perto, com a base inteira, para o próximo. Pés rente ao chão, sem pular: a rua tem buraco, degrau e meio-fio.", en: "Here nobody scores and leaves. The slide carries the strike and leaves you close, with your whole stance, for the next one. Feet near the ground, no hopping: streets have holes, steps and curbs." }
+contras: [ashi-barai, gedan-mawashi-geri]
+encadeia: [kizami-zuki, gyaku-zuki, mawashi-geri]
+videos:
+  - { youtube: "9QE0EHgazFw", duracao: "5:35", canal: "Celina karate", idioma: pt, titulo: { pt: "Aula de yori-ashi", en: "Yori-ashi lesson" } }
+  - { youtube: "-YidRyf007g", duracao: "6:29", canal: "Professor Natal", idioma: pt, titulo: { pt: "A técnica do yori-ashi", en: "The yori-ashi technique" } }
+  - { youtube: "hp8skxtyhRw", duracao: "10:04", canal: "Karate for Beginners", idioma: en, estilo: shotokan, titulo: { pt: "Tsugi-ashi e yori-ashi para iniciantes", en: "Tsugi-ashi and yori-ashi for beginners" } }

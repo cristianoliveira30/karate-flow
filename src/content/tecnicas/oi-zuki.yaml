@@ -1,0 +1,35 @@
+nome: Oi-zuki
+kanji: 追い突き
+traducao: { pt: "Soco com passo", en: "Lunge punch" }
+tipo: tsuki
+estilos: [shotokan, goju-ryu, kyokushin]
+nivel: 1
+apelidos: ["Oi-tsuki", "Soco avançando"]
+superficie: { pt: "Seiken: os nós do indicador e do médio", en: "Seiken: the knuckles of the index and middle fingers" }
+descricao: { pt: "Você dá um passo inteiro e soca com a mão do mesmo lado do pé que avançou. Percorre muita distância e leva o peso do corpo junto, mas dá tempo de o adversário ver, por isso pede uma boa hora de entrar.", en: "You take a full step and punch with the hand on the same side as the foot that moved. It covers a lot of distance and carries your whole weight, but the opponent has time to see it, so it needs the right moment." }
+bases: [zenkutsu-dachi, sanchin-dachi, moto-dachi]
+transicoes:
+  - { id: oi-zuki-entrada, de: media/neutro, para: null, alvo: chudan, exige: [apos-finta] }
+  - { id: oi-zuki-linha, de: longa/neutro, para: ataque-em-linha/ataque, alvo: chudan }
+  - { id: oi-zuki-perseguicao, de: pressao/ataque, para: null, alvo: jodan, estilos: [shotokan, goju-ryu], exige: [ele-recua] }
+  - { id: oi-zuki-avanco, de: media/neutro, para: pressao/ataque, alvo: chudan, exige: [ele-recua] }
+  - { id: oi-zuki-segundo-passo, de: ataque-em-linha/ataque, para: pressao/ataque, alvo: chudan }
+passos:
+  - texto: { pt: "Com o peso na perna da frente, traga o pé de trás para perto do outro", en: "With your weight on the front leg, bring the back foot in close to the other" }
+    erro: { pt: "Subir o corpo no meio do passo: avisa o adversário e quebra o embalo", en: "Rising in the middle of the step: it warns the opponent and breaks your drive" }
+  - texto: { pt: "Passe direto, na mesma altura, com o punho ainda ao lado do corpo", en: "Pass straight through at the same height, fist still at your side" }
+    detalhe: { pt: "A perna que ficou empurra o chão: é ela que dá a velocidade", en: "The leg left behind pushes the floor: that is where the speed comes from" }
+  - texto: { pt: "Pouse o pé e solte o soco juntos, puxando a outra mão", en: "Land the foot and release the punch together, pulling the other hand back" }
+    erro: { pt: "Pisar primeiro e socar depois: o peso do corpo não chega ao punho", en: "Stepping first and punching later: your body weight never reaches the fist" }
+  - texto: { pt: "Pare equilibrado, com o joelho da frente sobre o pé, pronto para o próximo golpe", en: "Finish balanced, front knee over the foot, ready for the next technique" }
+nos_estilos:
+  shotokan: { pt: "Passo longo em zenkutsu-dachi. É o soco que mais aparece no Heian Shodan, o primeiro dos Heian.", en: "A long step in zenkutsu-dachi. It is the main punch of Heian Shodan, the first of the Heian." }
+  goju-ryu: { pt: "Passo mais curto, muitas vezes em sanchin-dachi, com o pé desenhando uma meia-lua no chão.", en: "A shorter step, often in sanchin-dachi, with the foot drawing a half-moon on the floor." }
+  kyokushin: { pt: "Na luta, vai ao peito e serve para encurtar a distância e abrir uma sequência.", en: "In fighting it goes to the chest, closing the distance to open a combination." }
+vitais: [queixo, plexo-solar]
+tradicional: { pt: "Um passo só, com o corpo inteiro atrás do punho. Treine como se fosse o único golpe, e chegue pronto para outro, porque ele pode aguentar e responder. A mão que volta tira o braço dele do caminho.", en: "One single step, the whole body behind the fist. Train it as if it were your only strike, and arrive ready for another, because they may take it and answer. The returning hand clears their arm out of the way." }
+contras: [soto-uke, age-uke, gedan-barai, tai-sabaki, mae-geri]
+encadeia: [gyaku-zuki, mae-geri, ashi-barai]
+videos:
+  - { youtube: RLo5jXToeww, duracao: "12:16", canal: "Professor Natal", idioma: pt, titulo: { pt: "Oi-zuki: o soco em movimento", en: "Oi-zuki: the moving punch" } }
+  - { youtube: OdwFBQ-kQog, duracao: "6:07", canal: "John Gardiner", idioma: en, estilo: shotokan, titulo: { pt: "Aula de oi-zuki no Shotokan", en: "A lesson on oi-zuki in Shotokan" } }
