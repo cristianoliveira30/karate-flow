@@ -122,3 +122,9 @@ In the pages, `data-so="competitivo"` or `data-so="tradicional"` marks what exis
 - **Cloudflare Workers** (`wrangler.jsonc`): build command `pnpm test && pnpm check && pnpm build`, deploy command `npx wrangler deploy`. The worker only answers `/`, choosing the language.
 
 The public address used by canonical links, the sitemap and link previews is in `astro.config.mjs`. For a copy on another domain, set `SITE_URL` in the build.
+
+## Licença / License
+
+[MIT](LICENSE) © Cristian Oliveira. Pode usar, mudar e distribuir, mantendo o aviso de autoria. / Use it, change it and share it, keeping the copyright notice.
+
+`src/assets/kanji.woff2` é um recorte da fonte / is a subset of the font Shippori Mincho B1, [SIL Open Font License 1.1](https://openfontlicense.org).
