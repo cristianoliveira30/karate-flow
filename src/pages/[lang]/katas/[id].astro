@@ -47,10 +47,12 @@ const sources = d.fontes.map((url) => {
 const longest = Math.max(...d.nome.split(/[\s-]+/).map((w) => w.length));
 // Shotokan and Kyokushin share kata names: the style keeps every <title> different
 const short = brief(meaning);
-const title = `${d.nome} (${style}): ${short}`;
+// only the kata with an animated sequence promise a step by step
+const animated = d.sequencia.length > 0;
+const title = animated ? p('steps.metaTitle', { name: d.nome, style }) : `${d.nome} (${style}): ${short}`;
 ---
 
-<Base lang={lang} title={title} description={p('desc', { style, meaning: `“${short}”`, text: tx(d.descricao, lang) })}>
+<Base lang={lang} title={title} crumb={d.nome} description={p('desc', { style, meaning: `“${short}”`, text: tx(d.descricao, lang) })}>
   <PageMotion />
   <section class="c-hero container hero">
     <div class="hero-text">
@@ -77,7 +79,7 @@ const title = `${d.nome} (${style}): ${short}`;
 
   <section class="container steps" aria-labelledby="h-steps">
     <header class="steps-head">
-      <h2 id="h-steps">{p('steps.title')}</h2>
+      <h2 id="h-steps">{animated ? p('steps.how', { name: d.nome }) : p('steps.title')}</h2>
       {d.sequencia.length > 0 && <><p class="muted" data-so="competitivo">{p('steps.hint')}</p><p class="muted" data-so="tradicional">{p('steps.hint.trad')}</p></>}
     </header>
     {d.sequencia.length > 0 ? <KataPlayer kata={kata} lang={lang} /> : (

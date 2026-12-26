@@ -9,3 +9,7 @@ export function clip(s: string, max: number) {
   if (end >= max / 2) return s.slice(0, end + 1);
   return `${s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[\s,;:.]+$/, '')}…`;
 }
+
+/** "Como fazer mae-geri" / "How to do mae-geri": the words people type when they search for a technique. */
+export const howTo = (name: string, lang: 'pt' | 'en') =>
+  `${lang === 'pt' ? 'Como fazer' : 'How to do'} ${name[0].toLowerCase()}${name.slice(1)}`;

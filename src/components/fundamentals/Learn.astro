@@ -1,0 +1,35 @@
+---
+import { href, type Lang } from '../../i18n/ui';
+import { learn } from '../../i18n/learn';
+
+// The answer to "how do I learn karate?", for whoever arrives from a search with no idea where to start.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = learn[lang];
+---
+
+<section class="learn container" id="como-aprender" aria-labelledby="learn-title">
+  <h2 id="learn-title" data-reveal>{l.title}</h2>
+  <p class="c-lead" data-reveal>{l.lead}</p>
+  <ol>
+    {l.steps.map((s) => (
+      <li data-reveal>
+        <h3>{s.title}</h3>
+        <p class="muted">{s.text}</p>
+        <p class="links">{s.links.map(([label, to, id]) => <a href={to === 'hash' ? `#${id}` : href[to](lang, id)}>{label}</a>)}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .learn { padding-block: var(--space-6); }
+  .learn h2 { font-size: var(--step-3); margin-bottom: var(--space-3); }
+  .learn ol { list-style: none; counter-reset: s; padding: 0; margin-top: var(--space-5); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-5); }
+  .learn li { counter-increment: s; border-top: 2px solid var(--text); padding-top: var(--space-3); }
+  .learn h3 { font-size: var(--step-1); line-height: 1.2; margin-bottom: var(--space-2); }
+  .learn h3::before { content: counter(s) '. '; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); }
+  .links a { padding-block: 0.3rem; text-underline-offset: 3px; }
+  @media (min-width: 1100px) { .learn ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); } }
+</style>

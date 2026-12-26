@@ -15,6 +15,7 @@ import StepList from '../../../components/technique/StepList.astro';
 import TechniqueCard from '../../../components/technique/TechniqueCard.astro';
 import TechniqueRows from '../../../components/technique/TechniqueRows.astro';
 import '../../../components/content/content.css';
+import { howTo } from '../../../lib/text';
 import { href, langs, tx, type Lang } from '../../../i18n/ui';
 import { alvoLabel, condicaoTipoLabel, estiloInfo, estilos, label, papelLabel, tipoJapones, tipoLabel } from '../../../i18n/terms';
 import { pg } from '../../../i18n/pages';
@@ -90,10 +91,12 @@ const next = ordered[at + 1];
 
 const sectionN = (() => { let n = 0; return () => String(++n).padStart(2, '0'); })();
 const translation = tx(d.traducao, lang);
-const title = `${d.nome}: ${translation[0].toLowerCase()}${translation.slice(1)}`;
+const meaningLower = translation[0].toLowerCase() + translation.slice(1);
+const how = howTo(d.nome, lang);
+const title = `${how}: ${meaningLower}`;
 ---
 
-<Base lang={lang} title={title} description={tx(d.descricao, lang)}>
+<Base lang={lang} title={title} crumb={d.nome} description={p('tec.metaDesc', { how, meaning: meaningLower.replace(/ \(.*/, ''), text: tx(d.descricao, lang) })}>
   <PageMotion />
   <section class="c-hero container t-hero">
     <div class="t-hero-text">
@@ -164,7 +167,8 @@ const title = `${d.nome}: ${translation[0].toLowerCase()}${translation.slice(1)}
   <section class="t-section container split" id="passos" aria-labelledby="h-steps">
     <header class="c-head split-head" data-reveal>
       <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
-      <h2 id="h-steps">{p('tec.steps')}</h2>
+      <h2 id="h-steps">{how}</h2>
+      <p>{p('tec.steps')}</p>
     </header>
     <div>
       {sequences.map((seq) => (
