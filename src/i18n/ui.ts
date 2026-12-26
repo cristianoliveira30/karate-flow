@@ -8,7 +8,8 @@ const ui = {
   en: {
     'site.title': 'The Karate Flow',
     'site.tagline': 'Karate, the way of the empty hand',
-    'site.description': 'Shotokan, Goju-ryu and Kyokushin karate: forge the technique in kihon, carry it in the kata, test it in kumite. Step by step, with videos, free.',
+    'site.homeTitle': 'Learn karate step by step, free',
+    'site.description': 'Learn karate for free: how to do each punch, kick, block and kata of Shotokan, Goju-ryu and Kyokushin, step by step and with videos.',
     'nav.home': 'Home',
     'nav.situations': 'Situations',
     'nav.techniques': 'Techniques',
@@ -59,7 +60,8 @@ const ui = {
   pt: {
     'site.title': 'The Karate Flow',
     'site.tagline': 'Karatê, o caminho da mão vazia',
-    'site.description': 'Karatê Shotokan, Goju-ryu e Kyokushin: forje a técnica no kihon, carregue-a no kata, teste no kumite. Passo a passo, com vídeos e de graça.',
+    'site.homeTitle': 'Aprenda karatê passo a passo, de graça',
+    'site.description': 'Aprenda karatê de graça: como fazer cada soco, chute, defesa e kata do Shotokan, Goju-ryu e Kyokushin, passo a passo e com vídeos.',
     'nav.home': 'Início',
     'nav.situations': 'Situações',
     'nav.techniques': 'Técnicas',

@@ -44,7 +44,7 @@ const pages = {
 
     'tec.eyebrow': 'Kihon · Techniques',
     'tec.title': 'Techniques',
-    'tec.pageTitle': 'Karate techniques (kihon): punches, kicks and blocks',
+    'tec.pageTitle': 'Karate techniques: how to do punches, kicks and blocks',
     'tec.intro': 'Kihon is the foundation: one technique repeated thousands of times, until the whole body arrives in the same instant. Pick one, learn it step by step, and repeat it.',
     'tec.stat.end': 'Score in WKF',
     'tec.stat.styles': 'Styles',
@@ -68,6 +68,7 @@ const pages = {
     'tec.stances': 'Where it starts: the stance',
     'tec.stancesHint': 'Seen from above, left foot in front. The more filled the foot, the more weight on it.',
     'tec.steps': 'Step by step',
+    'tec.metaDesc': '{how} ({meaning}) in karate, step by step. {text}',
     'tec.stepsFor': 'Version:',
     'tec.detail': 'Key point',
     'tec.error': 'Common mistake',
@@ -156,7 +157,7 @@ const pages = {
 
     'tec.eyebrow': 'Kihon · Técnicas',
     'tec.title': 'Técnicas',
-    'tec.pageTitle': 'Técnicas de karatê (kihon): socos, chutes e defesas',
+    'tec.pageTitle': 'Técnicas de karatê: como fazer socos, chutes e defesas',
     'tec.intro': 'Kihon é a base: a mesma técnica repetida milhares de vezes, até o corpo inteiro chegar no mesmo instante. Escolha uma, aprenda o passo a passo e repita.',
     'tec.stat.end': 'Pontuam na WKF',
     'tec.stat.styles': 'Estilos',
@@ -180,6 +181,7 @@ const pages = {
     'tec.stances': 'De onde sai: a base',
     'tec.stancesHint': 'Vista de cima, com o pé esquerdo na frente. Quanto mais preenchido o pé, mais peso nele.',
     'tec.steps': 'Passo a passo',
+    'tec.metaDesc': '{how} ({meaning}) no karatê, passo a passo. {text}',
     'tec.stepsFor': 'Versão:',
     'tec.detail': 'Detalhe',
     'tec.error': 'Erro comum',

@@ -5,6 +5,7 @@ import '../../../components/content/content.css';
 import Belts from '../../../components/fundamentals/Belts.astro';
 import Compare from '../../../components/fundamentals/Compare.astro';
 import Dojo from '../../../components/fundamentals/Dojo.astro';
+import Learn from '../../../components/fundamentals/Learn.astro';
 import Theory from '../../../components/fundamentals/Theory.astro';
 import History from '../../../components/fundamentals/History.astro';
 import Practices from '../../../components/fundamentals/Practices.astro';
@@ -17,6 +18,7 @@ import Donate from '../../../components/support/Donate.astro';
 import { estiloInfo, estilos } from '../../../i18n/terms';
 import { fu, fundamentalsVideos, noPoints, ruleRows, rules, rulesNote, sections, styleRows, styles } from '../../../i18n/fundamentals';
 import { href, langs, tx, type Lang } from '../../../i18n/ui';
+import { learn } from '../../../i18n/learn';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -27,13 +29,15 @@ const styleColumns = estilos.map((e) => ({ title: estiloInfo[e].nome, kanji: est
 const chars = f('title').length * 0.85; // narrow letters: room for a bigger title
 ---
 
-<Base lang={lang} title={f('title')} description={f('intro')}>
+<Base lang={lang} title={learn[lang].metaTitle} crumb={f('title')} description={learn[lang].metaDesc}>
   <PageMotion />
   <section class="c-hero container">
     <p class="eyebrow" data-hero-item>{f('eyebrow')}</p>
     <h1 class="c-hero-title" data-split style={`--chars:${chars}`}>{f('title')}</h1>
     <p class="c-lead" data-hero-item>{f('intro')}</p>
   </section>
+
+  <Learn lang={lang} />
 
   <div class="container fu-layout">
     <Toc lang={lang} items={toc} />

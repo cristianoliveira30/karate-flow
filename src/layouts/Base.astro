@@ -7,8 +7,8 @@ import Contribute from '../components/support/Contribute.astro';
 import { hasDonation, repoUrl, sister } from '../config';
 import { clip } from '../lib/text';
 
-interface Props { lang: Lang; title?: string; description?: string; /** the page about traditional karate is always in that mode */ tradicional?: boolean }
-const { lang, title, description, tradicional = false } = Astro.props;
+interface Props { lang: Lang; title?: string; /** short name for the breadcrumb, when the title is a phrase */ crumb?: string; description?: string; /** the page about traditional karate is always in that mode */ tradicional?: boolean }
+const { lang, title, crumb, description, tradicional = false } = Astro.props;
 const tr = t(lang);
 const path = Astro.url.pathname;
 const nav = [
@@ -23,7 +23,8 @@ const authorUrl = 'https://cristianoliveira30.github.io/';
 const askContrib = repoUrl && /^\/(en|pt)\/(tecnicas|situacoes|katas|fundamentos)\//.test(path);
 const siteName = tr('site.title');
 // search results cut titles near 65 characters: a long one goes without the site name
-const fullTitle = !title ? `${siteName} · ${tr('site.tagline')}` : title.length + siteName.length > 62 ? title : `${title} · ${siteName}`;
+const pageTitle = title ?? tr('site.homeTitle');
+const fullTitle = pageTitle.length + siteName.length > 62 ? pageTitle : `${pageTitle} · ${siteName}`;
 const desc = clip(description ?? tr('site.description'), 160);
 const canonical = new URL(path, Astro.site);
 const noindex = !/^\/(en|pt)\//.test(path); // 404 and anything outside the language trees
@@ -35,7 +36,7 @@ const section = nav.slice(1).find((n) => n.match(path));
 const crumbs = [
   { name: siteName, item: abs(href.home(lang)) },
   ...(section ? [{ name: section.label, item: abs(section.href) }] : []),
-  ...(title && section?.href !== path ? [{ name: title.split(/:| \(/)[0], item: abs(path) }] : []),
+  ...(title && section?.href !== path ? [{ name: crumb ?? title.split(/:| \(/)[0], item: abs(path) }] : []),
 ];
 const jsonLd = title
   ? { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) }
