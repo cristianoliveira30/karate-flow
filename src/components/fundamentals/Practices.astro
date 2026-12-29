@@ -4,14 +4,14 @@ import { badPractices, fu, goodPractices } from '../../i18n/fundamentals';
 import { tx, type Lang } from '../../i18n/ui';
 import SectionHead from './SectionHead.astro';
 
-interface Props { lang: Lang; n: string }
-const { lang, n } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const f = fu(lang);
 const lists = [{ kind: 'do', items: goodPractices }, { kind: 'dont', items: badPractices }] as const;
 ---
 
 <section class="fu-section" id="praticas" aria-labelledby="praticas-title">
-  <SectionHead id="praticas" n={n} title={f('praticas.title')} lead={f('praticas.lead')} />
+  <SectionHead id="praticas" title={f('praticas.title')} lead={f('praticas.lead')} />
   {lists.map(({ kind, items }) => (
     <div class={`pr-${kind}`}>
       <h3 class="pr-h">{f(`praticas.${kind}`)}</h3>

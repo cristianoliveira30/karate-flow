@@ -3,13 +3,13 @@ import { classSteps, dojoKun, fu, gi, reiho } from '../../i18n/fundamentals';
 import { tx, type Lang } from '../../i18n/ui';
 import SectionHead from './SectionHead.astro';
 
-interface Props { lang: Lang; n: string }
-const { lang, n } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const f = fu(lang);
 ---
 
 <section class="fu-section" id="dojo" aria-labelledby="dojo-title">
-  <SectionHead id="dojo" n={n} title={f('dojo.title')} lead={f('dojo.lead')} />
+  <SectionHead id="dojo" title={f('dojo.title')} lead={f('dojo.lead')} />
 
   <h3 class="dj-h">{f('dojo.reiho')}</h3>
   <dl class="dj-grid" data-stagger>

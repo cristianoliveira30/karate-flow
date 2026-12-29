@@ -5,13 +5,13 @@ import { tx, type Lang } from '../../i18n/ui';
 import BeltBar from './BeltBar.astro';
 import SectionHead from './SectionHead.astro';
 
-interface Props { lang: Lang; n: string }
-const { lang, n } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const f = fu(lang);
 ---
 
 <section class="fu-section" id="faixas" aria-labelledby="faixas-title">
-  <SectionHead id="faixas" n={n} title={f('faixas.title')} lead={f('faixas.lead')} />
+  <SectionHead id="faixas" title={f('faixas.title')} lead={f('faixas.lead')} />
 
   <div class="belts" data-stagger>
     {beltTables.map((b) => (

@@ -24,7 +24,7 @@ function init(root: HTMLElement) {
   gsap.set(hits, { scale: 0, transformOrigin: '50% 50%' });
   gsap.set(hitLines, { drawSVG: 0, autoAlpha: 0 });
 
-  // ---- intro (on load) ----
+  // intro (on load)
   const split = SplitText.create(q('.hero__words'), { type: 'words,chars' });
   const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
   intro
@@ -35,7 +35,6 @@ function init(root: HTMLElement) {
       autoAlpha: 0, y: 28, duration: 1.1, stagger: 0.09,
     }, 0.55)
     .from(open, { autoAlpha: 0, duration: 0.7, stagger: 0.06, ease: 'power2.out' }, 2.9)
-    .from('[data-cue-in]', { autoAlpha: 0, y: -10, duration: 0.8 }, 3.4)
     // dashes were only for drawing; the lines change length on scroll
     .add(() => { gsap.set(drawn, { clearProps: 'strokeDasharray,strokeDashoffset' }); });
   // everything is in its start state now: reveal (CSS hid it to avoid a flash)
@@ -48,7 +47,7 @@ function init(root: HTMLElement) {
     intro.play();
   });
 
-  // ---- scroll: the hand closes, little finger first, thumb last, and hits ----
+  // scroll: the hand closes, little finger first, thumb last, and hits
   const mm = gsap.matchMedia();
   const stage = root.querySelector<HTMLElement>('[data-stage]')!;
   mm.add({ desktop: PIN_MQ, mobile: NO_PIN_MQ }, (ctx) => {
@@ -65,7 +64,6 @@ function init(root: HTMLElement) {
           ? { trigger: stage, start: () => `top top+=${parseFloat(getComputedStyle(stage).top)}`, end: () => `+=${innerHeight * 0.9}`, scrub: 0.5, invalidateOnRefresh: true }
           : { trigger: map, start: 'top 28%', end: 'bottom 40%', scrub: 1 },
     });
-    tl.to('[data-cue-out]', { autoAlpha: 0, duration: 0.15, ease: 'none' }, 0);
     const fingers = lines.filter((l) => l.classList.contains('hero__ink--hand')); // palm, four fingers, thumb
     lines.forEach((l, i) => {
       const f = fingers.indexOf(l);

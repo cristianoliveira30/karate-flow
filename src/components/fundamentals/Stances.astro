@@ -7,8 +7,8 @@ import { fu, stanceGroups } from '../../i18n/fundamentals';
 import { tx, type Lang } from '../../i18n/ui';
 import { loadGraph, type Stance } from '../../lib/graph';
 
-interface Props { lang: Lang; n: string }
-const { lang, n } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const f = fu(lang);
 const { bases, base } = await loadGraph();
 const left = bases.filter((b) => !stanceGroups.some((g) => g.ids.includes(b.id)));
@@ -19,7 +19,7 @@ const weight = ({ data: { peso } }: Stance) =>
 ---
 
 <section class="fu-section" id="bases" aria-labelledby="bases-title">
-  <SectionHead id="bases" n={n} title={f('bases.title')} lead={f('bases.lead')} />
+  <SectionHead id="bases" title={f('bases.title')} lead={f('bases.lead')} />
   {stanceGroups.map((g) => (
     <>
       <h3 class="st-g">{tx(g.title, lang)}</h3>

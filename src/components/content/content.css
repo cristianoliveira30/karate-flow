@@ -16,11 +16,10 @@
 .c-stats dd { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
 .c-stats dt { font-size: var(--step--1); color: var(--muted); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 
-/* big section heading: index number + Anton title + optional side note */
-.c-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
-.c-head-n { font-family: var(--font-display); font-size: var(--step-3); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--muted); }
+/* big section heading: title + optional side note */
+.c-head { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
 .c-head h2 { font-size: var(--step-3); }
-.c-head p { grid-column: 2; color: var(--muted); }
+.c-head p { color: var(--muted); }
 
 /* breadcrumb */
 .c-crumbs ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-size: var(--step--1); color: var(--muted); }
@@ -34,7 +33,5 @@
 @media (max-width: 640px) {
   .c-hero { padding-block: var(--space-5) var(--space-4); }
   .c-hero-title { margin-top: var(--space-3); } /* air between the label and the title */
-  .c-head { grid-template-columns: minmax(0, 1fr); }
-  .c-head p { grid-column: 1; }
   .c-stats { gap: var(--space-4) var(--space-5); }
 }

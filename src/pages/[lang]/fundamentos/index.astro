@@ -32,7 +32,6 @@ const chars = f('title').length * 0.85; // narrow letters: room for a bigger tit
 <Base lang={lang} title={learn[lang].metaTitle} crumb={f('title')} description={learn[lang].metaDesc}>
   <PageMotion />
   <section class="c-hero container">
-    <p class="eyebrow" data-hero-item>{f('eyebrow')}</p>
     <h1 class="c-hero-title" data-split style={`--chars:${chars}`}>{f('title')}</h1>
     <p class="c-lead" data-hero-item>{f('intro')}</p>
   </section>
@@ -42,15 +41,15 @@ const chars = f('title').length * 0.85; // narrow letters: room for a bigger tit
   <div class="container fu-layout">
     <Toc lang={lang} items={toc} />
     <div class="fu-body">
-      <Theory lang={lang} n="01" />
-      <Stances lang={lang} n="02" />
+      <Theory lang={lang} />
+      <Stances lang={lang} />
       <section class="fu-section" id="estilos" aria-labelledby="estilos-title">
-        <SectionHead id="estilos" n="03" title={f('estilos.title')} lead={f('estilos.lead')} />
+        <SectionHead id="estilos" title={f('estilos.title')} lead={f('estilos.lead')} />
         <Compare lang={lang} rows={styleRows} columns={styleColumns} />
         <p class="fu-note muted">{f('estilos.note')}</p>
       </section>
       <section class="fu-section" id="regras" aria-labelledby="regras-title">
-        <SectionHead id="regras" n="04" title={f('regras.title')} lead={f('regras.lead')} trad={{ title: f('regras.tradTitle'), lead: f('regras.tradLead') }} />
+        <SectionHead id="regras" title={f('regras.title')} lead={f('regras.lead')} trad={{ title: f('regras.tradTitle'), lead: f('regras.tradLead') }} />
         <div data-so="competitivo">
           <Compare lang={lang} rows={ruleRows} columns={rules} />
           <p class="fu-note muted">{tx(rulesNote, lang)} {f('regras.note')}</p>
@@ -65,15 +64,15 @@ const chars = f('title').length * 0.85; // narrow letters: room for a bigger tit
           </p>
         </div>
       </section>
-      <Belts lang={lang} n="05" />
-      <Dojo lang={lang} n="06" />
-      <Practices lang={lang} n="07" />
-      <History lang={lang} n="08" />
+      <Belts lang={lang} />
+      <Dojo lang={lang} />
+      <Practices lang={lang} />
+      <History lang={lang} />
       <section class="fu-section" id="assistir" aria-labelledby="assistir-title">
-        <SectionHead id="assistir" n="09" title={f('assistir.title')} lead={f('assistir.lead')} />
+        <SectionHead id="assistir" title={f('assistir.title')} lead={f('assistir.lead')} />
         <VideoList videos={fundamentalsVideos} lang={lang} />
       </section>
-      <Sources lang={lang} n="10" />
+      <Sources lang={lang} />
     </div>
   </div>
   <Donate lang={lang} variant={3} />

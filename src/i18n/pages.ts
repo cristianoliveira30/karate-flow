@@ -12,7 +12,6 @@ const pages = {
     'land.clean': 'Clean hit',
     'land.hit': 'Hit',
 
-    'sit.eyebrow': 'Kumite · Situations',
     'sit.title': 'Situations',
     'sit.pageTitle': 'Kumite situations: distance, initiative and openings',
     'sit.intro': 'Kumite is karate with someone in front of you. Each situation is one moment of it: how far apart you are, who moved first, whose guard is open. Read it, decide, and go in without hesitating.',
@@ -42,7 +41,6 @@ const pages = {
     'sit.play': 'Train from here',
     'sit.back': 'All situations',
 
-    'tec.eyebrow': 'Kihon · Techniques',
     'tec.title': 'Techniques',
     'tec.pageTitle': 'Karate techniques: how to do punches, kicks and blocks',
     'tec.intro': 'Kihon is the foundation: one technique repeated thousands of times, until the whole body arrives in the same instant. Pick one, learn it step by step, and repeat it.',
@@ -125,7 +123,6 @@ const pages = {
     'land.clean': 'Golpe limpo',
     'land.hit': 'Golpe',
 
-    'sit.eyebrow': 'Kumite · Situações',
     'sit.title': 'Situações',
     'sit.pageTitle': 'Situações de kumite: distância, iniciativa e aberturas',
     'sit.intro': 'Kumite é karatê com alguém na sua frente. Cada situação é um momento dele: a que distância vocês estão, quem saiu primeiro, quem abriu a guarda. Leia, decida e entre sem hesitar.',
@@ -155,7 +152,6 @@ const pages = {
     'sit.play': 'Treinar daqui',
     'sit.back': 'Todas as situações',
 
-    'tec.eyebrow': 'Kihon · Técnicas',
     'tec.title': 'Técnicas',
     'tec.pageTitle': 'Técnicas de karatê: como fazer socos, chutes e defesas',
     'tec.intro': 'Kihon é a base: a mesma técnica repetida milhares de vezes, até o corpo inteiro chegar no mesmo instante. Escolha uma, aprenda o passo a passo e repita.',

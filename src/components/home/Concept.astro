@@ -21,7 +21,7 @@ const around = (key: HomeKey, hole: string) => s(key).split(`{${hole}}`);
 const VB = { w: 440, h: 640 };
 const at = (y: number, h = VB.h) => `top:${+((y / h) * 100).toFixed(3)}%`;
 
-// ---- kihon: one line of force, floor to fist, and the uneven attempts before it ----
+// kihon: one line of force, floor to fist, and the uneven attempts before it
 const force = [
   { y: 600, id: 'floor' }, { y: 420, id: 'hips' }, { y: 240, id: 'shoulder' }, { y: 60, id: 'fist' },
 ] as const;
@@ -35,7 +35,7 @@ const attempts = Array.from({ length: 14 }, (_, i) => {
   return wave([miss(0) >> 1, miss(1), miss(2), miss(3)], 26 + miss(4));
 });
 
-// ---- kata: the floor line of Heian Shodan ----
+// kata: the floor line of Heian Shodan
 const kata = g.kata.get('heian-shodan')!;
 const seq = kata.data.sequencia;
 const floor = plan(seq, 0.7);
@@ -49,23 +49,16 @@ const way = `M${floor.at([0, 0]).join(',')}` + steps.flatMap((p) => p.slice(1)).
 const spot = ([x, y]: [number, number]) => `left:${+((x / floor.w) * 100).toFixed(2)}%;top:${+((y / floor.h) * 100).toFixed(2)}%`;
 const kiai = seq.filter((m) => m.kiai).map((m) => ({ n: m.n, at: floor.at(m.pos) }));
 
-// ---- kumite: two fighting stances face to face, from above ----
+// kumite: two fighting stances face to face, from above
 const pes = g.base.get('kumite-dachi')!.data.pes;
 const foot = 3.1, U = 62;
 const feet = [pes.esq, pes.dir].map((f, i) => `translate(${f.x * U} ${(0.65 - f.y) * U}) rotate(${f.ang}) scale(${i ? -foot : foot} ${foot})`);
 
-const stats = [
-  { n: g.tecnicas.length, label: s('stats.techniques') },
-  { n: g.katas.length, label: s('stats.katas') },
-  { n: g.situacoes.length, label: s('stats.situations') },
-  { n: g.transitions.length, label: s('stats.uses') },
-];
 ---
 
 <section class="concept section" id="concept" data-concept aria-labelledby="concept-title">
   <div class="container">
     <header class="concept__head">
-      <p class="eyebrow">{s('concept.eyebrow')}</p>
       <h2 id="concept-title" class="concept__title">{s('concept.title')}</h2>
       <div class="concept__lead">
         <p data-so="competitivo">{s('concept.lead')}</p>
@@ -93,8 +86,6 @@ const stats = [
           <figcaption class="k__caption" data-count-text={s('kihon.count')}>{s('kihon.count', { n: (1000).toLocaleString(lang) })}</figcaption>
         </figure>
         <div class="k__text">
-          <span class="k__num display" aria-hidden="true">01</span>
-          <p class="eyebrow">{s('kihon.kicker')}</p>
           <h3 class="k__title">Kihon <span class="kanji" lang="ja">基本</span></h3>
           <p class="k__motto">{s('kihon.title')}</p>
           <p class="k__body">{around('kihon.body', 'punch')[0]}<a href={punch.href}>{punch.nome}</a>{around('kihon.body', 'punch')[1]}</p>
@@ -118,8 +109,6 @@ const stats = [
           <figcaption class="k__caption" data-moves={JSON.stringify(moves)}>{s('kata.count', { n: kata.data.movimentos! })}</figcaption>
         </figure>
         <div class="k__text">
-          <span class="k__num display" aria-hidden="true">02</span>
-          <p class="eyebrow">{s('kata.kicker')}</p>
           <h3 class="k__title">Kata <span class="kanji" lang="ja">形</span></h3>
           <p class="k__motto">{s('kata.title')}</p>
           <p class="k__body">{s('kata.body', { kata: kata.data.nome, n: kata.data.movimentos! })}</p>
@@ -158,8 +147,6 @@ const stats = [
           <figcaption class="k__caption">{s('kumite.count')}</figcaption>
         </figure>
         <div class="k__text">
-          <span class="k__num display" aria-hidden="true">03</span>
-          <p class="eyebrow">{s('kumite.kicker')}</p>
           <h3 class="k__title">Kumite <span class="kanji" lang="ja">組手</span></h3>
           <p class="k__motto">{s('kumite.title')}</p>
           <p class="k__body">{around('kumite.body', 'block')[0]}<a href={block.href}>{block.nome}</a>{around('kumite.body', 'block')[1]}</p>
@@ -167,18 +154,6 @@ const stats = [
         </div>
       </li>
     </ol>
-
-    <div class="stats">
-      <h3 class="eyebrow">{s('stats.title')}</h3>
-      <dl class="stats__grid">
-        {stats.map((st) => (
-          <div class="stat">
-            <dt class="stat__label">{st.label}</dt>
-            <dd class="stat__num display"><span aria-hidden="true" data-count>{st.n}</span><span class="visually-hidden">{st.n}</span></dd>
-          </div>
-        ))}
-      </dl>
-    </div>
   </div>
 </section>
 
@@ -191,16 +166,15 @@ const stats = [
   .concept__head {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-areas: 'eyebrow eyebrow' 'title lead';
+    grid-template-areas: 'title lead';
     gap: var(--space-3) var(--space-6);
     align-items: end;
     margin-bottom: var(--space-7);
   }
-  .concept__head .eyebrow { grid-area: eyebrow; }
   .concept__title { grid-area: title; font-size: var(--step-4); line-height: 1.04; max-width: 12ch; }
   .concept__lead { grid-area: lead; line-height: 1.6; color: var(--muted); }
 
-  /* ---- one row for each K: drawing | text ---- */
+  /* one row for each K: drawing | text */
   .ks { list-style: none; padding: 0; }
   .k {
     display: grid;
@@ -211,7 +185,6 @@ const stats = [
   }
   .k + .k { border-top: 1px solid var(--line); }
   .k__text { display: flex; flex-direction: column; gap: var(--space-3); }
-  .k__num { font-size: var(--step-2); color: var(--muted); line-height: 1; }
   .k__title { font-size: var(--step-4); line-height: 1; display: flex; align-items: baseline; gap: 0.3em; }
   .k__title .kanji { font-size: 0.4em; color: var(--muted); }
   .k__motto { font-size: var(--step-1); font-weight: 600; line-height: 1.3; }
@@ -220,7 +193,7 @@ const stats = [
   .k__links { margin-top: var(--space-2); }
   .k__caption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
 
-  /* ---- drawings ---- */
+  /* drawings */
   .diagram {
     --ratio: 440 / 640;
     position: relative;
@@ -267,21 +240,11 @@ const stats = [
   .pin--start { translate: -50% 1.4rem; }
   .pin--hit { border-color: transparent; color: var(--accent-text); }
 
-  /* ---- stats ---- */
-  .stats { margin-top: var(--space-7); border-top: 1px solid var(--text); padding-top: var(--space-4); }
-  .stats__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
-  .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2); }
-  .stat + .stat { border-left: 1px solid var(--line); padding-left: var(--space-4); }
-  .stat__num { font-size: min(var(--step-5), 10.5rem); line-height: 0.85; font-variant-numeric: tabular-nums; }
-  .stat__label { font-size: var(--step--1); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-
   @media (max-width: 899.98px) {
     .concept { padding-block: var(--space-7) var(--space-6); }
-    .concept__head { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'eyebrow' 'title' 'lead'; margin-bottom: var(--space-5); }
+    .concept__head { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'lead'; margin-bottom: var(--space-5); }
     .k { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-5); }
     .k__figure { order: 1; }
     .diagram { width: 100%; max-width: 26rem; }
-    .stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); }
-    .stat + .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
   }
 </style>

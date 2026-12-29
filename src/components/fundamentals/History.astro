@@ -5,13 +5,13 @@ import { fu, timeline, today } from '../../i18n/fundamentals';
 import { tx, type Lang } from '../../i18n/ui';
 import SectionHead from './SectionHead.astro';
 
-interface Props { lang: Lang; n: string }
-const { lang, n } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const f = fu(lang);
 ---
 
 <section class="fu-section" id="historia" aria-labelledby="historia-title">
-  <SectionHead id="historia" n={n} title={f('historia.title')} lead={f('historia.lead')} />
+  <SectionHead id="historia" title={f('historia.title')} lead={f('historia.lead')} />
 
   <div class="tl" data-timeline>
     <svg class="tl-rail" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true">

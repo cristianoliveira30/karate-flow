@@ -12,8 +12,8 @@ const f = fu(lang);
 <nav class="toc" aria-label={f('toc')} data-toc>
   <p class="toc-title eyebrow">{f('toc')}</p>
   <ol role="list">
-    {items.map((it, i) => (
-      <li><a href={`#${it.id}`}><span class="toc-n">{String(i + 1).padStart(2, '0')}</span><span data-so={it.trad && 'competitivo'}>{it.label}</span>{it.trad && <span data-so="tradicional">{it.trad}</span>}</a></li>
+    {items.map((it) => (
+      <li><a href={`#${it.id}`}><span data-so={it.trad && 'competitivo'}>{it.label}</span>{it.trad && <span data-so="tradicional">{it.trad}</span>}</a></li>
     ))}
   </ol>
 </nav>
@@ -54,7 +54,6 @@ const f = fu(lang);
   }
   .toc a:hover { color: var(--text); }
   .toc a[aria-current] { color: var(--text); border-left-color: var(--text); }
-  .toc-n { font-variant-numeric: tabular-nums; font-size: 0.85em; opacity: 0.7; }
 
   @media (max-width: 960px) {
     .toc {

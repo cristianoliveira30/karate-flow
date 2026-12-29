@@ -17,7 +17,7 @@
 .tk-lead { font-size: var(--step-1); line-height: 1.45; max-width: 40ch; }
 .tk-wide { width: min(100% - 2 * var(--space-4), 1480px); margin-inline: auto; }
 
-/* ---- hero ---- */
+/* hero */
 .tk-hero { position: relative; min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; overflow: clip; }
 .tk-hero > .container { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-4); }
 .tk-hero h1 { font-size: clamp(3.4rem, min(17.5vw, var(--hero)), 14rem); line-height: var(--lh); margin-block: var(--space-2) var(--space-3); }
@@ -48,7 +48,7 @@
 @keyframes tk-cut { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes tk-thud { 25% { transform: translateY(9px); } 60% { transform: translateY(-4px); } }
 
-/* ---- scene: four frames, four cuts ---- */
+/* scene: four frames, four cuts */
 .tk-stage p { max-width: none; min-height: 62svh; display: grid; align-items: center; padding: var(--space-5) var(--space-4); font: 400 clamp(3.2rem, min(13.5vw, 25svh), 15rem)/1.06 var(--font-display); text-transform: uppercase; text-wrap: balance; line-height: var(--lh); }
 .tk-stage p > span { width: min(100%, 1480px); margin-inline: auto; }
 .tk-stage p:nth-child(1) { background: var(--red); color: var(--belt-black); }
@@ -63,7 +63,7 @@
   .has-js .tk-stage p.is-on { opacity: 1; }
 }
 
-/* ---- sections ---- */
+/* sections */
 .tk-part { position: relative; padding-block: var(--silence); overflow: clip; isolation: isolate; }
 .tk-head { margin-bottom: var(--space-6); }
 .tk-h { position: relative; font-size: clamp(3rem, 9.5vw, 9.5rem); line-height: var(--lh); max-width: 11ch; margin-bottom: var(--space-5); }
@@ -73,7 +73,7 @@
 .is-waiting { visibility: hidden; }
 .tk-shout { font-size: clamp(2.9rem, 9vw, 9rem); line-height: var(--lh); }
 
-/* ---- 1. sport / traditional ---- */
+/* sport / traditional */
 .tk-part--compare { padding-bottom: 0; }
 .tk-row > h3 { font-size: var(--step-3); padding-block: var(--space-5) var(--space-3); }
 .tk-split { display: grid; background: var(--surface); }
@@ -90,7 +90,7 @@
 .tk-note { padding-block: var(--space-6); max-width: none; }
 .tk-note > span { display: block; max-width: 65ch; }
 
-/* ---- 2. ikken hissatsu ---- */
+/* ikken hissatsu */
 .tk-ikken { position: relative; }
 .tk-word { max-width: none; font-size: var(--step-1); }
 .tk-word strong { display: block; font: 400 var(--step-3)/1.1 var(--font-display); text-transform: uppercase; }
@@ -111,7 +111,7 @@
 .tk-who { font-size: var(--step--1); color: var(--muted); }
 .tk-who b { color: var(--text); font-size: var(--step-0); }
 
-/* ---- 4, 5. rows ---- */
+/* rows */
 .tk-300 { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); align-items: end; }
 .tk-number { max-width: none; font: 400 clamp(8rem, 36vw, 27rem)/0.95 var(--font-display); display: grid; }
 .tk-number span { font-size: var(--step-2); line-height: 1.2; text-transform: uppercase; }
@@ -134,7 +134,7 @@
 .tk-full h4 { font: 400 var(--step-2)/1.1 var(--font-display); text-transform: uppercase; }
 .tk-full h4 .kanji { display: block; font-size: 1.8em; line-height: 1.25; }
 
-/* ---- 6. discipline ---- */
+/* discipline */
 .tk-rei { list-style: none; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .tk-rei h3 { font-size: var(--step-1); }
 .tk-rei h3 .kanji { display: block; font-size: 2.6em; line-height: 1.2; }
@@ -151,7 +151,7 @@
 .tk-limit .tk-lead { max-width: 48ch; }
 @media (min-width: 1000px) { .tk-limit > .container { grid-template-columns: 1fr 1.15fr; } .tk-limit .tk-shout { font-size: clamp(4rem, 7vw, 6.5rem); } }
 
-/* ---- 7. self-defense ---- */
+/* self-defense */
 .tk-part--self { padding-bottom: var(--space-7); }
 .tk-steps { list-style: none; padding: 0; }
 .tk-steps li { border-top: 2px solid var(--text); padding-block: var(--space-5); background: var(--bg); }
@@ -163,7 +163,7 @@
 .tk-law blockquote { max-width: 30ch; }
 @media (min-width: 900px) { .tk-law { grid-template-columns: 1fr 2.4fr; } }
 
-/* ---- end and sources ---- */
+/* end and sources */
 .tk-end ul { list-style: none; padding: 0; margin-top: var(--space-6); display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 .tk-end li { border-top: 4px solid var(--text); padding-top: var(--space-3); }
 .tk-end li h3 { font-size: calc(var(--step-3) * 0.85); }

@@ -16,9 +16,8 @@ const home = {
     'hero.cta.kumite': 'Train kumite',
     'hero.cta.katas': 'See the kata',
     'hero.t.cta': 'What changes here',
-    'hero.scroll': 'Scroll',
-    'hero.caption': 'Fig. 1: the hand closes, and the strike lands with two knuckles',
-    'hero.t.caption': 'Fig. 1: this weapon goes home with you. So does the responsibility.',
+    'hero.caption': 'The hand closes, and the strike lands with two knuckles',
+    'hero.t.caption': 'This weapon goes home with you. So does the responsibility.',
     'hero.drawing': 'Drawing: an open hand, palm toward you, closes into a fist. The parts that strike are marked: {list}.',
     'hand.nukite': 'spear hand',
     'hand.haito': 'ridge hand',
@@ -28,13 +27,11 @@ const home = {
     'hand.uraken': 'back of the fist',
     'hand.tettsui': 'hammer fist',
 
-    'concept.eyebrow': '01 · The three Ks',
     'concept.title': 'Kihon. Kata. Kumite.',
     'concept.lead':
       'Karate training has always had the same three parts. In kihon you forge the technique. In kata you carry it through a form, alone. In kumite, which is sparring, you try it on someone who does not want to let you. There is a lifetime of work in the three, and nobody ever finishes the first.',
     'concept.t.lead':
       'The same three parts, with more weight on them. In kihon, repeat until you stop counting. In kata, every movement has a target. In kumite nobody steps in to give a point: you hit, you take it, you go on. All three start and end with rei, the bow.',
-    'kihon.kicker': 'Basics',
     'kihon.title': 'One punch, a thousand times',
     'kihon.body':
       'Kihon is the basics, repeated. In the {punch}, the rear-hand punch, power starts at the floor, goes through the hips and reaches the fist last. The body locks only at the instant of contact: that is kime. Then you do it again.',
@@ -45,7 +42,6 @@ const home = {
     'kihon.count': 'Repetition {n}',
     'kihon.label': 'Drawing: many uneven lines become a single one, which rises from the floor through the hips and the shoulder to the fist.',
     'kihon.cta': 'All techniques',
-    'kata.kicker': 'Form',
     'kata.title': 'Alone, against everyone',
     'kata.body':
       'A kata is a fixed sequence against opponents only you can see. {kata} has {n} movements on a single floor line, the embusen. Two of them ask for a kiai, the short shout that drives the air out with the strike. Nobody sets the pace for you: stance, breath and eyes are your job.',
@@ -53,7 +49,6 @@ const home = {
     'kata.count': '{n} movements, 2 kiai',
     'kata.label': 'Drawing: the floor line of {kata} seen from above, shaped like a capital I, with the two kiai marked.',
     'kata.cta': 'Follow {kata}',
-    'kumite.kicker': 'Sparring',
     'kumite.title': 'Now there is someone in front of you',
     'kumite.body':
       'They come in with a front kick. You sweep the leg aside with a {block}, the low block, and they are left open for an instant. That is when your punch goes in, the same one you repeated alone. Hesitate and the distance closes again.',
@@ -68,13 +63,7 @@ const home = {
     'kumite.cta': 'Train kumite',
     'points.one': '{n} point',
     'points.many': '{n} points',
-    'stats.title': 'On the site today',
-    'stats.techniques': 'Techniques',
-    'stats.katas': 'Kata',
-    'stats.situations': 'Situations',
-    'stats.uses': 'Ways to use them',
 
-    'ladder.eyebrow': '02 · The score',
     'ladder.title': 'From the guard to the point',
     'ladder.lead': 'A point starts long before the punch: in the guard, in the distance, in an opening. When the strike lands, its kind decides what it is worth. The values are those of the WKF, the World Karate Federation.',
     'ladder.score': 'Worth here',
@@ -92,7 +81,6 @@ const home = {
     'ladder.note.2': 'A clean kick to the torso.',
     'ladder.note.3': 'A clean kick to the head, or a clean hand technique on an opponent who is down.',
 
-    'ladder.t.eyebrow': '02 · The strike',
     'ladder.t.title': 'A hit is not the end',
     'ladder.t.lead': 'With no referee and no score, a strike that lands stops nothing. The one who took it can answer, and can still win. It ends when someone can’t go on, or decides to stop.',
     'ladder.t.now': 'Now',
@@ -147,9 +135,8 @@ const home = {
     'hero.cta.kumite': 'Treinar kumite',
     'hero.cta.katas': 'Ver os katas',
     'hero.t.cta': 'O que muda aqui',
-    'hero.scroll': 'Role',
-    'hero.caption': 'Fig. 1: a mão se fecha, e o golpe chega nos dois primeiros nós dos dedos',
-    'hero.t.caption': 'Fig. 1: esta arma vai para casa com você. A responsabilidade também.',
+    'hero.caption': 'A mão se fecha, e o golpe chega nos dois primeiros nós dos dedos',
+    'hero.t.caption': 'Esta arma vai para casa com você. A responsabilidade também.',
     'hero.drawing': 'Desenho: uma mão aberta, com a palma para você, se fecha em um punho. As partes que batem estão marcadas: {list}.',
     'hand.nukite': 'mão em lança',
     'hand.haito': 'lado do indicador',
@@ -159,13 +146,11 @@ const home = {
     'hand.uraken': 'costas do punho',
     'hand.tettsui': 'martelo da mão',
 
-    'concept.eyebrow': '01 · Os três K',
     'concept.title': 'Kihon. Kata. Kumite.',
     'concept.lead':
       'O treino de karatê tem sempre as mesmas três partes. No kihon você forja a técnica. No kata você a leva para uma forma, sozinho. No kumite, que é a luta, você testa tudo em alguém que não quer deixar. Há trabalho para uma vida nas três, e ninguém termina a primeira.',
     'concept.t.lead':
       'As mesmas três partes, com mais peso. No kihon, repita até parar de contar. No kata, cada movimento tem um alvo. No kumite ninguém interrompe para dar ponto: você bate, aguenta e continua. As três começam e terminam com rei, a reverência.',
-    'kihon.kicker': 'O básico',
     'kihon.title': 'Um soco, mil vezes',
     'kihon.body':
       'Kihon é o básico repetido. No {punch}, o soco com a mão de trás, a força sai do chão, passa pelo quadril e chega ao punho por último. O corpo só trava no instante do contato: isso é kime. Depois você faz de novo.',
@@ -176,7 +161,6 @@ const home = {
     'kihon.count': 'Repetição {n}',
     'kihon.label': 'Desenho: muitas linhas tortas viram uma só, que sobe do chão, passa pelo quadril e pelo ombro e chega ao punho.',
     'kihon.cta': 'Todas as técnicas',
-    'kata.kicker': 'A forma',
     'kata.title': 'Sozinho, contra todos',
     'kata.body':
       'Kata é uma sequência fixa contra adversários que só você vê. O {kata} tem {n} movimentos sobre uma única linha no chão, o embusen. Dois deles pedem kiai, o grito curto que solta o ar junto com o golpe. Ninguém marca o ritmo por você: base, respiração e olhar são tarefa sua.',
@@ -184,7 +168,6 @@ const home = {
     'kata.count': '{n} movimentos, 2 kiai',
     'kata.label': 'Desenho: a linha do {kata} no chão, vista de cima, em forma de I maiúsculo, com os dois kiai marcados.',
     'kata.cta': 'Seguir o {kata}',
-    'kumite.kicker': 'A luta',
     'kumite.title': 'Agora tem alguém na sua frente',
     'kumite.body':
       'Ele entra com um chute frontal. Você varre a perna para o lado com o {block}, a defesa baixa, e ele fica aberto por um instante. É aí que o seu soco entra, o mesmo que você repetiu sozinho. Hesitou, a distância fecha de novo.',
@@ -199,13 +182,7 @@ const home = {
     'kumite.cta': 'Treinar kumite',
     'points.one': '{n} ponto',
     'points.many': '{n} pontos',
-    'stats.title': 'O que já está aqui',
-    'stats.techniques': 'Técnicas',
-    'stats.katas': 'Katas',
-    'stats.situations': 'Situações',
-    'stats.uses': 'Jeitos de usar',
 
-    'ladder.eyebrow': '02 · O placar',
     'ladder.title': 'Da guarda ao ponto',
     'ladder.lead': 'O ponto começa bem antes do soco: na guarda, na distância, em uma abertura. Quando o golpe entra, o tipo dele decide quanto vale. Os valores são os da WKF, a Federação Mundial de Karatê.',
     'ladder.score': 'Vale aqui',
@@ -223,7 +200,6 @@ const home = {
     'ladder.note.2': 'Chute limpo no tronco.',
     'ladder.note.3': 'Chute limpo na cabeça, ou golpe de mão limpo em um adversário caído.',
 
-    'ladder.t.eyebrow': '02 · O golpe',
     'ladder.t.title': 'Acertar não é o fim',
     'ladder.t.lead': 'Sem juiz e sem placar, um golpe que entra não para nada. Quem levou pode responder, e ainda pode vencer. Só acaba quando alguém não consegue continuar, ou decide parar.',
     'ladder.t.now': 'Agora',

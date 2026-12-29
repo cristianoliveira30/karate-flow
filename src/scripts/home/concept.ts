@@ -1,6 +1,6 @@
-// The three Ks: each drawing plays along with the scroll. Stats count up when they appear.
+// The three Ks: each drawing plays along with the scroll.
 // Static markup is every drawing finished; here we rewind them.
-import { gsap, ScrollTrigger, reducedMotion } from '../motion';
+import { gsap, reducedMotion } from '../motion';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 
 gsap.registerPlugin(MotionPathPlugin); // home only, so not in motion.ts
@@ -9,18 +9,6 @@ const root = document.querySelector<HTMLElement>('[data-concept]');
 if (root && !reducedMotion) init(root);
 
 function init(root: HTMLElement) {
-  for (const el of root.querySelectorAll<HTMLElement>('[data-count]')) {
-    const end = Number(el.textContent);
-    const o = { v: 0 };
-    el.textContent = '0';
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 90%',
-      once: true,
-      onEnter: () => gsap.to(o, { v: end, duration: 2, ease: 'expo.out', onUpdate: () => { el.textContent = String(Math.round(o.v)); } }),
-    });
-  }
-
   const part = (k: string) => {
     const box = root.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
     const all = <T extends Element = SVGPathElement>(sel: string) => [...box.querySelectorAll<T>(sel)];

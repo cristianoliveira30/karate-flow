@@ -3,7 +3,6 @@ import type { Lang } from './ui';
 // Strings for the kumite explorer and the map. "{x}" placeholders are filled with fill().
 const strings = {
   en: {
-    'ex.eyebrow': 'Kumite',
     'ex.title': 'Read. Decide. Go in.',
     'ex.titleTrad': 'Take it. Answer.',
     'ex.lead': 'There is someone in front of you, one step away. Feel the distance, choose your technique and go in without hesitating.',
@@ -121,7 +120,6 @@ const strings = {
     'ex.how2': 'Decide what to do: strike, block, or step off the line.',
     'ex.how3': 'Go in. When the technique lands clean, the exchange is over.',
     'ex.browse': 'See all situations',
-    'map.eyebrow': 'All the paths',
     'map.title': 'From step to strike',
     'map.lead': 'On the left, the two of you far apart. Each line is something you can do from there. Every red line is a strike that lands.',
     'map.leadTrad': 'On the left, the two of you far apart. Every line that ends on the right is a strike that lands. Whether it ends the fight depends on who takes it.',
@@ -146,7 +144,6 @@ const strings = {
     'map.desc': 'Drawing of all situations in columns, from distance to off-balance, with lines for the techniques that lead from one to another. The last dot, on the right, is the strike that lands.',
   },
   pt: {
-    'ex.eyebrow': 'Kumite',
     'ex.title': 'Leia. Decida. Entre.',
     'ex.titleTrad': 'Aguente. Responda.',
     'ex.lead': 'Tem alguém na sua frente, a um passo. Sinta a distância, escolha a técnica e entre sem hesitar.',
@@ -264,7 +261,6 @@ const strings = {
     'ex.how2': 'Decida o que fazer: bater, defender ou sair da linha.',
     'ex.how3': 'Entre. Quando a técnica acerta limpa, a troca acaba.',
     'ex.browse': 'Ver todas as situações',
-    'map.eyebrow': 'Todos os caminhos',
     'map.title': 'Do passo ao golpe',
     'map.lead': 'À esquerda, os dois longe um do outro. Cada linha é algo que dá para fazer dali. Toda linha vermelha é um golpe que entra.',
     'map.leadTrad': 'À esquerda, os dois longe um do outro. Toda linha que termina à direita é um golpe que entra. Se ele acaba com a luta, depende de quem leva.',

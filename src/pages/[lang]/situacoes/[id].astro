@@ -69,7 +69,6 @@ const sameName = d.nome.pt === d.nome.en;
 
   <section class:list={['roles', 'container', { 'roles--tabbed': tabbed }]} id="papeis" aria-labelledby="h-roles">
     <header class="c-head" data-reveal>
-      <span class="c-head-n" aria-hidden="true">01</span>
       <h2 id="h-roles">{p(tabbed ? 'sit.roles' : 'sit.neutral')}</h2>
       <p>{p(tabbed ? 'sit.rolesHint' : 'sit.neutralHint')}</p>
     </header>
@@ -139,7 +138,6 @@ const sameName = d.nome.pt === d.nome.en;
   {d.videos.length > 0 && (
     <section class="section container" id="videos" aria-labelledby="h-vid">
       <header class="c-head" data-reveal>
-        <span class="c-head-n" aria-hidden="true">02</span>
         <h2 id="h-vid">{p('vid.title')}</h2>
         <p>{p('vid.hint')}</p>
       </header>

@@ -18,8 +18,8 @@ const g = await loadGraph();
 // distinct techniques that start from each situation, in any role
 const starts = (id: string) => new Set(g.transitions.filter((tr) => parseState(tr.de).situacao === id).map((tr) => tr.tecnica)).size;
 const groups = categoriaOrder
-  .map((id, i) => ({
-    id, n: String(i + 1).padStart(2, '0'), name: label(categoriaLabel, id, lang),
+  .map((id) => ({
+    id, name: label(categoriaLabel, id, lang),
     items: g.situacoes.filter((s) => s.data.categoria === id).sort((a, b) => a.data.ordem - b.data.ordem),
   }))
   .filter((grp) => grp.items.length);
@@ -33,7 +33,6 @@ const steps = [
 <Base lang={lang} title={p('sit.pageTitle')} description={p('sit.intro')}>
   <PageMotion />
   <section class="c-hero container">
-    <p class="eyebrow" data-hero-item>{p('sit.eyebrow')}</p>
     <h1 class="c-hero-title" style={`--chars:${p('sit.title').length}`} data-split>{p('sit.title')}</h1>
     <div class="hero-grid">
       <p class="c-lead" data-hero-item>{p('sit.intro')}</p>
@@ -49,7 +48,7 @@ const steps = [
 
   <nav class="cat-nav container" aria-label={p('sit.title')} data-hero-item>
     <ul role="list">
-      {groups.map((grp) => <li><a class="chip" href={`#${grp.id}`}><span class="cat-nav-n">{grp.n}</span>{grp.name}</a></li>)}
+      {groups.map((grp) => <li><a class="chip" href={`#${grp.id}`}>{grp.name}</a></li>)}
     </ul>
     <p class="legend muted">{p('sit.legend')}</p>
   </nav>
@@ -57,7 +56,6 @@ const steps = [
   {groups.map((grp) => (
     <section class="cat container" id={grp.id} aria-labelledby={`h-${grp.id}`}>
       <header class="c-head cat-head" data-reveal>
-        <span class="c-head-n" aria-hidden="true">{grp.n}</span>
         <h2 id={`h-${grp.id}`}>{grp.name}</h2>
       </header>
       <ul class="sits" role="list">
@@ -96,7 +94,6 @@ const steps = [
   .cat-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-5); padding-block: var(--space-3); border-block: 1px solid var(--line); }
   .cat-nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .cat-nav .chip { min-height: 2.5rem; }
-  .cat-nav-n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85em; }
   .legend { font-size: var(--step--1); max-width: 44ch; }
 
   .cat { padding-top: var(--space-7); }

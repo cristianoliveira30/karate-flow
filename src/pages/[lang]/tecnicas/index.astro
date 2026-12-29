@@ -30,7 +30,6 @@ const scoring = new Set(g.transitions.filter((tr) => tr.pontos > 0).map((tr) => 
 <Base lang={lang} title={p('tec.pageTitle')} description={p('tec.intro')}>
   <PageMotion />
   <section class="c-hero container">
-    <p class="eyebrow" data-hero-item>{p('tec.eyebrow')}</p>
     <h1 class="c-hero-title" style={`--chars:${p('tec.title').length}`} data-split>{p('tec.title')}</h1>
     <div class="intro">
       <p class="c-lead" data-hero-item>{p('tec.intro')}</p>

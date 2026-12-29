@@ -207,7 +207,7 @@ export const fu = (lang: Lang) => (key: keyof (typeof strings)['en']) => strings
 /** Section ids stay in Portuguese in both languages, like the URL segments. */
 export const sections = ['coracao', 'bases', 'estilos', 'regras', 'faixas', 'dojo', 'praticas', 'historia', 'assistir', 'fontes'] as const;
 
-// ---- 1. the heart ------------------------------------------------------------------------------
+// the heart
 export const threeK: { kanji: string; name: string; gloss: T; text: T; link: 'techniques' | 'katas' | 'explorer'; cta: T }[] = [
   {
     kanji: '基本', name: 'Kihon', gloss: { pt: 'o básico', en: 'the basics' }, link: 'techniques', cta: { pt: 'Ver as técnicas', en: 'See the techniques' },
@@ -365,7 +365,7 @@ export const senMoments: { kanji: string; name: string; gloss: T; text: T; trad:
   },
 ];
 
-// ---- 2. stances --------------------------------------------------------------------------------
+// stances
 export const stanceGroups: { title: T; ids: string[] }[] = [
   { title: { pt: 'De pé, para saudar e esperar', en: 'Upright, to bow and to wait' }, ids: ['heisoku-dachi', 'musubi-dachi', 'heiko-dachi', 'hachiji-dachi'] },
   { title: { pt: 'Longas e baixas', en: 'Long and low' }, ids: ['zenkutsu-dachi', 'kokutsu-dachi', 'kiba-dachi', 'shiko-dachi', 'fudo-dachi', 'hangetsu-dachi'] },
@@ -373,7 +373,7 @@ export const stanceGroups: { title: T; ids: string[] }[] = [
   { title: { pt: 'De passagem', en: 'In transition' }, ids: ['renoji-dachi', 'kosa-dachi', 'tsuru-ashi-dachi'] },
 ];
 
-// ---- 3 and 4. side-by-side comparisons ---------------------------------------------------------
+// side-by-side comparisons
 /** One line of a comparison. `list` for enumerations; `techs`/`katas` are ids that become links; `cite` = article. */
 export interface Cell { text?: T; list?: T[]; techs?: string[]; cite?: T }
 export interface Column<R extends string> { title: string; kanji?: string; sub: T; cells: Record<R, Cell> }
@@ -580,7 +580,7 @@ export const rulesNote: T = {
   en: 'Kyokushin has several international organizations, such as the IKO and the WKO, and each one publishes its own version of the rules.',
 };
 
-// ---- 5. belts ----------------------------------------------------------------------------------
+// belts
 export type Colour = 'white' | 'gray' | 'yellow' | 'orange' | 'red' | 'green' | 'lightblue' | 'blue' | 'darkblue' | 'purple' | 'brown' | 'black';
 export const colourName: Record<Colour, T> = {
   white: { pt: 'Branca', en: 'White' },
@@ -650,7 +650,7 @@ export const beltTables: { estilo: Estilo; org: string; sub: T; grades: Grade[] 
 /** CBKT/FKTPr: 8th to 1st kyu, then black. */
 export const brazilBelts: Colour[] = ['gray', 'blue', 'yellow', 'red', 'orange', 'green', 'purple', 'brown', 'black'];
 
-// ---- 6. dojo -----------------------------------------------------------------------------------
+// dojo
 export interface Entry { title: T; text: T }
 export const reiho: Entry[] = [
   {
@@ -723,7 +723,7 @@ export const classSteps: Entry[] = [
   { title: { pt: 'Encerramento', en: 'Closing' }, text: { pt: 'Condicionamento em alguns dojos, saudação final e, em muitos, o dojo kun.', en: 'Conditioning in some dojos, the final bow and, in many, the dojo kun.' } },
 ];
 
-// ---- 7. practices ------------------------------------------------------------------------------
+// practices
 /** `so`: only in that mode; each list keeps six items in both. */
 export interface Practice extends Entry { so?: 'tradicional' | 'competitivo' }
 export const goodPractices: Practice[] = [
@@ -745,7 +745,7 @@ export const badPractices: Practice[] = [
   { title: { pt: 'Varrer ou projetar sem combinar', en: 'Sweeping or throwing without agreeing' }, text: { pt: 'Quem não sabe cair bate a cabeça. Primeiro a queda (ukemi), depois a varredura, e você segura o parceiro até o chão.', en: 'People who cannot fall hit their heads. First the breakfall (ukemi), then the sweep, and you hold your partner all the way down.' } },
 ];
 
-// ---- 8. history --------------------------------------------------------------------------------
+// history
 export const timeline: { year: T; title: T; text: T; legend?: T }[] = [
   {
     year: { pt: 'Séc. XV', en: '1400s' }, title: { pt: 'Te, a mão de Okinawa', en: 'Te, the hand of Okinawa' },
@@ -843,7 +843,7 @@ export const today: T = {
   en: 'Dozens of styles, several federations and one thing in common: someone repeating the same punch, trying to do it better than yesterday.',
 };
 
-// ---- 9. videos ---------------------------------------------------------------------------------
+// videos
 export const fundamentalsVideos: Video[] = [
   { youtube: 'fyHPl5fQmBI', duracao: '6:32', canal: 'SKIF Official國際松濤館空手道連盟 公式', idioma: 'ja', estilo: 'shotokan', titulo: { pt: 'Como criar kime, com Ryusho Suzuki (SKIF)', en: 'How to create kime, with Ryusho Suzuki (SKIF)' } },
   { youtube: 'M1FJX7ipLgg', duracao: '17:15', canal: 'Karate-do Taishijuku 大志塾', idioma: 'ja', estilo: 'shotokan', titulo: { pt: 'Como usar a pelve e o quadril, com Tatsuya Naka (JKA)', en: 'How to use your pelvis and hips, with Tatsuya Naka (JKA)' } },
@@ -851,7 +851,7 @@ export const fundamentalsVideos: Video[] = [
   { youtube: 'z0r778VsnjM', duracao: '32:21', canal: 'Karate X Andre Maraschin', idioma: 'pt', estilo: 'shotokan', titulo: { pt: 'Primeira aula: guarda, base, soco e chute frontal', en: 'First class: guard, stance, punch and front kick' } },
 ];
 
-// ---- 10. sources --------------------------------------------------------------------------------
+// sources
 export const sources: { topic: T; items: { name: string; note: T; url: string }[] }[] = [
   {
     topic: { pt: 'Regras', en: 'Rules' },

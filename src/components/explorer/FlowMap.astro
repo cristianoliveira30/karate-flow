@@ -16,7 +16,6 @@ const g = await loadClientGraph(lang);
 const { colW, H, nodes, end, edges, line } = layoutMap(g);
 const stats = viewsOf(g).stats.map((s) => fill(t['map.stats'], s));
 const all = g.styles.findIndex((s) => s.id === 'todos');
-const num = (i: number) => String(i + 1).padStart(2, '0');
 const legend: Record<Family, string> = { strike: t['map.strike'], block: t['map.block'], step: t['map.step'], throw: t['map.throw'], hit: t['map.hit'] };
 const text = {
   stats, names: g.styles.map((s) => s.name), change: t['map.change'], hint: t['map.hint'], out: t['map.traceOut'], in: t['map.traceIn'], none: t['map.traceNone'],
@@ -29,7 +28,6 @@ const text = {
   <div class="container">
     <header class="map-head">
       <div>
-        <p class="eyebrow">{t['map.eyebrow']}</p>
         <h2 id="mapa-title">{t['map.title']}</h2>
       </div>
       <div class="map-intro">
@@ -49,7 +47,7 @@ const text = {
     <ol class="map-list" role="list">
       {g.cats.map((c, i) => (
         <li>
-          <p class="map-list__cat"><span>{num(i)}</span>{c.label}</p>
+          <p class="map-list__cat">{c.label}</p>
           <ul role="list">
             {nodes.filter((n) => n.col === i).map((n) => <li data-n={n.n}><a class="chip" href={n.roles[0].href.split('#')[0]} data-goto={n.roles[0].id}>{n.roles[0].name}</a></li>)}
           </ul>
@@ -61,7 +59,7 @@ const text = {
     <div class="map-scroll" data-lenis-prevent-touch>
       <div class="map-canvas">
         <ol class="map-cols" aria-hidden="true">
-          {g.cats.map((c, i) => <li><span>{num(i)}</span>{c.label}</li>)}
+          {g.cats.map((c) => <li>{c.label}</li>)}
           <li class="map-cols__end"><span>✕</span><b data-map-finish>{t['ex.point']}</b></li>
         </ol>
         <svg class="map-svg" viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby="map-svg-desc" data-map>

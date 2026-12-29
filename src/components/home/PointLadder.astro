@@ -48,13 +48,11 @@ const modes = [
   { so: 'tradicional', k: 'ladder.t', rungs: severe, now: s('ladder.t.now') },
 ] as const;
 const MAX_CHIPS = 3;
-const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <section class="ladder" id="ladder" data-ladder aria-labelledby="ladder-title">
   <div class="container ladder__stage">
     <div class="ladder__intro">
-      {modes.map((m) => <p class="eyebrow" data-so={m.so}>{s(`${m.k}.eyebrow`)}</p>)}
       <h2 class="ladder__title" id="ladder-title">{modes.map((m) => <span data-so={m.so}>{s(`${m.k}.title`)}</span>)}</h2>
       {modes.map((m) => <p class="ladder__lead" data-so={m.so}>{s(`${m.k}.lead`)}</p>)}
 
@@ -83,7 +81,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
         <ol class="ladder__list">
           {m.rungs.map((r, i) => (
             <li class:list={['rung', { 'rung--hit': r.hit }]} data-rung data-board={r.board} data-live-text={s('ladder.live', { rung: r.name, score: r.caption })}>
-              <span class="rung__index" aria-hidden="true">{pad(i)}</span>
               <div class="rung__main">
                 <h3 class="rung__name">{r.name} {r.kanji && <span class="rung__kanji kanji" lang="ja">{r.kanji}</span>}{r.sub && <span class="rung__sub">{r.sub}</span>}</h3>
                 <p class="rung__note">{r.note}</p>
@@ -171,7 +168,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .is-pinned .ladder__lead { font-size: var(--step-0); }
   .ladder__lead { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 36ch; }
 
-  /* ---- the ladder (static view: a vertical list, first rung on top) ---- */
+  /* the ladder (static view: a vertical list, first rung on top) */
   .ladder__ladder { --p: 0; position: relative; }
   .ladder__list { list-style: none; padding: 0; display: flex; flex-direction: column; }
   .ladder__rail { position: absolute; left: 1rem; top: 0; bottom: 0; width: 1px; background: var(--line); }
@@ -180,7 +177,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .rung {
     position: relative;
     display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-2) var(--space-3);
     align-items: start;
     padding: var(--space-4) 0 var(--space-4) 2.25rem;
@@ -199,7 +196,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     border: 1.5px solid var(--text);
   }
   .rung--hit::before { background: var(--red); border-color: var(--red); }
-  .rung__index { font-size: var(--step--1); font-weight: 600; letter-spacing: 0.12em; color: var(--muted); padding-top: 0.45rem; }
   .rung__main { display: grid; gap: var(--space-2); }
   .rung__name { font-size: var(--step-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5em; }
   .rung__kanji { font-size: 0.62em; }
@@ -218,7 +214,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
   .board { display: none; }
 
-  /* ---- pinned view (wide screens, motion allowed; class added by JS) ---- */
+  /* pinned view (wide screens, motion allowed; class added by JS) */
   .ladder.is-pinned { padding-block: 0 var(--space-6); }
   .is-pinned .ladder__stage {
     height: calc(100svh - var(--header-h));
@@ -244,7 +240,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .is-pinned .rung.is-past { opacity: 0.62; }
   .is-pinned .rung::before { top: 50%; translate: 0 -50%; }
   .is-pinned .rung:not(.rung--hit).is-past::before, .is-pinned .rung:not(.rung--hit).is-active::before { background: var(--text); }
-  .is-pinned .rung__index { padding-top: 0; }
   .is-pinned .rung__score { gap: 0; }
   .is-pinned .rung__value { font-size: var(--step-2); }
   .is-pinned .rung__value--kanji { font-size: var(--step-1); }
@@ -302,14 +297,14 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     .is-pinned .board__note { font-size: var(--step-0); }
   }
 
-  /* ---- the other rule sets ---- */
+  /* the other rule sets */
   .rules { margin-top: var(--space-7); }
   .rules__title { font-size: var(--step-2); }
   .rules__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-4); border-top: 1px solid var(--text); padding-top: var(--space-4); }
   .rules__list dt { display: flex; align-items: center; gap: var(--space-2); min-height: 2rem; font-weight: 650; }
   .rules__list dd { margin-top: var(--space-2); color: var(--muted); }
 
-  /* ---- the other mode ---- */
+  /* the other mode */
   .turn { margin-top: var(--space-7); }
   .turn__box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: center; padding-block: var(--space-5); border-block: 1px solid var(--text); }
   .turn__kanji { font-size: var(--step-4); line-height: 1.1; writing-mode: vertical-rl; }
@@ -327,12 +322,11 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     .turn__box { grid-template-columns: auto minmax(0, 1fr); }
     .turn__ctas { grid-column: 1 / -1; justify-items: start; }
   }
+  /* name and score share the first line, the rest takes the whole width */
   @media (max-width: 520px) {
-    .rung { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-2); }
-    .rung__index { grid-area: 1 / 1; padding-top: 0; }
-    .rung__main { grid-area: 2 / 1 / 3 / 3; }
-    .rung__name { padding-right: 5.5rem; }
-    .rung__score { grid-area: 1 / 2 / 3 / 3; }
-    .rung::before { top: calc(var(--space-4) + 0.3rem); }
+    .rung { row-gap: var(--space-2); }
+    .rung__main { display: contents; }
+    .rung__note, .rung__members { grid-column: 1 / -1; }
+    .rung__score { grid-area: 1 / 2; }
   }
 </style>

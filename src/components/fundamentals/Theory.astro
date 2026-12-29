@@ -6,8 +6,8 @@ import SectionHead from './SectionHead.astro';
 import { bodyPrinciples, fu, precepts, senMoments, strikePrinciples, threeK } from '../../i18n/fundamentals';
 import { href, tx, type Lang } from '../../i18n/ui';
 
-interface Props { lang: Lang; n: string }
-const { lang, n } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const f = fu(lang);
 const legend = ['intent', 'attack', 'defend', 'strike'] as const;
 const explorer = `${href.home(lang)}#explorer`;
@@ -15,7 +15,7 @@ const links = { techniques: href.techniques(lang), katas: href.katas(lang), expl
 ---
 
 <section class="fu-section" id="coracao" aria-labelledby="coracao-title">
-  <SectionHead id="coracao" n={n} title={f('coracao.title')} lead={f('coracao.lead')} />
+  <SectionHead id="coracao" title={f('coracao.title')} lead={f('coracao.lead')} />
 
   <ol class="kkk" role="list" data-stagger>
     {threeK.map((k) => (

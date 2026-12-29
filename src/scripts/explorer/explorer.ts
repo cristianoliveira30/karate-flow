@@ -64,7 +64,7 @@ export function initExplorer(root: HTMLElement) {
     return fill(t['ex.sayScore'], { a: sideName(0), x, b: sideName(1), y }) + (winner === null ? '' : ` ${fill(t['ex.won'], { side: sideName(winner) })}.`);
   };
 
-  // ---------- templates ----------
+  // templates
   const btn = (attr: string, text: string, cls = '') => `<button type="button" class="btn ex-btn ${cls}" ${attr}>${text}</button>`;
   const swapBtn = () => btn('data-swap', `${SWAP}${esc(t['ex.swap'])}`);
   const nextBtn = (cls = '') => btn('data-next', `${esc(t['ex.next'])}${ARROW}`, cls);
@@ -134,7 +134,7 @@ export function initExplorer(root: HTMLElement) {
       ['data-fall="ippon"', t['ex.ko.ippon']],
     ]));
 
-  // ---- the fight is over ----
+  // the fight is over
   function endCard() {
     if (!trad)
       return `<p class="eyebrow">${esc(t['ex.over'])}</p><p class="ex-hit__mark kanji" lang="ja" aria-hidden="true">一本</p>${nameH3('Ippon')}<p class="ex-hit__sub">${esc(fill(t['ex.won'], { side: sideName(match().winner!) }))}</p>`;
@@ -248,7 +248,7 @@ export function initExplorer(root: HTMLElement) {
     return `${seat(0)}${seat(1)}${queda ? `<p class="ex-score__note">${esc(t['ex.noPoints'])}</p>` : ''}`;
   }
 
-  // ---------- render + motion ----------
+  // render + motion
   function render() {
     anim?.progress(1).kill();
     const { kind, state, via } = cur();
@@ -300,7 +300,7 @@ export function initExplorer(root: HTMLElement) {
     }
   }
 
-  // ---------- actions ----------
+  // actions
   /** Every change goes through here: new steps, new screen, focus on the new situation, one spoken sentence. */
   function go(next: Step[], say = (now: string) => fill(t['ex.sayNow'], { state: now }), focus = true) {
     steps = next;

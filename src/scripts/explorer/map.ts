@@ -28,7 +28,7 @@ export function initMap(root: HTMLElement) {
   /** One view per style, and one more: Kyokushin outside its tournament. */
   const view = () => (rules() === 'tradicional' && style === 'kyokushin' ? styles.length : styles.indexOf(style));
 
-  // ---- one style at a time ----
+  // one style at a time
   function show() {
     const v = view();
     for (const el of counted) el.classList.toggle('is-off', el.dataset.n!.split(' ')[v] === '0');
@@ -46,7 +46,7 @@ export function initMap(root: HTMLElement) {
     trace(null);
   }
 
-  // ---- tracing: a situation, or one side of it ----
+  // tracing: a situation, or one side of it
   function trace(el: SVGElement | null) {
     const node = el?.closest<SVGGElement>('.map-node');
     svg.classList.toggle('is-tracing', !!node);
@@ -80,7 +80,7 @@ export function initMap(root: HTMLElement) {
   }
   for (const n of nodes) n.addEventListener('pointerleave', () => trace(focused()));
 
-  // ---- train from here (the links work as links without the explorer, and with a modifier key) ----
+  // train from here (the links work as links without the explorer, and with a modifier key)
   const explorer = document.getElementById('explorer');
   if (explorer)
     root.addEventListener('click', (ev) => {
@@ -97,7 +97,7 @@ export function initMap(root: HTMLElement) {
   style = explorer?.querySelector<HTMLElement>('[data-style][aria-pressed="true"]')?.dataset.style ?? style;
   show();
 
-  // ---- draw-in ----
+  // draw-in
   if (reducedMotion || !matchMedia('(min-width: 900px)').matches) return;
   const solid = (e: SVGElement) => e.matches('.map-edge--strike, .map-edge--hit');
   const lines = edges.map((e) => e.el);

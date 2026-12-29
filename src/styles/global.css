@@ -1,8 +1,6 @@
-/* ==========================================================================
-   Karate Flow design tokens (same system as The BJJ Flow). Ink on gi.
+/* Karate Flow design tokens (same system as The BJJ Flow). Ink on gi.
    Rules: belt colors ONLY mean a belt; red ONLY means "it lands" (point, kiai)
-   or the primary action. Styles are told apart by their kanji, never by color.
-   ========================================================================== */
+   or the primary action. Styles are told apart by their kanji, never by color. */
 @import '@fontsource/anton/400.css';
 @import '@fontsource-variable/inter/index.css';
 /* only the kanji the site uses: regenerate with scripts/kanji-font.mjs when content brings new ones (kanji.test.ts fails) */
@@ -51,7 +49,6 @@
   --text: #f2eee6;
   --muted: #9a968e;
   --accent-text: #ff4a52;   /* red used as TEXT */
-  --grain-opacity: 0.06;
 }
 
 /* Light = "karategi" */
@@ -64,7 +61,6 @@
   --text: #0f0f11;
   --muted: #625e57;
   --accent-text: #b01b22;
-  --grain-opacity: 0.08;
 }
 
 /* Traditional mode (src/scripts/modo.ts): the whole room turns red. Dark = oxblood, light = vermilion.
@@ -79,7 +75,6 @@
   --red: #ff4b33;
   --red-strong: #c9211b;
   --accent-text: #ff8a73;
-  --grain-opacity: 0.1;
 }
 [data-modo='tradicional'][data-theme='light'] {
   color-scheme: dark; /* light text on red */
@@ -92,7 +87,6 @@
   --red: #17090a;
   --red-strong: #17090a;
   --accent-text: #ffd9a8;
-  --grain-opacity: 0.12;
 }
 /* Content that belongs to one mode only. Without JS the site is in competitive mode, except /tradicional/. */
 html:not([data-modo='tradicional']) [data-so='tradicional'],
@@ -110,16 +104,6 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
-}
-/* woven-fabric grain over everything, like a gi */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -144,7 +128,7 @@ h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-1); }
 p { text-wrap: pretty; max-width: 65ch; }
 
-/* ---- utilities ---- */
+/* utilities */
 .container { width: min(100% - 2 * var(--space-4), var(--container)); margin-inline: auto; }
 .section { padding-block: var(--space-7); }
 .eyebrow {

@@ -89,7 +89,6 @@ const at = ordered.indexOf(t);
 const prev = ordered[at - 1];
 const next = ordered[at + 1];
 
-const sectionN = (() => { let n = 0; return () => String(++n).padStart(2, '0'); })();
 const translation = tx(d.traducao, lang);
 const meaningLower = translation[0].toLowerCase() + translation.slice(1);
 const how = howTo(d.nome, lang);
@@ -145,7 +144,6 @@ const title = `${how}: ${meaningLower}`;
   {stances.length > 0 && (
     <section class="t-section container" id="bases" aria-labelledby="h-bases">
       <header class="c-head" data-reveal>
-        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
         <h2 id="h-bases">{p('tec.stances')}</h2>
         <p>{p('tec.stancesHint')}</p>
       </header>
@@ -166,7 +164,6 @@ const title = `${how}: ${meaningLower}`;
 
   <section class="t-section container split" id="passos" aria-labelledby="h-steps">
     <header class="c-head split-head" data-reveal>
-      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
       <h2 id="h-steps">{how}</h2>
       <p>{p('tec.steps')}</p>
     </header>
@@ -182,7 +179,6 @@ const title = `${how}: ${meaningLower}`;
 
   <section class="t-section container" id="caminhos" aria-labelledby="h-paths">
     <header class="c-head" data-reveal>
-      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
       <h2 id="h-paths">{p('tec.paths')}</h2>
       <p>{p('tec.pathsHint')}</p>
     </header>
@@ -240,7 +236,6 @@ const title = `${how}: ${meaningLower}`;
 
   <section class="t-section container" id="estilos" aria-labelledby="h-cmp">
     <header class="c-head" data-reveal>
-      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
       <h2 id="h-cmp">{p('cmp.title')}</h2>
       <p>{p('cmp.hint')}</p>
     </header>
@@ -261,7 +256,6 @@ const title = `${how}: ${meaningLower}`;
   {defense.length > 0 && (
     <section class="t-section container" id="defesa" aria-labelledby="h-def">
       <header class="c-head" data-reveal>
-        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
         <h2 id="h-def">{defense[0].title}</h2>
         {defense[0].hint && <p>{defense[0].hint}</p>}
       </header>
@@ -279,7 +273,6 @@ const title = `${how}: ${meaningLower}`;
   {(chains.length > 0 || follows.length > 0) && (
     <section class="t-section container" id="encadeia" aria-labelledby="h-chain">
       <header class="c-head" data-reveal>
-        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
         <h2 id="h-chain">{p(chains.length ? 'chain.title' : 'chain.from')}</h2>
       </header>
       {chains.length > 0 && <ul class="c-cards" role="list" data-stagger>{chains.map((o) => <li><TechniqueCard technique={o} lang={lang} /></li>)}</ul>}
@@ -291,7 +284,6 @@ const title = `${how}: ${meaningLower}`;
   {katas.length > 0 && (
     <section class="t-section container" id="katas" aria-labelledby="h-kata">
       <header class="c-head" data-reveal>
-        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
         <h2 id="h-kata">{p('kata.title')}</h2>
         <p>{p('kata.hint')}</p>
       </header>
@@ -302,7 +294,6 @@ const title = `${how}: ${meaningLower}`;
   {videoParts.length > 0 && (
     <section class="t-section container" id="videos" aria-labelledby="h-vid">
       <header class="c-head" data-reveal>
-        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
         <h2 id="h-vid">{p('vid.title')}</h2>
         <p>{p('vid.hint')}</p>
       </header>
@@ -373,7 +364,7 @@ const title = `${how}: ${meaningLower}`;
   .stances p { font-size: var(--step--1); }
 
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); align-items: start; }
-  .split-head { position: sticky; top: calc(var(--header-h) + var(--space-4)); grid-template-columns: minmax(0, 1fr); }
+  .split-head { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
   .sequence + .sequence { margin-top: var(--space-6); }
   .seq-title { margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
 
@@ -429,7 +420,7 @@ const title = `${how}: ${meaningLower}`;
 
   @media (max-width: 900px) {
     .split { grid-template-columns: minmax(0, 1fr); }
-    .split-head { position: static; grid-template-columns: auto minmax(0, 1fr); }
+    .split-head { position: static; }
     .trad { grid-template-columns: minmax(0, 1fr); }
     .version { grid-template-columns: minmax(0, 1fr); }
     .version-req, .version-pts { grid-column: 1; }
@@ -455,7 +446,6 @@ const title = `${how}: ${meaningLower}`;
     .stances li { grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-3); }
   }
   @media (max-width: 640px) {
-    .split-head { grid-template-columns: minmax(0, 1fr); }
     .trad { padding: var(--space-4); }
     .route { padding: var(--space-4) var(--space-3) var(--space-2); }
     /* name over role: long pairs don't fit side by side */

@@ -100,10 +100,6 @@ const modes = [
       </div>
     </figure>
   </div>
-
-  <div class="hero__cue" data-cue-out aria-hidden="true">
-    <span class="hero__cue-inner" data-cue-in><span class="hero__cue-line"></span>{s('hero.scroll')}</span>
-  </div>
 </section>
 
 <script>
@@ -111,7 +107,7 @@ const modes = [
 </script>
 
 <style>
-  /* ---- loading: covers the page, under the header, while .home-wait is on ---- */
+  /* loading: covers the page, under the header, while .home-wait is on */
   .veil {
     position: fixed; inset: var(--header-h) 0 0; z-index: 40; display: grid; place-items: center; background: var(--bg);
     visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0s 0.3s;
@@ -137,7 +133,6 @@ const modes = [
   }
   .hero__copy { position: relative; z-index: 1; container-type: inline-size; }
   .hero__eyebrow { display: flex; align-items: center; gap: 0.9em; }
-  .hero__eyebrow::before { content: ''; width: 2.5em; height: 1px; background: currentColor; }
 
   .hero__title {
     line-height: 1.12; /* room for Portuguese accents (É, Ó) between the lines */
@@ -164,18 +159,6 @@ const modes = [
     aspect-ratio: 800 / 750;
     width: min(100%, calc((100svh - var(--header-h) - 2 * var(--space-6)) * 800 / 750));
     margin-inline: auto;
-  }
-  /* tatame grid under the hand, fading at the edges */
-  .hero__map::before {
-    content: '';
-    position: absolute;
-    inset: -4%;
-    background-image: radial-gradient(circle, var(--line) 1.1px, transparent 1.6px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(closest-side, #000 30%, transparent);
-    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
-    opacity: 0.7;
-    pointer-events: none;
   }
   .hero__svg { position: relative; width: 100%; height: 100%; overflow: visible; }
 
@@ -215,34 +198,6 @@ const modes = [
     letter-spacing: 0.04em;
   }
 
-  .hero__cue {
-    position: absolute;
-    left: 50%;
-    bottom: var(--space-4);
-    translate: -50% 0;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .hero__cue-inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
-  .hero__cue-line { width: 1px; height: 40px; background: var(--line); position: relative; overflow: hidden; }
-  .hero__cue-line::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--text);
-    transform-origin: top;
-    animation: cue 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
-  }
-  @keyframes cue {
-    0% { transform: scaleY(0); transform-origin: top; }
-    45% { transform: scaleY(1); transform-origin: top; }
-    55% { transform: scaleY(1); transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
-  }
-
   /* Animated mode (JS + motion allowed): hide what the intro reveals, show the open hand. */
   :global(.home-anim) [data-intro] { visibility: hidden; }
   :global(.home-anim) .hero__lead-line--open, :global(.home-anim) .hero__node--open { display: inline; }
@@ -267,7 +222,6 @@ const modes = [
     .hero__text { order: 4; margin-top: var(--space-5); }
     .hero__ctas { order: 5; }
     .hero__map { width: min(100%, 34rem); }
-    .hero__cue { display: none; }
   }
   /* short laptops: the buttons stay on the first screen */
   @media (min-width: 900px) and (max-height: 759.98px) {
