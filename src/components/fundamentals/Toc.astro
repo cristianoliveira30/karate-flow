@@ -19,7 +19,7 @@ const f = fu(lang);
 </nav>
 
 <script>
-  import { ScrollTrigger } from '../../scripts/motion';
+  import { reducedMotion, ScrollTrigger } from '../../scripts/motion';
 
   const toc = document.querySelector<HTMLElement>('[data-toc]');
   if (toc) {
@@ -28,7 +28,7 @@ const f = fu(lang);
     const activate = (a: HTMLAnchorElement) => {
       links.forEach((l) => (l === a ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current')));
       // mobile strip: keep the active link visible without moving the page vertically
-      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: a.offsetLeft - list.offsetLeft - 16, behavior: 'smooth' });
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: a.offsetLeft - list.offsetLeft - 16, behavior: reducedMotion ? 'auto' : 'smooth' });
     };
     for (const a of links) {
       const section = document.getElementById(a.hash.slice(1));
